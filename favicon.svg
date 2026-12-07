@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="歌曲学习笔记">
+  <rect width="512" height="512" rx="96" fill="#173831"/>
+  <rect x="86" y="70" width="340" height="372" rx="18" fill="#fdf8ec" transform="rotate(-2 256 256)"/>
+  <rect x="104" y="88" width="304" height="336" rx="10" fill="none" stroke="#c1922f" stroke-width="6" opacity=".55" transform="rotate(-2 256 256)"/>
+  <g fill="none" stroke="#2e7d6e" stroke-width="9" stroke-linecap="round" opacity=".55">
+    <path d="M156 190h200M156 238h200M156 286h132"/>
+  </g>
+  <g transform="rotate(-2 256 256)">
+    <path d="M330 330V206l52-12v124" fill="#b04a3a"/>
+    <circle cx="316" cy="336" r="20" fill="#b04a3a"/>
+    <circle cx="368" cy="324" r="20" fill="#b04a3a"/>
+  </g>
+</svg>

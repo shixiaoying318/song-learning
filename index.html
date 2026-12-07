@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>歌曲学习笔记 · Song Notes</title>
+<meta name="description" content="手帐风歌词学习页：逐句讲解、点击词卡听发音、整句跟读，可离线使用。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="theme.css?v=20261120">
+<script src="theme.js?v=20261120" data-page="song"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&family=Sarabun:wght@400;600;700&display=swap');
+:root{
+  --paper:#fdf8ec; --ink:#3d3327; --gold:#c1922f; --brick:#b04a3a; --teal:#2e7d6e; --pencil:#948570;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  min-height:100vh; padding:56px 16px 80px;
+  background:radial-gradient(1100px 700px at 30% -10%, #2a544b, #173831 58%, #0d241f);
+  font-family:'Sarabun','Microsoft YaHei','Leelawadee UI',Tahoma,sans-serif;
+  color:var(--ink);
+}
+.paper{
+  position:relative; width:min(820px,96vw); margin:0 auto;
+  padding:54px 46px 56px 58px;
+  background:
+    repeating-linear-gradient(0deg, rgba(120,100,70,.03) 0 2px, transparent 2px 5px),
+    var(--paper);
+  border-radius:4px 6px 5px 7px;
+  box-shadow:0 1px 2px rgba(0,0,0,.28), 0 18px 42px rgba(0,0,0,.40), inset 0 0 90px rgba(150,120,70,.10);
+  transform:rotate(-.25deg);
+}
+.paper::before{content:"";position:absolute;inset:14px;border:1.5px solid rgba(193,146,47,.30);border-radius:3px;pointer-events:none}
+.tape{position:absolute;height:32px;width:124px;background:rgba(255,214,110,.55);
+  box-shadow:0 2px 6px rgba(0,0,0,.10);overflow:hidden;z-index:2;top:-14px;left:80px;transform:rotate(-6deg)}
+.tape::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg, rgba(255,255,255,.22) 0 6px, transparent 6px 12px)}
+.doodle{position:absolute;color:rgba(148,133,112,.5);user-select:none;pointer-events:none;font-size:22px;transform:rotate(10deg)}
+.doodle.d1{top:96px;right:34px}
+.doodle.d2{bottom:34px;left:38px;transform:rotate(-8deg);font-size:18px}
+
+.kicker{display:inline-block;font-size:12.5px;letter-spacing:2px;color:var(--teal);
+  border:1.4px solid rgba(46,125,110,.45);border-radius:99px;padding:4px 14px;margin-bottom:16px;
+  background:rgba(46,125,110,.06)}
+h1{font-family:'Mali','Sarabun','Leelawadee UI',cursive;font-size:clamp(34px,6vw,46px);
+  color:#8a5f14;letter-spacing:1px;line-height:1.15}
+.sub{margin-top:10px;font-size:14.5px;line-height:1.85;color:#6d5f4c}
+.sub b{color:var(--brick)}
+.legend{margin-top:20px;padding:12px 16px;border-left:3px solid rgba(193,146,47,.55);
+  background:rgba(193,146,47,.07);border-radius:0 8px 8px 0;font-size:13.5px;line-height:1.8;color:#7a6a53}
+
+/* ---------- 分类折叠 ---------- */
+.groups{margin-top:30px;display:flex;flex-direction:column;gap:14px}
+.group{border:1px solid rgba(148,133,112,.30);border-radius:10px;overflow:hidden;background:rgba(255,252,243,.6)}
+.group-head{width:100%;display:flex;align-items:center;gap:10px;padding:12px 16px;
+  background:rgba(46,125,110,.07);border:0;border-bottom:1px solid rgba(148,133,112,.22);
+  font:600 15px/1.4 'Sarabun','Microsoft YaHei',sans-serif;color:#2c5f54;cursor:pointer;
+  text-align:left;-webkit-tap-highlight-color:transparent}
+.group-head:hover{background:rgba(46,125,110,.12)}
+.group-head .arrow{transition:transform .25s ease;font-size:11px;color:var(--teal)}
+.group.collapsed .group-head .arrow{transform:rotate(-90deg)}
+.group-head .count{margin-left:auto;font-size:12px;font-weight:400;color:var(--pencil)}
+.group-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:12px}
+.group.collapsed .group-body{display:none}
+
+.card{display:block;text-decoration:none;color:inherit;border:1px solid rgba(148,133,112,.28);
+  border-radius:9px;padding:16px 18px;background:linear-gradient(170deg,#fffdf6,#fbf4e3);
+  box-shadow:0 2px 6px rgba(80,60,30,.06);transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease}
+.card:hover{transform:translateY(-2px);border-color:rgba(193,146,47,.65);
+  box-shadow:0 8px 20px rgba(80,60,30,.14)}
+.card .th{font-family:'Mali','Sarabun',sans-serif;font-size:24px;font-weight:700;color:#8a5f14}
+.card .zh{font-size:14px;color:#6d5f4c;margin-top:2px}
+.card .desc{font-size:13px;line-height:1.75;color:#847459;margin-top:8px}
+.card .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font-size:11.5px;padding:2px 9px;border-radius:99px;background:rgba(46,125,110,.09);
+  border:1px solid rgba(46,125,110,.28);color:#2c6a5e}
+.card .go{float:right;margin-top:-34px;font-size:13px;color:var(--brick);font-weight:600}
+
+footer{margin-top:34px;padding-top:16px;border-top:1px dashed rgba(148,133,112,.4);
+  font-size:12.5px;line-height:1.9;color:#948570}
+footer a{color:var(--teal)}
+@media(max-width:640px){
+  body{padding:34px 10px 60px}
+  .paper{padding:42px 22px 40px 26px}
+  .card .go{float:none;display:block;margin:10px 0 0}
+}
+@media print{.tape,.doodle,#site-theme-toggle{display:none}}
+</style>
+</head>
+<body>
+<div class="paper">
+  <span class="tape"></span>
+  <span class="doodle d1">♪ ✎</span>
+  <span class="doodle d2">🎧</span>
+
+  <span class="kicker">🎵 SONG NOTES · 歌曲学习</span>
+  <h1>歌词学习笔记</h1>
+  <p class="sub">逐句讲解 · 点击词卡听发音 · 🔊 整句跟读<br>
+  每首歌一页手帐，发音包随页下载，<b>断网也能点读</b>。</p>
+
+  <div class="legend">✎ 阅读指南：先通读一句 → 点词卡听单词 → 点 🔊 听整句 → 跟着念。返回列表时，分类展开状态会保留。</div>
+
+  <div class="groups" id="groups">
+    <section class="group" data-group="thai">
+      <button class="group-head" type="button" aria-expanded="true">
+        <span class="arrow">▼</span>
+        <span>泰语歌 · เพลงไทย</span>
+        <span class="count">1 首</span>
+      </button>
+      <div class="group-body">
+        <a class="card" href="sakwan.html">
+          <div class="th">สักวันหนึ่ง</div>
+          <div class="zh">有一天／会有那么一天 · Someday</div>
+          <div class="go">开始学习 →</div>
+          <div class="desc">电影《初恋这件小事》插曲 · BOYd feat. Marisa。逐句讲解、词卡点读与整句跟读。</div>
+          <div class="tags"><span class="tag">泰语歌</span><span class="tag">歌词连读</span><span class="tag">词卡点读</span><span class="tag">离线发音</span></div>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div>离线版：解压后双击 index.html 即可，无需联网。</div>
+    <div>在线版：GitHub Pages · <a href="https://github.com/shixiaoying318/song-learning" target="_blank" rel="noopener">song-learning</a></div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var KEY = "songNotesGroupsOpen";
+  var groups = document.querySelectorAll(".group");
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch(e) { saved = {}; }
+
+  function persist(){
+    var state = {};
+    groups.forEach(function(g){
+      state[g.dataset.group] = !g.classList.contains("collapsed");
+    });
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {}
+  }
+
+  groups.forEach(function(g){
+    var head = g.querySelector(".group-head");
+    if (saved[g.dataset.group] === false) {
+      g.classList.add("collapsed");
+      head.setAttribute("aria-expanded", "false");
+    }
+    head.addEventListener("click", function(){
+      var collapsed = g.classList.toggle("collapsed");
+      head.setAttribute("aria-expanded", String(!collapsed));
+      persist();
+    });
+  });
+
+  // 从歌页返回时，浏览器若还原滚动位置，补一次可见性检查
+  window.addEventListener("pageshow", function(e){
+    if (e.persisted) persist();
+  });
+})();
+
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  window.addEventListener("load", function(){
+    navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(function(){});
+  });
+}
+</script>
+</body>
+</html>

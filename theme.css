@@ -1,0 +1,159 @@
+/* 全站只共享昼夜偏好；各页保留自己的布局、字体和配色主题。 */
+html[data-site-theme="light"] {
+  color-scheme: light;
+  --site-bg:#f6f5f0; --site-panel:#fffef9; --site-panel2:#eeede5;
+  --site-text:#293238; --site-muted:#5d6b70; --site-border:#d5dbd8;
+  --site-accent:#226e65; --site-blue:#2c6196; --site-warm:#94591c;
+  --site-soft:rgba(41,75,64,.07); --site-shadow:0 8px 24px #223c3214;
+}
+html[data-site-theme="dark"] {
+  color-scheme: dark;
+  --site-bg:#141923; --site-panel:#1c2430; --site-panel2:#252f3c;
+  --site-text:#e9eee9; --site-muted:#b0bfca; --site-border:#3c4c59;
+  --site-accent:#89d7be; --site-blue:#a2c6f0; --site-warm:#edc17e;
+  --site-soft:rgba(200,222,232,.07); --site-shadow:0 10px 28px #0005;
+}
+#site-theme-toggle {
+  position:fixed; top:calc(14px + env(safe-area-inset-top,0px)); right:16px; z-index:80;
+  display:flex; align-items:center; justify-content:center; width:42px; height:42px;
+  margin:0; padding:0; border:1px solid var(--site-border); border-radius:50%;
+  background:var(--site-panel); color:var(--site-text); font:20px/1 sans-serif;
+  box-shadow:var(--site-shadow); cursor:pointer; -webkit-tap-highlight-color:transparent;
+}
+#site-theme-toggle:hover { border-color:var(--site-accent); }
+#site-theme-toggle:focus-visible { outline:3px solid var(--site-accent); outline-offset:3px; }
+@media(max-width:640px) {
+  #site-theme-toggle { top:calc(10px + env(safe-area-inset-top,0px)); right:10px; width:38px; height:38px; font-size:18px; }
+}
+@media print { #site-theme-toggle { display:none!important; } }
+
+@media screen {
+  html[data-site-theme] { background-color:var(--site-bg); }
+  html[data-site-page="thai"][data-site-theme="light"] { background-color:#f5eddd; }
+  html[data-site-page="thai"][data-site-theme="dark"] { background-color:#1d1109; }
+  html[data-site-theme] input, html[data-site-theme] textarea, html[data-site-theme] select { color-scheme:inherit; }
+  html[data-site-theme] body.light #inDate { color-scheme:light; }
+
+  /* 门户及登录、管理台使用同一组语义变量，紫色门户保留辨识度。 */
+  html[data-site-page="portal"][data-site-theme="light"] {
+    --bg:#f4f3fb; --panel:#fefeff; --panel2:#ebeaf6; --cream:#302e45;
+    --ink:#56546d; --mute:#706d88; --gold:#5e57b7; --gold-soft:#514aa4;
+    --gold-dim:rgba(94,87,183,.3); --line:#d9d7eb; --shadow:var(--site-shadow);
+  }
+  html[data-site-page="shared"][data-site-theme="dark"] {
+    --bg:var(--site-bg); --panel:var(--site-panel); --panel2:var(--site-panel2);
+    --cream:var(--site-text); --ink:var(--site-muted); --mute:#a2b3bd;
+    --gold:#80d6c1; --gold-soft:#a5e7d7; --line:var(--site-border); --shadow:var(--site-shadow);
+  }
+  html[data-site-page="portal"] :is(.topbar,.side),
+  html[data-site-page="shared"] .topbar {
+    background:linear-gradient(160deg,var(--panel),var(--panel2));
+  }
+  html[data-site-page="portal"] :is(.chip,.tag,input,select,textarea,#toast),
+  html[data-site-page="shared"] :is(.tag,input,select,textarea,#toast) { background:var(--panel); }
+  html[data-site-page="portal"] .topbar,
+  html[data-site-page="shared"] .topbar,
+  html[data-site-page="hobby"] .topbar { padding-right:58px; }
+
+  /* 语言面板、计划和日历：深色下替换纸面，按钮状态保留原本语义。 */
+  html:is([data-site-page="study"],[data-site-page="planner"],[data-site-page="hobby"])[data-site-theme="dark"] {
+    --bg:var(--site-bg); --panel:var(--site-panel); --panel2:var(--site-panel2); --card:var(--site-panel);
+    --ink:var(--site-text); --text:var(--site-text); --soft:var(--site-muted);
+    --mute:var(--site-muted); --muted:var(--site-muted); --line:var(--site-border);
+    --shadow:var(--site-shadow); --blue:#a5c7f1; --blue-deep:#8fb5e2;
+    --red:#ed9b8b; --gold:#edc17e; --jade:#72d7ab; --teal:#85d9c4; --teal-deep:#a4e6d5;
+    --teal-soft:#243d3b; --accent:#91bdf2; --done:#73d59a; --today:#91bdf2; --late:#f19b9b;
+  }
+  html[data-site-page="study"][data-site-theme="dark"] :is(.stat,input,select,textarea,.wrow .spk,.wrow .kn,#toast),
+  html[data-site-page="hobby"][data-site-theme="dark"] :is(input,.tag,.hchip,.day:not(.blank),#toast),
+  html[data-site-page="planner"][data-site-theme="dark"] :is(.btn,.bar,.b-done,.b-today,.b-todo,.b-late) {
+    background:var(--site-panel2); color:var(--site-text);
+  }
+  html[data-site-page="hobby"][data-site-theme="dark"] :is(.hchip.on,.day.on,.btn.gold) {
+    background:linear-gradient(160deg,var(--teal),var(--teal-deep)); color:#102d31;
+  }
+  html[data-site-page="planner"][data-site-theme="dark"] .btn.primary { background:var(--accent); color:#102d31; }
+  html[data-site-page="study"][data-site-theme="dark"] .bluebtn { color:#102d31; }
+  html[data-site-page="study"][data-site-theme="dark"] .wrow .kn.on { background:#307456; color:#fff; }
+  html[data-site-page="study"][data-site-theme="dark"] header { background:linear-gradient(160deg,var(--site-panel),var(--site-panel2)); }
+  html[data-site-page="study"][data-site-theme="dark"] :is(.entry,.lvchip,.pm-grid,.pm-btns button,.bar,.chart .b.zero) { background:var(--site-panel2); }
+  html[data-site-page="study"][data-site-theme="dark"] nav button.on { background:#2b4059; color:#d5e6fb; }
+  @media(max-width:640px) {
+    html[data-site-page="study"] header .stats { flex-wrap:wrap; width:100%; }
+    html[data-site-page="study"] header .stat { min-width:calc(50% - 8px); flex:1; }
+  }
+
+  /* 歌曲：白天使用暖纸和深色墨水，黑夜沿用每首歌的黑板、唱片等设计。 */
+  html[data-site-page="song"][data-site-theme="light"] body {
+    --paper:#fffaf0; --ink:#30352e; --pencil:#646b60;
+    background:radial-gradient(ellipse at 80% 0%,#e3ddcb88,transparent 65%),#f0e9dc;
+    color:var(--ink);
+  }
+  html[data-site-page="song"][data-site-theme="light"] .paper {
+    background:linear-gradient(135deg,#fffdf6,#f5efdf); border-color:#c7baa0;
+    box-shadow:0 15px 44px #55452d26;
+  }
+  html[data-site-page="song"][data-site-theme="light"] .paper::before,
+  html[data-site-page="song"][data-site-theme="light"] .paper::after { border-color:#baad9380; }
+  html[data-site-page="song"][data-site-theme="light"] :is(h1,.sec,.jp-line,.th-line,.w-jp,.w-th,.fw b,.legend b) {
+    color:#30352e; text-shadow:none;
+  }
+  html[data-site-page="song"][data-site-theme="light"] :is(.legend,.note,.sec-chorus,.repeat,.fw,.kicker) {
+    background:#e7dfcb66; color:#485447; border-color:#bfb49d;
+  }
+  html[data-site-page="song"][data-site-theme="light"] :is(.legend p,.zh-line,.w-zh,.fw s,.foot,.no,.repeat summary,.sub) { color:#5b675d; }
+  html[data-site-page="song"][data-site-theme="light"] :is(.cap,.say,.w,.sec-chorus .w,.w.big,.fw) {
+    background:#fffdf6; color:#30352e; border-color:#b9aa8a;
+  }
+  html[data-site-page="song"][data-site-theme="light"] :is(.sub b,.note b,.rom-line,.w-rom,.sub .rom,.legend .rom) { color:#77501d; }
+  html[data-site-page="song"][data-site-theme="light"] :is(.w-kn,.w-cy,.fw i,.legend .cy,.legend .kn) { color:#316d5c; }
+  html[data-site-page="song"][data-site-theme="light"] :is(.song-nav a,.source-links a,#section-nav a,.user-lyrics button) {
+    background:#fff9ec; color:#4c5b50; border-color:#bfb49d;
+  }
+  html[data-site-page="song"][data-site-theme="light"] .ln.fin { background:linear-gradient(90deg,#d9cba266,transparent); border-left-color:#99835b; }
+  html[data-site-page="song"][data-site-theme="light"] .fw em { background:#536f56; color:#fff; }
+  html[data-site-page="song"][data-site-theme="light"] .back-home { color:#485447; background:#fff9ec; border-color:#bfb49d; }
+  html[data-site-page="song"][data-site-theme="dark"] body { background-color:#151b22; }
+  html[data-site-page="song"][data-site-theme="light"] :is(.line-head,.line-number,.lyrics-paste summary,.lyrics-paste label,#lyrics-status,#quiz-status,.song-reading) { color:#5d614b; }
+  html[data-site-page="song"][data-site-theme="light"] .lyric-controls button { background:#fff9ec; color:#4c5b50; }
+  html[data-site-page="song"][data-site-theme="dark"] body.skin-kraft {
+    --paper:#2b241b; --ink:#f1e8d8; --pencil:#c4b596;
+    background:radial-gradient(ellipse at 20% 0%,#59432d,transparent 70%),#1e1a16;
+  }
+  html[data-site-page="song"][data-site-theme="dark"] body.skin-kraft :is(.legend,.note,.w,.w.big,.sec-chorus,.sec-chorus .w,.repeat,.fw,.say) {
+    background:#352d23; color:#e1d7c4; border-color:#8b795c;
+  }
+  html[data-site-page="song"][data-site-theme="dark"] body.skin-kraft :is(.w-zh,.w-jp,.w-th,.fw b) { color:#e1d7c4; }
+  html[data-site-page="song"][data-site-theme="dark"] body.skin-kraft :is(.w-rom,.rom-line) { color:#a2c7dc; }
+  html[data-site-page="song"][data-site-theme="dark"] body.skin-kraft :is(.w-kn,.w-cy,.fw i) { color:#edc17e; }
+
+  /* 键盘是深色原生页面，白天要同时覆盖按键和查词结果。 */
+  html[data-site-page="keyboard"][data-site-theme="light"] {
+    --bg:#f5f4ed; --panel:#fffdf7; --line:#d6d3c5; --txt:#283b40; --dim:#526773;
+    --gold:#886118; --gold2:#7d5311; --cyan:#1d6e62; --rose:#9d3c60;
+  }
+  html[data-site-page="keyboard"][data-site-theme="light"] body { background:var(--bg); }
+  html[data-site-page="keyboard"][data-site-theme="light"] :is(.kbd,.card,.key,.hit,.miss,.mcard,.searchBox input,.mode,.tool,.replay,.typingBar button,.back,#toast) {
+    background:var(--panel); color:var(--txt); border-color:var(--line); box-shadow:var(--site-shadow);
+  }
+  html[data-site-page="keyboard"][data-site-theme="light"] :is(.tag,#qClear) { background:#e8e5d9; color:#425a60; }
+  html[data-site-page="keyboard"][data-site-theme="light"] :is(.ex,.ex .th,.ex small,.pos,.card-row,.card-row b,.marks h2,.mcard .lb,footer,.key .p,.key .sh,.card-empty,.key.plain .th,.key.dimmed .th) { color:#596b73; }
+
+  /* 旅行页保留封面与路线颜色，暗色下阅读区和地图说明一起换底色。 */
+  html[data-site-page="bangkok"][data-site-theme="dark"] {
+    --paper:var(--site-bg); --paper-deep:var(--site-panel2); --ink:var(--site-text);
+    --ink-soft:var(--site-muted); --line:var(--site-border); --jade:#85cdb9; --shadow:var(--site-shadow);
+  }
+  html[data-site-page="bangkok"][data-site-theme="dark"] :is(.quickbar,.notice,.stop-card,.place-card,.prep-card,.budget-list,.check-item,.map-shell,.map-stage,.map-stop-chip,.route-segment,.map-caption,.map-interaction) {
+    background:var(--site-panel); color:var(--site-text); border-color:var(--site-border);
+  }
+  html[data-site-page="bangkok"][data-site-theme="dark"] :is(.budget-total,.map-link,.map-tab.active) { background:#28675b; color:#fff8e9; }
+  html[data-site-page="chiangmai"][data-site-theme="dark"] {
+    --bg:var(--site-bg); --card:var(--site-panel); --ink:var(--site-text); --ink2:var(--site-muted); --ink3:#a5b2bf;
+    --line:var(--site-border); --a:#d782a2; --a-bg:#342631; --a-line:#694052;
+    --b:#70cfb4; --b-bg:#203b35; --b-line:#386958;
+  }
+  html[data-site-page="chiangmai"][data-site-theme="dark"] :is(.tabs,.fact,.spot,.tw,.food,.mapbox,footer,.tab-btn,.spot .idx,.chip.solid) { background:var(--site-panel); }
+  html[data-site-page="chiangmai"][data-site-theme="dark"] :is(.shot,.warn,tbody tr:nth-child(even) td) { background:var(--site-panel2); }
+  html[data-site-page="chiangmai"][data-site-theme="dark"] :is(.tw a.nav,.food .price,td.pr) { color:#edb5ad; }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "歌曲学习笔记 · Song Notes",
+  "short_name": "歌曲笔记",
+  "description": "手帐风歌词学习页：逐句讲解、点击词卡听发音、整句跟读，可离线使用。",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d241f",
+  "theme_color": "#173831",
+  "icons": [
+    { "src": "./favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "./favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
