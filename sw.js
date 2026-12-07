@@ -5,7 +5,7 @@
    - 同源静态资源（发音包 / 主题脚本 / 图标）：缓存优先 + 后台静默更新
    - 跨域请求（Google 字体）：不代理，直接放行
    改动缓存结构或发音包内容时升级 CACHE 版本号，activate 会自动清旧缓存。 */
-const CACHE = "song-notes-v1";
+const CACHE = "song-notes-v2";
 const CORE = [
   "./",
   "./index.html",
@@ -15,7 +15,8 @@ const CORE = [
   "./theme.js?v=20261120",
   "./fx.js",
   "./manifest.webmanifest",
-  "./favicon.svg"
+  "./favicon.svg",
+  "./icon-512.png"
 ];
 
 self.addEventListener("install", function (event) {
