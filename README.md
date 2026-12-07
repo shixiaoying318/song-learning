@@ -8,9 +8,12 @@ GitHub Pages：https://shixiaoying318.github.io/song-learning/
 
 ## 已收录
 
-| 歌曲 | 语言 | 说明 |
+| 歌曲 | 文件 | 说明 |
 | --- | --- | --- |
-| สักวันหนึ่ง（有一天／会有那么一天） | 泰语 | 电影《初恋这件小事》插曲 · BOYd feat. Marisa |
+| สักวันหนึ่ง（有一天／会有那么一天） | `sakwan.html` | 电影《初恋这件小事》插曲 · BOYd feat. Marisa |
+| ไม่ต่างกัน（我们都一样） | `maithangkan.html` | 25 hours · 电影《教师日记》OST |
+| ใกล้（Near） | `near.html` | Scrubb · 声调听辨，发音内嵌页面 |
+| เธอทำให้รู้（Until You） | `until-you.html` | CHEAR NATHAPHON · PAYBACK 原声带，朗读用系统泰语语音 |
 
 ## 使用方式
 
@@ -21,14 +24,18 @@ GitHub Pages：https://shixiaoying318.github.io/song-learning/
 ## 目录结构
 
 ```
-index.html            歌曲列表（分类可折叠，状态本地记忆）
-sakwan.html           歌页：สักวันหนึ่ง（有一天）
-sakwan-audio.js       离线发音包（单词/整句 base64 音频）
-theme.css / theme.js  全站昼夜主题
-fx.js                 鼠标跟随等轻交互
-sw.js                 离线缓存（导航网络优先，静态资源缓存优先）
-manifest.webmanifest  PWA 清单
-favicon.svg           图标
+index.html              歌曲列表（分类可折叠，状态本地记忆）
+sakwan.html             歌页：สักวันหนึ่ง（有一天）
+sakwan-audio.js         离线发音包（单词/整句 base64 音频）
+maithangkan.html        歌页：ไม่ต่างกัน（我们都一样）
+maithangkan-audio.js    离线发音包
+near.html               歌页：ใกล้ (Near)，发音内嵌
+until-you.html          歌页：เธอทำให้รู้ (Until You)，系统朗读
+theme.css / theme.js    全站昼夜主题
+fx.js                   鼠标跟随等轻交互
+sw.js                   离线缓存（导航网络优先，静态资源缓存优先）
+manifest.webmanifest    PWA 清单
+favicon.svg / icon-512.png  图标
 ```
 
 ## 更新流程
