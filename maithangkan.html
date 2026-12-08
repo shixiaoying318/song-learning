@@ -337,6 +337,63 @@ button.say {
 </style>
 <link rel="stylesheet" href="theme.css?v=20261120">
 <script src="theme.js?v=20261120" data-page="song"></script>
+<style id="thai-lyric-cards-style">
+/* 与《初恋这件小事》一致：原词 → 词义 → 近似音译 → 罗马音。 */
+.words.lyric-words{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:stretch}
+.words.lyric-words>.w{display:flex;flex-direction:column;justify-content:flex-start;gap:1px;min-width:74px;max-width:190px;min-height:0;padding:6px 12px 7px;border:1.4px solid #bf963b66;border-radius:10px;background:#fffdf4;color:#253c3a;text-align:center;box-shadow:0 2px 5px #3c280a1a;font:inherit;cursor:pointer;white-space:normal;overflow-wrap:anywhere}
+.words.lyric-words .w-th{display:block;font-family:'Mali','Leelawadee UI','Microsoft YaHei',sans-serif;font-size:21px;line-height:1.65;font-weight:600;color:#253c3a;letter-spacing:normal}
+.words.lyric-words .w-zh{display:block;font:12.5px/1.5 'Microsoft YaHei',sans-serif;color:#5c5142}
+.words.lyric-words .w-cy{display:block;font:600 12.5px/1.5 'Microsoft YaHei',sans-serif;color:#a65043}
+.words.lyric-words .w-rom{display:block;font:italic 12px/1.5 Georgia,'Microsoft YaHei',serif;color:#2e7868}
+.words.lyric-words>.w:focus-visible{outline:3px solid #b58135;outline-offset:3px}
+.words.lyric-words>.w[aria-pressed="true"]{background:#f3deb3!important;color:#253c3a!important}
+.lyric-card-key{font-size:13px;line-height:1.8;color:inherit;margin:12px 0}
+.lyric-cue{font-size:14px;color:inherit;opacity:.8;margin:3px 0}
+@media screen{
+html[data-site-theme="dark"] .words.lyric-words>.w{background:#213c40;color:#f2ecd9;border-color:#bb9e626b}
+html[data-site-theme="dark"] .words.lyric-words .w-th{color:#f2ecd9!important}
+html[data-site-theme="dark"] .words.lyric-words .w-zh{color:#d4dbc9!important}
+html[data-site-theme="dark"] .words.lyric-words .w-cy{color:#efb5a0!important}
+html[data-site-theme="dark"] .words.lyric-words .w-rom{color:#a5d8c9!important}
+html[data-site-theme="dark"] .words.lyric-words>.w[aria-pressed="true"] :is(.w-th,.w-zh,.w-cy,.w-rom){color:#253c3a!important}
+}
+.lyric-card .lyric-original{font-size:23px}.lyric-card .lyric-cue{font-size:14px}
+@media(max-width:680px){body .paper{transform:none!important;max-width:100%;min-width:0}.words.lyric-words{gap:7px}.words.lyric-words>.w{padding:6px 9px 7px;max-width:min(190px,100%)}.words.lyric-words .w-th{font-size:20px}.lyric-card .lyric-original{font-size:21px}}
+@media print{.words.lyric-words>.w{background:#fff!important;border-color:#bbb!important;box-shadow:none!important;break-inside:avoid}.words.lyric-words .w-th{color:#222!important}.words.lyric-words .w-zh{color:#444!important}.words.lyric-words .w-cy{color:#844b35!important}.words.lyric-words .w-rom{color:#245b52!important}.words.lyric-words{break-inside:avoid}}
+
+</style>
+<script id="thai-lyric-cards-helper">
+(function(){
+  'use strict';
+  const lexicon = {"ไม่":["ไม่","不；没有","mâi","迈"],"รู้":["รู้","知道","rúu","儒（长元音）"],"ว่า":["ว่า","引出所说的内容","wâa","哇"],"นาน":["นาน","久，漫长","naan","南"],"ที่":["ที่","的；在；当…时","thîi","梯"],"ฉัน":["ฉัน","我","chǎn","产"],"ต้อง":["ต้อง","必须；得","tông","冬"],"ทน":["ทน","忍受","thon","通"],"กับ":["กับ","与；和","kàp","嘎p"],"ทุก":["ทุก","每；所有","thúk","图k"],"สิ่ง":["สิ่ง","事物","sìng","星"],"ปิด":["ปิด","关闭","pìt","笔t"],"บัง":["บัง","遮挡","bang","邦"],"ความ":["ความ","名词化成分","khwaam","夸姆"],"จริง":["จริง","真实","jing","经"],"ใน":["ใน","里","nai","奈"],"ใจ":["ใจ","心","jai","哉"],"ทุกๆ":["ทุกๆ","每一(叠词强调)","thúk thúk","图k·图k"],"อย่าง":["อย่าง","种；样子","yàang","样"],"ครั้ง":["ครั้ง","次；回","khráng","克朗"],"เรา":["เรา","我们","rao","劳"],"พบ":["พบ","遇见","phóp","坡p"],"กัน":["กัน","相互；一起","kan","甘"],"เธอ":["เธอ","你","thəə","特（长元音）"],"หัน":["หัน","转(头)","hǎn","汗"],"มา":["มา","来","maa","玛"],"เฉยๆ":["เฉยๆ","若无其事，冷淡","chǐa chǐa","切·切"],"มั้ย":["มั้ย","吗(口语)","mâi","卖"],"ฝืน":["ฝืน","强忍，违心","fǐin","芬"],"ได้":["ได้","得以；能","dâi","代"],"ยิน":["ยิน","听见","yin","因"],"ไหม":["ไหม","吗","mǎi","买"],"หัว":["หัว","头","hǔa","花"],"มัน":["มัน","它","man","曼"],"กำลัง":["กำลัง","正在","kamlang","甘朗"],"บอก":["บอก","说，告诉","bàak","保k"],"รัก":["รัก","爱","rák","拉k"],"อยู่":["อยู่","在；停留","yùu","雨"],"แต่":["แต่","但是","tàe","带"],"อาจ":["อาจ","也许；能够","àat","阿t"],"จะ":["จะ","会，将","ja","假"],"เปิด":["เปิด","打开","pèet","贝t"],"เผย":["เผย","摊开，显露","phǒei","剖"],"ออก":["ออก","出","àak","奥k"],"ไป":["ไป","去","pai","百"],"ให้":["ให้","给；让","hâi","害"],"ใคร":["ใคร","谁","khrai","克赖"],"ยัง":["ยัง","仍然；还","yang","扬"],"คอย":["คอย","等待","khoi","阔i"],"ตรง":["ตรง","…处","trong","中"],"นั้น":["นั้น","那个","nán","难"],"รอ":["รอ","等待","roo","若"],"ดู":["ดู","看","duu","杜"],"หวัง":["หวัง","希望","wǎng","旺"],"เพียง":["เพียง","仅仅","phiiang","飘"],"แค่":["แค่","只","khâe","凯"],"สัก":["สัก","某个；约","sàk","萨k"],"วัน":["วัน","天；日","wan","万"],"หนึ่ง":["หนึ่ง","一","nùeng","能"],"ทั้งที่":["ทั้งที่","即使，明明","tháng thîi","唐·梯"],"ก็":["ก็","就；也","kɔ̂ɔ","高"],"รู้สึก":["รู้สึก","感觉","rúu-sùek","儒·色k"],"ส่วน":["ส่วน","部分","sùan","蒜"],"ลึก":["ลึก","深","lʉ́k","绿k"],"ข้าง":["ข้าง","边，侧","khâang","康"],"กล้า":["กล้า","敢","glâa","格腊"],"และ":["และ","和；而且","láe","莱"],"คน":["คน","人","khon","坤"],"นี้":["นี้","这个","níi","尼"],"ขอ":["ขอ","求，愿","khǎaw","考"],"ใกล้":["ใกล้","近","klâi","格莱"],"ไกล":["ไกล","远","klai","格莱"],"เกิน":["เกิน","超过","koen","根（长元音）"],"กว่า":["กว่า","比；超过","kwàa","瓜"],"พูด":["พูด","说","phûut","普t"],"คำ":["คำ","词；话","kham","坎姆"],"มอง":["มอง","看；望","mɔɔng","芒"],"เห็น":["เห็น","看见","hěn","很"],"เมื่อ":["เมื่อ","当…时","mûea","缪（长元音）"],"จน":["จน","直到；到…的程度","jon","忠"],"อยาก":["อยาก","想要","yàak","亚k"],"หยุด":["หยุด","停止","yùt","玉t"],"หายใจ":["หายใจ","呼吸","hǎai-jai","海·哉"],"เพราะ":["เพราะ","因为","phró","坡"],"บังเอิญ":["บังเอิญ","碰巧","bang-oen","邦·恩"],"เจอ":["เจอ","遇见","jəə","哲（长元音）"],"เคย":["เคย","曾经","khoei","科伊"],"เข้าใจ":["เข้าใจ","理解","khâo-jai","靠·哉"],"ถ้า":["ถ้า","如果","thâa","踏"],"คุย":["คุย","聊天","khui","奎"],"คง":["คง","大概；恐怕","khong","孔"],"ตัวเอง":["ตัวเอง","自己","tua-eeng","多·英"],"ทำไม":["ทำไม","为什么","tham-mai","探姆·迈"],"เพื่อ":["เพื่อ","为了","phûea","颇（长元音）"],"คำตอบ":["คำตอบ","答案","kham-tɔ̀ɔp","坎姆·多p"],"ทางเดิน":["ทางเดิน","道路","thaang-doen","汤·登"],"สอง":["สอง","二；两","sǒong","松"],"ตัดสินใจ":["ตัดสินใจ","决定","tàt-sǐn-jai","达t·信·哉"],"ไหน":["ไหน","哪；哪里","nǎi","奶"],"หรือ":["หรือ","或者；疑问连接","rǔue","如（长元音）"],"เปล่า":["เปล่า","没有；吗","plàao","普劳"],"เป็น":["เป็น","是；成为","pen","奔"],"เช่น":["เช่น","像；例如","chên","切恩"],"ไร":["ไร","怎样（เช่นไร）","rai","赖"],"หรอก":["หรอก","加强语气，常用于否定","rɔ̀ɔk","若k"],"คิดถึง":["คิดถึง","想念","khít-thǔeng","奇t·腾"],"หน้าตา":["หน้าตา","外表；模样","nâa-taa","那·达"],"ต่าง":["ต่าง","不同；各自","tàang","当"],"สัมผัส":["สัมผัส","触碰；感受到","sǎm-phàt","桑·帕t"],"รับรู้":["รับรู้","感知；察觉","ráp-rúu","拉p·儒"],"ด้วย":["ด้วย","用；和","dûai","对"],"บาง":["บาง","某些","baang","邦"],"ตา":["ตา","眼睛","taa","达"],"เหงา":["เหงา","寂寞","ngǎo","敖（鼻音起首）"],"มี":["มี","有","mii","咪"],"ทำ":["ทำ","做","tham","探姆"],"ชื่นใจ":["ชื่นใจ","舒心；心旷神怡","chûen-jai","春·哉"],"มั่นใจ":["มั่นใจ","确信","mân-jai","曼·哉"],"เรียนรู้":["เรียนรู้","学习；领会","rian-rúu","连·儒"],"ลม":["ลม","风","lom","隆"],"เย็น":["เย็น","凉；冷","yen","烟"],"เท่าไหร่":["เท่าไหร่","多少；多大程度","thâo-rài","套·赖"],"ไออุ่น":["ไออุ่น","暖意；温暖的气息","ai-ùn","哎·温"],"ยาม":["ยาม","时刻","yaam","亚姆"],"เช้า":["เช้า","早晨","cháao","超"],"ของ":["ของ","的；属于","khɔ̌ɔng","孔"],"เหมือน":["เหมือน","像；相同","mǔean","缅"],"เลย":["เลย","完全；加强语气","loei","勒伊"],"เท่า":["เท่า","等于；这么多","thâo","套"],"ไง":["ไง","怎样（口语）","ngai","艾（鼻音起首）"],"เพลง":["เพลง","歌","phleeng","普棱"],"ยิ้ม":["ยิ้ม","微笑","yím","印姆"],"หมาย":["หมาย","含义；意思","mǎai","买（长元音）"],"ฟัง":["ฟัง","听","fang","芳"]};
+  const keys = Object.keys(lexicon).sort((a,b)=>b.length-a.length);
+  const escape = text => String(text).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  let segmenter;
+  try { if(typeof Intl.Segmenter === 'function') segmenter = new Intl.Segmenter('th',{granularity:'word'}); } catch (_) {}
+  function split(text){
+    const result=[];
+    // 已校对词库优先，保留 รู้สึก、ตัวเอง 等完整词；未知词才用分词器定位边界。
+    const parts=segmenter ? Array.from(segmenter.segment(text), item=>({text:item.segment,index:item.index})) : [{text,index:0}];
+    let cursor=0,partIndex=0;
+    while(cursor<text.length){
+      if(/\s/.test(text[cursor])){cursor++;continue;}
+      const found=keys.find(key=>text.startsWith(key,cursor));
+      if(found){result.push(lexicon[found]);cursor+=found.length;continue;}
+      while(partIndex<parts.length-1 && parts[partIndex].index+parts[partIndex].text.length<=cursor)partIndex++;
+      const end=Math.max(cursor+1,parts[partIndex].index+parts[partIndex].text.length);
+      const unknown=text.slice(cursor,end);result.push([unknown,'词义待补','','']);cursor=end;
+    }
+    return result;
+  }
+  function card(w,attribute){
+    return '<button type="button" class="w" '+(attribute||'data-say')+'="'+escape(w[0])+'" aria-pressed="false" aria-label="朗读 '+escape(w[0])+'">'+
+      '<span class="w-th" lang="th">'+escape(w[0])+'</span><span class="w-zh">'+escape(w[1]||'词义待补')+'</span>'+
+      (w[3]?'<span class="w-cy">'+escape(w[3])+'</span>':'')+(w[2]?'<span class="w-rom">'+escape(w[2])+'</span>':'')+'</button>';
+  }
+  function cards(text,attribute){return split(text).map(w=>card(w,attribute)).join('');}
+  window.ThaiLyricCards={lexicon,split,card,cards};
+})();
+</script>
 </head>
 <body class="skin-vinyl">
 <div class="ghost" aria-hidden="true">ไม่ต่างกัน</div>
@@ -364,13 +421,13 @@ button.say {
       <span class="w big demo-card"><span class="w-jp">ไม่ต่างกัน</span><span class="w-rom">mai tang kan</span><span class="w-zh">没有什么不同</span></span>
       <span class="w demo-card"><span class="w-jp">ด้วยใจ</span><span class="w-rom">duai chai</span><span class="w-zh">用心</span></span>
       <div style="flex:1;min-width:230px">
-        <p><b>每张卡 = 一个泰语词/短语</b>，从上到下：<span class="cy">泰文原词</span> → <span class="rom">拼读罗马音</span> → 中文意思</p>
+        <p><b>每张卡 = 一个泰语词</b>，从上到下：<span class="cy">泰文原词</span> → 中文词义 → 汉字音译（近似） → <span class="rom">罗马音</span></p>
         <p><b>泰文是拼音文字</b>但写法与读音有差别：声调不标、部分辅音簇简读；<span class="rom">罗马音</span>按实际读法转写，帮你对上音</p>
       </div>
     </div>
     <p style="margin-top:12px">📖 <b>歌词每行</b>：泰文原句 → <span class="rom">整句拼读</span> → 中文翻译 → 逐词卡片；<b>💡 注</b> 讲词义与语法</p>
     <p>🔊 <b>点任意词卡 / 行末 🔊 按钮</b> = 朗读 <span id="ttsState" style="color:var(--brick)"></span></p>
-    <p>🎼 罗马音为<b>实用拼读</b>(非严格 RTGS)，连字符分拍：<span class="rom">mai-tang-kan</span> = ไม่ต่างกัน</p>
+    <p>汉字音译只作入门提示，末尾 k / p / t 表示收尾，不另加元音；声调、长短音以罗马音和原声为准。🎼 罗马音为<b>实用拼读</b>(非严格 RTGS)，连字符分拍：<span class="rom">mai-tang-kan</span> = ไม่ต่างกัน</p>
   </div>
 
   <!-- 高频词速查 -->
@@ -397,92 +454,1146 @@ const FREQ = [
 
 /* 词卡: [韩文原词, 实际读音(无音变留空), 罗马音, 中文/语法释义] */
 const SECTIONS = [
-{ title:"🌫 Verse 1 · 爱是什么模样", items:[
-  { jp:"เธอเคยได้เห็นหรือเปล่าว่าความรักเป็นเช่นไร", rom:"thoe khoei dai hen ho plao wa khwam rak pen chen rai", zh:"你曾看见过吗 爱是什么模样",
-    note:"เธอ = 你;เคย = 曾经;หรือเปล่า = 吗(疑问);ความรัก = 爱;เป็นเช่นไร = 是什么样",
-    w:[["เธอเคยได้เห็น","","thoe khoei dai hen","你曾看见"],["หรือเปล่า","","ho plao","吗(疑问)"],["ความรักเป็นเช่นไร","","khwam rak pen chen rai","爱是什么模样"]] },
-  { jp:"ฉันไม่เห็นหรอก", rom:"chan mai hen rok", zh:"我不曾看见",
-    note:"ฉัน = 我;ไม่เห็น = 没看见;หรอก = 语气词(强调否定)",
-    w:[["ฉัน","","chan","我"],["ไม่เห็น","","mai hen","没看见"],["หรอก","","rok","语气词"]] },
-  { jp:"แต่ฉันก็รู้สึก", rom:"tae chan ko rusuk", zh:"但我能感受",
-    note:"แต่ = 但;ก็ = 就/也;รู้สึก = 感觉",
-    w:[["แต่ฉัน","","tae chan","但我"],["ก็รู้สึก","","ko rusuk","能感受"]] },
-  { jp:"รู้ไหมว่าความคิดถึง", rom:"ru mai wa khwam khit thueng", zh:"知道吗 那思念",
-    note:"รู้ไหม = 知道吗;ความคิดถึง = 思念(名词化)",
-    w:[["รู้ไหม","","ru mai","知道吗"],["ว่าความคิดถึง","","wa khwam khit thueng","那思念"]] },
-  { jp:"มันหน้าตาเป็นเช่นไร", rom:"man na ta pen chen rai", zh:"它是什么模样",
-    note:"มัน = 它;หน้าตา = 面貌;เป็นเช่นไร = 是什么样",
-    w:[["มันหน้าตา","","man na ta","它的面貌"],["เป็นเช่นไร","","pen chen rai","是什么样"]] },
-  { jp:"ฉันไม่รู้หรอก", rom:"chan mai ru rok", zh:"我不知道",
-    w:[["ฉัน","","chan","我"],["ไม่รู้หรอก","","mai ru rok","不知道"]] },
-  { jp:"แต่ฉันก็รู้สึก", rom:"tae chan ko rusuk", zh:"但我能感受",
-    w:[["แต่ฉัน","","tae chan","但我"],["ก็รู้สึก","","ko rusuk","能感受"]] },
-]},
-{ title:"🌹 Chorus · 我们没什么不同", cls:"chorus", items:[
-  { id:"m1", jp:"ไม่ต่างกัน", rom:"mai tang kan", zh:"没有什么不同",
-    note:"ไม่ = 不;ต่าง = 不同;กัน = 互相 → ไม่ต่างกัน = 没什么不同(歌名题眼)",
-    w:[["ไม่","","mai","不"],["ต่างกัน","","tang kan","不同"]] },
-  { id:"m2", jp:"กับใจฉันหรอก", rom:"kap chai chan rok", zh:"和我的心一样",
-    note:"กับ = 和;ใจ = 心;ฉัน = 我;หรอก = 语气词",
-    w:[["กับใจฉัน","","kap chai chan","和我的心"],["หรอก","","rok","语气词"]] },
-  { id:"m3", jp:"สิ่งนั้นที่เธอสัมผัส", rom:"sing nan thi thoe samphat", zh:"你所触碰的那件事物",
-    note:"สิ่งนั้น = 那事物;ที่ = 关系代词;เธอ = 你;สัมผัส = 触碰",
-    w:[["สิ่งนั้น","","sing nan","那事物"],["ที่เธอสัมผัส","","thi thoe samphat","你所触碰的"]] },
-  { id:"m4", jp:"เราต่างรับรู้มันด้วยใจ", rom:"rao tang rap ru man duai chai", zh:"我们都用心感知",
-    note:"เรา = 我们;ต่าง = 各自;รับรู้ = 感知;มัน = 它;ด้วยใจ = 用心",
-    w:[["เราต่างรับรู้","","rao tang rap ru","我们都感知"],["มันด้วยใจ","","man duai chai","它用心"]] },
-  { id:"m5", jp:"บางสิ่งเราอาจไม่เห็นมันด้วยตา", rom:"bang sing rao at mai hen man duai ta", zh:"有些东西我们或许用眼睛看不见",
-    note:"บางสิ่ง = 有些事物;อาจ = 或许;ไม่เห็น = 看不见;ด้วยตา = 用眼睛",
-    w:[["บางสิ่ง","","bang sing","有些事物"],["เราอาจไม่เห็น","","rao at mai hen","我们或许看不见"],["มันด้วยตา","","man duai ta","它用眼睛"]] },
-  { id:"m6", jp:"แต่เรารับรู้มันด้วยใจ", rom:"tae rao rap ru man duai chai", zh:"但我们用心感知",
-    w:[["แต่เรา","","tae rao","但我们"],["รับรู้มันด้วยใจ","","rap ru man duai chai","用心感知它"]] },
-  { id:"m7", jp:"เราไม่ต่างกัน", rom:"rao mai tang kan", zh:"我们没有什么不同",
-    w:[["เรา","","rao","我们"],["ไม่ต่างกัน","","mai tang kan","没有什么不同"]] },
-]},
-{ title:"💌 Verse 2 · 寂寞时有你", items:[
-  { jp:"ทุกครั้งที่เหงาก็มีเธอ", rom:"thuk khrang thi ngao ko mi thoe", zh:"每当寂寞时总有你在",
-    note:"ทุกครั้ง = 每次;เหงา = 寂寞;ก็มีเธอ = 就有你",
-    w:[["ทุกครั้งที่เหงา","","thuk khrang thi ngao","每当寂寞"],["ก็มีเธอ","","ko mi thoe","就有你"]] },
-  { jp:"ก็ทำให้ชื่นใจ", rom:"ko thamhai chuenchai", zh:"让我心旷神怡",
-    note:"ทำให้ = 使;ชื่นใจ = 舒心/神怡",
-    w:[["ก็ทำให้","","ko thamhai","就让"],["ชื่นใจ","","chuenchai","神怡"]] },
-  { jp:"และฉันมั่นใจ", rom:"lae chan manchai", zh:"而我确信",
-    w:[["และฉัน","","lae chan","而我"],["มั่นใจ","","manchai","确信"]] },
-  { jp:"ว่าเธอก็รู้สึก", rom:"wa thoe ko rusuk", zh:"你也一样感受得到",
-    w:[["ว่าเธอ","","wa thoe","你也"],["ก็รู้สึก","","ko rusuk","感受得到"]] },
-]},
-{ title:"🔁 Chorus 2 · 没什么不同(第二遍)", items:[
-  { fold:"没有什么不同…(第二遍,บางส่วน→บางอย่าง 变体)", lines:[
-    { ref:"m1" }, { ref:"m2" }, { ref:"m3" }, { ref:"m4" },
-    { jp:"บางอย่าง", rom:"bang yang", zh:"有些东西", w:[["บางอย่าง","","bang yang","有些东西"]] },
-    { jp:"ไม่อาจมองเห็นมันด้วยตา", rom:"mai at mong hen man duai ta", zh:"无法用眼睛看见",
-      w:[["ไม่อาจมองเห็น","","mai at mong hen","无法看见"],["มันด้วยตา","","man duai ta","它用眼睛"]] },
-    { jp:"แต่เราเรียนรู้มันด้วยใจ", rom:"tae rao rian ru man duai chai", zh:"但我们用心领会",
-      w:[["แต่เราเรียนรู้","","tae rao rian ru","但我们领会"],["มันด้วยใจ","","man duai chai","它用心"]] },
-    { ref:"m7" },
-  ]},
-]},
-{ title:"🌬 Bridge · 凉风与晨暖", items:[
-  { jp:"ลมเย็นที่เธอสัมผัส", rom:"lom yen thi thoe samphat", zh:"你所触碰的凉风",
-    note:"ลมเย็น = 凉风;ที่เธอสัมผัส = 你所触碰的",
-    w:[["ลมเย็น","","lom yen","凉风"],["ที่เธอสัมผัส","","thi thoe samphat","你所触碰的"]] },
-  { jp:"ไม่ต่างกับฉันเท่าไหร่", rom:"mai tang kap chan thaorai", zh:"和我这边的没什么两样",
-    note:"ไม่ต่างกับ = 与…没什么不同;ฉัน = 我;เท่าไหร่ = 多少/两样",
-    w:[["ไม่ต่างกับฉัน","","mai tang kap chan","和我没什么不同"],["เท่าไหร่","","thaorai","两样"]] },
-  { jp:"ไออุ่นยามเช้าของทุกวัน", rom:"ai un yam chao khong thuk wan", zh:"每天清晨的暖意",
-    note:"ไออุ่น = 暖意;ยามเช้า = 清晨;ของทุกวัน = 每天的",
-    w:[["ไออุ่น","","ai un","暖意"],["ยามเช้า","","yam chao","清晨"],["ของทุกวัน","","khong thuk wan","每天的"]] },
-  { jp:"ก็เหมือนว่ามันไม่ต่างกันกับใจฉันเลย", rom:"ko muean wa man mai tang kan kap chai chan loei", zh:"就好像和我的心没有分别",
-    note:"ก็เหมือนว่า = 就好像;ไม่ต่างกันกับ = 与…没分别;ใจฉัน = 我的心;เลย = 完全",
-    w:[["ก็เหมือนว่า","","ko muean wa","就好像"],["มันไม่ต่างกัน","","man mai tang kan","它没分别"],["กับใจฉันเลย","","kap chai chan loei","和我的心完全"]] },
-]},
-{ title:"🌹 Final Chorus · 用心感知", cls:"chorus", items:[
-  { ref:"m3" }, { ref:"m4" },
-  { jp:"บางอย่าง", rom:"bang yang", zh:"有些东西", w:[["บางอย่าง","","bang yang","有些东西"]] },
-  { jp:"ไม่อาจมองเห็นมันด้วยตา", rom:"mai at mong hen man duai ta", zh:"无法用眼睛看见",
-    w:[["ไม่อาจมองเห็น","","mai at mong hen","无法看见"],["มันด้วยตา","","man duai ta","它用眼睛"]] },
-  { ref:"m6" }, { ref:"m7" },
-]},
+  {
+    "title": "🌫 Verse 1 · 爱是什么模样",
+    "items": [
+      {
+        "jp": "เธอเคยได้เห็นหรือเปล่าว่าความรักเป็นเช่นไร",
+        "rom": "thoe khoei dai hen ho plao wa khwam rak pen chen rai",
+        "zh": "你曾看见过吗 爱是什么模样",
+        "note": "เธอ = 你;เคย = 曾经;หรือเปล่า = 吗(疑问);ความรัก = 爱;เป็นเช่นไร = 是什么样",
+        "w": [
+          [
+            "เธอ",
+            "你",
+            "thəə",
+            "特（长元音）"
+          ],
+          [
+            "เคย",
+            "曾经",
+            "khoei",
+            "科伊"
+          ],
+          [
+            "ได้",
+            "得以；能",
+            "dâi",
+            "代"
+          ],
+          [
+            "เห็น",
+            "看见",
+            "hěn",
+            "很"
+          ],
+          [
+            "หรือ",
+            "或者；疑问连接",
+            "rǔue",
+            "如（长元音）"
+          ],
+          [
+            "เปล่า",
+            "没有；吗",
+            "plàao",
+            "普劳"
+          ],
+          [
+            "ว่า",
+            "引出所说的内容",
+            "wâa",
+            "哇"
+          ],
+          [
+            "ความ",
+            "名词化成分",
+            "khwaam",
+            "夸姆"
+          ],
+          [
+            "รัก",
+            "爱",
+            "rák",
+            "拉k"
+          ],
+          [
+            "เป็น",
+            "是；成为",
+            "pen",
+            "奔"
+          ],
+          [
+            "เช่น",
+            "像；例如",
+            "chên",
+            "切恩"
+          ],
+          [
+            "ไร",
+            "怎样（เช่นไร）",
+            "rai",
+            "赖"
+          ]
+        ]
+      },
+      {
+        "jp": "ฉันไม่เห็นหรอก",
+        "rom": "chan mai hen rok",
+        "zh": "我不曾看见",
+        "note": "ฉัน = 我;ไม่เห็น = 没看见;หรอก = 语气词(强调否定)",
+        "w": [
+          [
+            "ฉัน",
+            "我",
+            "chǎn",
+            "产"
+          ],
+          [
+            "ไม่",
+            "不；没有",
+            "mâi",
+            "迈"
+          ],
+          [
+            "เห็น",
+            "看见",
+            "hěn",
+            "很"
+          ],
+          [
+            "หรอก",
+            "加强语气，常用于否定",
+            "rɔ̀ɔk",
+            "若k"
+          ]
+        ]
+      },
+      {
+        "jp": "แต่ฉันก็รู้สึก",
+        "rom": "tae chan ko rusuk",
+        "zh": "但我能感受",
+        "note": "แต่ = 但;ก็ = 就/也;รู้สึก = 感觉",
+        "w": [
+          [
+            "แต่",
+            "但是",
+            "tàe",
+            "带"
+          ],
+          [
+            "ฉัน",
+            "我",
+            "chǎn",
+            "产"
+          ],
+          [
+            "ก็",
+            "就；也",
+            "kɔ̂ɔ",
+            "高"
+          ],
+          [
+            "รู้สึก",
+            "感觉",
+            "rúu-sùek",
+            "儒·色k"
+          ]
+        ]
+      },
+      {
+        "jp": "รู้ไหมว่าความคิดถึง",
+        "rom": "ru mai wa khwam khit thueng",
+        "zh": "知道吗 那思念",
+        "note": "รู้ไหม = 知道吗;ความคิดถึง = 思念(名词化)",
+        "w": [
+          [
+            "รู้",
+            "知道",
+            "rúu",
+            "儒（长元音）"
+          ],
+          [
+            "ไหม",
+            "吗",
+            "mǎi",
+            "买"
+          ],
+          [
+            "ว่า",
+            "引出所说的内容",
+            "wâa",
+            "哇"
+          ],
+          [
+            "ความ",
+            "名词化成分",
+            "khwaam",
+            "夸姆"
+          ],
+          [
+            "คิดถึง",
+            "想念",
+            "khít-thǔeng",
+            "奇t·腾"
+          ]
+        ]
+      },
+      {
+        "jp": "มันหน้าตาเป็นเช่นไร",
+        "rom": "man na ta pen chen rai",
+        "zh": "它是什么模样",
+        "note": "มัน = 它;หน้าตา = 面貌;เป็นเช่นไร = 是什么样",
+        "w": [
+          [
+            "มัน",
+            "它",
+            "man",
+            "曼"
+          ],
+          [
+            "หน้าตา",
+            "外表；模样",
+            "nâa-taa",
+            "那·达"
+          ],
+          [
+            "เป็น",
+            "是；成为",
+            "pen",
+            "奔"
+          ],
+          [
+            "เช่น",
+            "像；例如",
+            "chên",
+            "切恩"
+          ],
+          [
+            "ไร",
+            "怎样（เช่นไร）",
+            "rai",
+            "赖"
+          ]
+        ]
+      },
+      {
+        "jp": "ฉันไม่รู้หรอก",
+        "rom": "chan mai ru rok",
+        "zh": "我不知道",
+        "w": [
+          [
+            "ฉัน",
+            "我",
+            "chǎn",
+            "产"
+          ],
+          [
+            "ไม่",
+            "不；没有",
+            "mâi",
+            "迈"
+          ],
+          [
+            "รู้",
+            "知道",
+            "rúu",
+            "儒（长元音）"
+          ],
+          [
+            "หรอก",
+            "加强语气，常用于否定",
+            "rɔ̀ɔk",
+            "若k"
+          ]
+        ]
+      },
+      {
+        "jp": "แต่ฉันก็รู้สึก",
+        "rom": "tae chan ko rusuk",
+        "zh": "但我能感受",
+        "w": [
+          [
+            "แต่",
+            "但是",
+            "tàe",
+            "带"
+          ],
+          [
+            "ฉัน",
+            "我",
+            "chǎn",
+            "产"
+          ],
+          [
+            "ก็",
+            "就；也",
+            "kɔ̂ɔ",
+            "高"
+          ],
+          [
+            "รู้สึก",
+            "感觉",
+            "rúu-sùek",
+            "儒·色k"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "title": "🌹 Chorus · 我们没什么不同",
+    "cls": "chorus",
+    "items": [
+      {
+        "id": "m1",
+        "jp": "ไม่ต่างกัน",
+        "rom": "mai tang kan",
+        "zh": "没有什么不同",
+        "note": "ไม่ = 不;ต่าง = 不同;กัน = 互相 → ไม่ต่างกัน = 没什么不同(歌名题眼)",
+        "w": [
+          [
+            "ไม่",
+            "不；没有",
+            "mâi",
+            "迈"
+          ],
+          [
+            "ต่าง",
+            "不同；各自",
+            "tàang",
+            "当"
+          ],
+          [
+            "กัน",
+            "相互；一起",
+            "kan",
+            "甘"
+          ]
+        ]
+      },
+      {
+        "id": "m2",
+        "jp": "กับใจฉันหรอก",
+        "rom": "kap chai chan rok",
+        "zh": "和我的心一样",
+        "note": "กับ = 和;ใจ = 心;ฉัน = 我;หรอก = 语气词",
+        "w": [
+          [
+            "กับ",
+            "与；和",
+            "kàp",
+            "嘎p"
+          ],
+          [
+            "ใจ",
+            "心",
+            "jai",
+            "哉"
+          ],
+          [
+            "ฉัน",
+            "我",
+            "chǎn",
+            "产"
+          ],
+          [
+            "หรอก",
+            "加强语气，常用于否定",
+            "rɔ̀ɔk",
+            "若k"
+          ]
+        ]
+      },
+      {
+        "id": "m3",
+        "jp": "สิ่งนั้นที่เธอสัมผัส",
+        "rom": "sing nan thi thoe samphat",
+        "zh": "你所触碰的那件事物",
+        "note": "สิ่งนั้น = 那事物;ที่ = 关系代词;เธอ = 你;สัมผัส = 触碰",
+        "w": [
+          [
+            "สิ่ง",
+            "事物",
+            "sìng",
+            "星"
+          ],
+          [
+            "นั้น",
+            "那个",
+            "nán",
+            "难"
+          ],
+          [
+            "ที่",
+            "的；在；当…时",
+            "thîi",
+            "梯"
+          ],
+          [
+            "เธอ",
+            "你",
+            "thəə",
+            "特（长元音）"
+          ],
+          [
+            "สัมผัส",
+            "触碰；感受到",
+            "sǎm-phàt",
+            "桑·帕t"
+          ]
+        ]
+      },
+      {
+        "id": "m4",
+        "jp": "เราต่างรับรู้มันด้วยใจ",
+        "rom": "rao tang rap ru man duai chai",
+        "zh": "我们都用心感知",
+        "note": "เรา = 我们;ต่าง = 各自;รับรู้ = 感知;มัน = 它;ด้วยใจ = 用心",
+        "w": [
+          [
+            "เรา",
+            "我们",
+            "rao",
+            "劳"
+          ],
+          [
+            "ต่าง",
+            "不同；各自",
+            "tàang",
+            "当"
+          ],
+          [
+            "รับรู้",
+            "感知；察觉",
+            "ráp-rúu",
+            "拉p·儒"
+          ],
+          [
+            "มัน",
+            "它",
+            "man",
+            "曼"
+          ],
+          [
+            "ด้วย",
+            "用；和",
+            "dûai",
+            "对"
+          ],
+          [
+            "ใจ",
+            "心",
+            "jai",
+            "哉"
+          ]
+        ]
+      },
+      {
+        "id": "m5",
+        "jp": "บางสิ่งเราอาจไม่เห็นมันด้วยตา",
+        "rom": "bang sing rao at mai hen man duai ta",
+        "zh": "有些东西我们或许用眼睛看不见",
+        "note": "บางสิ่ง = 有些事物;อาจ = 或许;ไม่เห็น = 看不见;ด้วยตา = 用眼睛",
+        "w": [
+          [
+            "บาง",
+            "某些",
+            "baang",
+            "邦"
+          ],
+          [
+            "สิ่ง",
+            "事物",
+            "sìng",
+            "星"
+          ],
+          [
+            "เรา",
+            "我们",
+            "rao",
+            "劳"
+          ],
+          [
+            "อาจ",
+            "也许；能够",
+            "àat",
+            "阿t"
+          ],
+          [
+            "ไม่",
+            "不；没有",
+            "mâi",
+            "迈"
+          ],
+          [
+            "เห็น",
+            "看见",
+            "hěn",
+            "很"
+          ],
+          [
+            "มัน",
+            "它",
+            "man",
+            "曼"
+          ],
+          [
+            "ด้วย",
+            "用；和",
+            "dûai",
+            "对"
+          ],
+          [
+            "ตา",
+            "眼睛",
+            "taa",
+            "达"
+          ]
+        ]
+      },
+      {
+        "id": "m6",
+        "jp": "แต่เรารับรู้มันด้วยใจ",
+        "rom": "tae rao rap ru man duai chai",
+        "zh": "但我们用心感知",
+        "w": [
+          [
+            "แต่",
+            "但是",
+            "tàe",
+            "带"
+          ],
+          [
+            "เรา",
+            "我们",
+            "rao",
+            "劳"
+          ],
+          [
+            "รับรู้",
+            "感知；察觉",
+            "ráp-rúu",
+            "拉p·儒"
+          ],
+          [
+            "มัน",
+            "它",
+            "man",
+            "曼"
+          ],
+          [
+            "ด้วย",
+            "用；和",
+            "dûai",
+            "对"
+          ],
+          [
+            "ใจ",
+            "心",
+            "jai",
+            "哉"
+          ]
+        ]
+      },
+      {
+        "id": "m7",
+        "jp": "เราไม่ต่างกัน",
+        "rom": "rao mai tang kan",
+        "zh": "我们没有什么不同",
+        "w": [
+          [
+            "เรา",
+            "我们",
+            "rao",
+            "劳"
+          ],
+          [
+            "ไม่",
+            "不；没有",
+            "mâi",
+            "迈"
+          ],
+          [
+            "ต่าง",
+            "不同；各自",
+            "tàang",
+            "当"
+          ],
+          [
+            "กัน",
+            "相互；一起",
+            "kan",
+            "甘"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "title": "💌 Verse 2 · 寂寞时有你",
+    "items": [
+      {
+        "jp": "ทุกครั้งที่เหงาก็มีเธอ",
+        "rom": "thuk khrang thi ngao ko mi thoe",
+        "zh": "每当寂寞时总有你在",
+        "note": "ทุกครั้ง = 每次;เหงา = 寂寞;ก็มีเธอ = 就有你",
+        "w": [
+          [
+            "ทุก",
+            "每；所有",
+            "thúk",
+            "图k"
+          ],
+          [
+            "ครั้ง",
+            "次；回",
+            "khráng",
+            "克朗"
+          ],
+          [
+            "ที่",
+            "的；在；当…时",
+            "thîi",
+            "梯"
+          ],
+          [
+            "เหงา",
+            "寂寞",
+            "ngǎo",
+            "敖（鼻音起首）"
+          ],
+          [
+            "ก็",
+            "就；也",
+            "kɔ̂ɔ",
+            "高"
+          ],
+          [
+            "มี",
+            "有",
+            "mii",
+            "咪"
+          ],
+          [
+            "เธอ",
+            "你",
+            "thəə",
+            "特（长元音）"
+          ]
+        ]
+      },
+      {
+        "jp": "ก็ทำให้ชื่นใจ",
+        "rom": "ko thamhai chuenchai",
+        "zh": "让我心旷神怡",
+        "note": "ทำให้ = 使;ชื่นใจ = 舒心/神怡",
+        "w": [
+          [
+            "ก็",
+            "就；也",
+            "kɔ̂ɔ",
+            "高"
+          ],
+          [
+            "ทำ",
+            "做",
+            "tham",
+            "探姆"
+          ],
+          [
+            "ให้",
+            "给；让",
+            "hâi",
+            "害"
+          ],
+          [
+            "ชื่นใจ",
+            "舒心；心旷神怡",
+            "chûen-jai",
+            "春·哉"
+          ]
+        ]
+      },
+      {
+        "jp": "และฉันมั่นใจ",
+        "rom": "lae chan manchai",
+        "zh": "而我确信",
+        "w": [
+          [
+            "และ",
+            "和；而且",
+            "láe",
+            "莱"
+          ],
+          [
+            "ฉัน",
+            "我",
+            "chǎn",
+            "产"
+          ],
+          [
+            "มั่นใจ",
+            "确信",
+            "mân-jai",
+            "曼·哉"
+          ]
+        ]
+      },
+      {
+        "jp": "ว่าเธอก็รู้สึก",
+        "rom": "wa thoe ko rusuk",
+        "zh": "你也一样感受得到",
+        "w": [
+          [
+            "ว่า",
+            "引出所说的内容",
+            "wâa",
+            "哇"
+          ],
+          [
+            "เธอ",
+            "你",
+            "thəə",
+            "特（长元音）"
+          ],
+          [
+            "ก็",
+            "就；也",
+            "kɔ̂ɔ",
+            "高"
+          ],
+          [
+            "รู้สึก",
+            "感觉",
+            "rúu-sùek",
+            "儒·色k"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "title": "🔁 Chorus 2 · 没什么不同(第二遍)",
+    "items": [
+      {
+        "fold": "没有什么不同…(第二遍,บางส่วน→บางอย่าง 变体)",
+        "lines": [
+          {
+            "ref": "m1"
+          },
+          {
+            "ref": "m2"
+          },
+          {
+            "ref": "m3"
+          },
+          {
+            "ref": "m4"
+          },
+          {
+            "jp": "บางอย่าง",
+            "rom": "bang yang",
+            "zh": "有些东西",
+            "w": [
+              [
+                "บาง",
+                "某些",
+                "baang",
+                "邦"
+              ],
+              [
+                "อย่าง",
+                "种；样子",
+                "yàang",
+                "样"
+              ]
+            ]
+          },
+          {
+            "jp": "ไม่อาจมองเห็นมันด้วยตา",
+            "rom": "mai at mong hen man duai ta",
+            "zh": "无法用眼睛看见",
+            "w": [
+              [
+                "ไม่",
+                "不；没有",
+                "mâi",
+                "迈"
+              ],
+              [
+                "อาจ",
+                "也许；能够",
+                "àat",
+                "阿t"
+              ],
+              [
+                "มอง",
+                "看；望",
+                "mɔɔng",
+                "芒"
+              ],
+              [
+                "เห็น",
+                "看见",
+                "hěn",
+                "很"
+              ],
+              [
+                "มัน",
+                "它",
+                "man",
+                "曼"
+              ],
+              [
+                "ด้วย",
+                "用；和",
+                "dûai",
+                "对"
+              ],
+              [
+                "ตา",
+                "眼睛",
+                "taa",
+                "达"
+              ]
+            ]
+          },
+          {
+            "jp": "แต่เราเรียนรู้มันด้วยใจ",
+            "rom": "tae rao rian ru man duai chai",
+            "zh": "但我们用心领会",
+            "w": [
+              [
+                "แต่",
+                "但是",
+                "tàe",
+                "带"
+              ],
+              [
+                "เรา",
+                "我们",
+                "rao",
+                "劳"
+              ],
+              [
+                "เรียนรู้",
+                "学习；领会",
+                "rian-rúu",
+                "连·儒"
+              ],
+              [
+                "มัน",
+                "它",
+                "man",
+                "曼"
+              ],
+              [
+                "ด้วย",
+                "用；和",
+                "dûai",
+                "对"
+              ],
+              [
+                "ใจ",
+                "心",
+                "jai",
+                "哉"
+              ]
+            ]
+          },
+          {
+            "ref": "m7"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "🌬 Bridge · 凉风与晨暖",
+    "items": [
+      {
+        "jp": "ลมเย็นที่เธอสัมผัส",
+        "rom": "lom yen thi thoe samphat",
+        "zh": "你所触碰的凉风",
+        "note": "ลมเย็น = 凉风;ที่เธอสัมผัส = 你所触碰的",
+        "w": [
+          [
+            "ลม",
+            "风",
+            "lom",
+            "隆"
+          ],
+          [
+            "เย็น",
+            "凉；冷",
+            "yen",
+            "烟"
+          ],
+          [
+            "ที่",
+            "的；在；当…时",
+            "thîi",
+            "梯"
+          ],
+          [
+            "เธอ",
+            "你",
+            "thəə",
+            "特（长元音）"
+          ],
+          [
+            "สัมผัส",
+            "触碰；感受到",
+            "sǎm-phàt",
+            "桑·帕t"
+          ]
+        ]
+      },
+      {
+        "jp": "ไม่ต่างกับฉันเท่าไหร่",
+        "rom": "mai tang kap chan thaorai",
+        "zh": "和我这边的没什么两样",
+        "note": "ไม่ต่างกับ = 与…没什么不同;ฉัน = 我;เท่าไหร่ = 多少/两样",
+        "w": [
+          [
+            "ไม่",
+            "不；没有",
+            "mâi",
+            "迈"
+          ],
+          [
+            "ต่าง",
+            "不同；各自",
+            "tàang",
+            "当"
+          ],
+          [
+            "กับ",
+            "与；和",
+            "kàp",
+            "嘎p"
+          ],
+          [
+            "ฉัน",
+            "我",
+            "chǎn",
+            "产"
+          ],
+          [
+            "เท่าไหร่",
+            "多少；多大程度",
+            "thâo-rài",
+            "套·赖"
+          ]
+        ]
+      },
+      {
+        "jp": "ไออุ่นยามเช้าของทุกวัน",
+        "rom": "ai un yam chao khong thuk wan",
+        "zh": "每天清晨的暖意",
+        "note": "ไออุ่น = 暖意;ยามเช้า = 清晨;ของทุกวัน = 每天的",
+        "w": [
+          [
+            "ไออุ่น",
+            "暖意；温暖的气息",
+            "ai-ùn",
+            "哎·温"
+          ],
+          [
+            "ยาม",
+            "时刻",
+            "yaam",
+            "亚姆"
+          ],
+          [
+            "เช้า",
+            "早晨",
+            "cháao",
+            "超"
+          ],
+          [
+            "ของ",
+            "的；属于",
+            "khɔ̌ɔng",
+            "孔"
+          ],
+          [
+            "ทุก",
+            "每；所有",
+            "thúk",
+            "图k"
+          ],
+          [
+            "วัน",
+            "天；日",
+            "wan",
+            "万"
+          ]
+        ]
+      },
+      {
+        "jp": "ก็เหมือนว่ามันไม่ต่างกันกับใจฉันเลย",
+        "rom": "ko muean wa man mai tang kan kap chai chan loei",
+        "zh": "就好像和我的心没有分别",
+        "note": "ก็เหมือนว่า = 就好像;ไม่ต่างกันกับ = 与…没分别;ใจฉัน = 我的心;เลย = 完全",
+        "w": [
+          [
+            "ก็",
+            "就；也",
+            "kɔ̂ɔ",
+            "高"
+          ],
+          [
+            "เหมือน",
+            "像；相同",
+            "mǔean",
+            "缅"
+          ],
+          [
+            "ว่า",
+            "引出所说的内容",
+            "wâa",
+            "哇"
+          ],
+          [
+            "มัน",
+            "它",
+            "man",
+            "曼"
+          ],
+          [
+            "ไม่",
+            "不；没有",
+            "mâi",
+            "迈"
+          ],
+          [
+            "ต่าง",
+            "不同；各自",
+            "tàang",
+            "当"
+          ],
+          [
+            "กัน",
+            "相互；一起",
+            "kan",
+            "甘"
+          ],
+          [
+            "กับ",
+            "与；和",
+            "kàp",
+            "嘎p"
+          ],
+          [
+            "ใจ",
+            "心",
+            "jai",
+            "哉"
+          ],
+          [
+            "ฉัน",
+            "我",
+            "chǎn",
+            "产"
+          ],
+          [
+            "เลย",
+            "完全；加强语气",
+            "loei",
+            "勒伊"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "title": "🌹 Final Chorus · 用心感知",
+    "cls": "chorus",
+    "items": [
+      {
+        "ref": "m3"
+      },
+      {
+        "ref": "m4"
+      },
+      {
+        "jp": "บางอย่าง",
+        "rom": "bang yang",
+        "zh": "有些东西",
+        "w": [
+          [
+            "บาง",
+            "某些",
+            "baang",
+            "邦"
+          ],
+          [
+            "อย่าง",
+            "种；样子",
+            "yàang",
+            "样"
+          ]
+        ]
+      },
+      {
+        "jp": "ไม่อาจมองเห็นมันด้วยตา",
+        "rom": "mai at mong hen man duai ta",
+        "zh": "无法用眼睛看见",
+        "w": [
+          [
+            "ไม่",
+            "不；没有",
+            "mâi",
+            "迈"
+          ],
+          [
+            "อาจ",
+            "也许；能够",
+            "àat",
+            "阿t"
+          ],
+          [
+            "มอง",
+            "看；望",
+            "mɔɔng",
+            "芒"
+          ],
+          [
+            "เห็น",
+            "看见",
+            "hěn",
+            "很"
+          ],
+          [
+            "มัน",
+            "它",
+            "man",
+            "曼"
+          ],
+          [
+            "ด้วย",
+            "用；和",
+            "dûai",
+            "对"
+          ],
+          [
+            "ตา",
+            "眼睛",
+            "taa",
+            "达"
+          ]
+        ]
+      },
+      {
+        "ref": "m6"
+      },
+      {
+        "ref": "m7"
+      }
+    ]
+  }
 ];
 
 /* ================= 渲染 ================= */
@@ -600,7 +1711,8 @@ const SECTIONS = [
     const voice = speechSynthesis.getVoices().find(item =>
       item.lang.toLowerCase().startsWith(speech.lang.slice(0, 2))
     );
-    if (voice) speech.voice = voice;
+    if (!voice) { showAudioError("这个词尚未收录音频，设备也没有泰语语音；请跟原曲练习。"); return; }
+    speech.voice = voice;
     speech.rate = 0.85;
     speech.onstart = () => {
       if (attempt !== requestNumber) return;
@@ -713,13 +1825,7 @@ const SECTIONS = [
     });
   });
 
-  function wcard(w){
-    return '<span class="w" data-say="'+w[0].replace(/"/g,"&quot;").replace(/\s*\(.*?\)\s*$/,"")+'">'+
-      '<span class="w-jp">'+w[0]+'</span>'+
-      (w[1] ? '<span class="w-kn">'+w[1]+'</span>' : '')+
-      '<span class="w-rom">'+w[2]+'</span>'+
-      '<span class="w-zh">'+w[3]+'</span></span>';
-  }
+  function wcard(w){ return ThaiLyricCards.card(w, 'data-say'); }
 
   let NO = 0;
   function lineHtml(ln){
@@ -732,7 +1838,7 @@ const SECTIONS = [
         (say ? '<button class="say" data-say="'+say.replace(/"/g,"&quot;")+'" title="朗读整句">🔊</button>' : '')+'</p>'+
       '<p class="rom-line">'+ln.rom+'</p>'+
       '<p class="zh-line">'+ln.zh+'</p>'+
-      (ln.w && ln.w.length ? '<div class="words">'+ln.w.map(wcard).join('')+'</div>' : '')+
+      (ln.w && ln.w.length ? '<div class="words lyric-words">'+ln.w.map(wcard).join('')+'</div>' : '')+
       (ln.note ? '<p class="note">💡 '+ln.note+'</p>' : '')+
       '</div>';
   }
