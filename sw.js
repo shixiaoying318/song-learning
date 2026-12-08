@@ -5,7 +5,7 @@
    - 同源静态资源（发音包 / 主题脚本 / 图标）：缓存优先 + 后台静默更新
    - 跨域请求（Google 字体）：不代理，直接放行
    改动缓存结构或发音包内容时升级 CACHE 版本号，activate 会自动清旧缓存。 */
-const CACHE = "song-notes-v4";
+const CACHE = "song-notes-v5";
 const CORE = [
   "./",
   "./index.html",
