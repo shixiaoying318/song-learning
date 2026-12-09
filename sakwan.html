@@ -336,6 +336,22 @@ button.say {
 </style>
 <link rel="stylesheet" href="theme.css?v=20261120">
 <script src="theme.js?v=20261120" data-page="song"></script>
+<style id="sakwan-song-player-style">
+:root{--listen-bg:#244d43;--listen-panel:#173d34;--listen-ink:#faf3d9;--listen-mute:#b8cbb4;--listen-gold:#f0ca78;--listen-edge:#b3ca9e55;--listen-wash:#f0ca7812}
+html[data-site-theme="light"]{--listen-bg:#f3eddb;--listen-panel:#fff9e9;--listen-ink:#293e34;--listen-mute:#5c6e5e;--listen-gold:#8a5f1b;--listen-edge:#8d9a7655;--listen-wash:#bba46a16}
+body{padding-bottom:190px!important}.song-listening{position:relative;margin:30px 0 36px;border:1px solid var(--listen-edge);border-radius:5px;background:var(--listen-panel);color:var(--listen-ink);overflow:hidden;box-shadow:0 10px 25px #0002;transform:none}
+.listening-head{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:19px 24px;border-bottom:1px dashed var(--listen-edge)}.listening-eyebrow{font:10px/1.8 'Microsoft YaHei',sans-serif;letter-spacing:2px;color:var(--listen-mute)}.listening-head h2{font:700 23px/1.7 'Microsoft YaHei',sans-serif;color:var(--listen-ink)}.track-length{white-space:nowrap;font:12px/1.8 'Microsoft YaHei',sans-serif;color:var(--listen-gold);border:1px solid var(--listen-edge);border-radius:20px;padding:4px 12px}
+.listening-stage{padding:26px 24px 22px;background:radial-gradient(ellipse at 96% 10%,#e5c37412,transparent 60%);min-height:238px}.now-part{font:12px/1.7 'Microsoft YaHei',sans-serif;color:var(--listen-gold);letter-spacing:1px}.now-thai{font:600 clamp(24px,3.1vw,35px)/1.8 'Song Mali','Microsoft YaHei',sans-serif;overflow-wrap:anywhere;margin:7px 0;color:var(--listen-ink)}.now-translation{font:14px/1.9 'Microsoft YaHei',sans-serif;color:var(--listen-mute)}.stage-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:19px}.track-button{border:1px solid var(--listen-edge);padding:8px 16px;border-radius:5px;background:transparent;color:var(--listen-ink);font:13px/1.8 'Microsoft YaHei',sans-serif;cursor:pointer}.track-button.primary{background:var(--listen-gold);border-color:var(--listen-gold);color:var(--listen-panel);font-weight:700}
+.song-chapters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px dashed var(--listen-edge);border-bottom:1px dashed var(--listen-edge);padding:8px 14px;gap:2px 12px}.song-chapters button{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:9px 10px;color:var(--listen-ink);font:12px/1.8 'Microsoft YaHei',sans-serif;background:transparent;border:0;border-radius:4px;cursor:pointer}.song-chapters button:hover{background:var(--listen-wash)}.song-chapters span{color:var(--listen-mute);font-variant-numeric:tabular-nums}.listening-hint{font:12px/1.9 'Microsoft YaHei',sans-serif;color:var(--listen-mute);padding:14px 24px 6px}.timing-adjust{padding:4px 24px 16px;color:var(--listen-mute);font:12px/1.8 'Microsoft YaHei',sans-serif}.timing-adjust summary{cursor:pointer;display:list-item}.timing-adjust p{margin:10px 0}.timing-adjust div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.timing-adjust button{font:inherit;padding:4px 9px;background:var(--listen-wash);color:var(--listen-ink);border:1px solid var(--listen-edge);border-radius:5px;cursor:pointer}.timing-adjust output{min-width:58px;text-align:center;font-variant-numeric:tabular-nums}
+#main .ln{scroll-margin:36px 0;transition:background .2s,box-shadow .2s;border:1px solid transparent;border-radius:7px;padding:13px 13px 17px;margin-left:-14px;margin-right:-14px}#main .ln.is-current{background:var(--listen-wash)!important;border-color:var(--listen-edge);box-shadow:inset 3px 0 0 var(--listen-gold)}#main .ln.is-current .th-line{color:var(--listen-gold)!important}.line-song-tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 7px;font:12px/1.7 'Microsoft YaHei',sans-serif}.line-song-tools button{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:4px 11px;border:1px solid var(--listen-edge);background:var(--listen-wash);color:var(--listen-ink);border-radius:18px;font:inherit;cursor:pointer}.line-song-tools time{font-variant-numeric:tabular-nums;color:var(--listen-gold)}.line-song-tools .line-loop[aria-pressed="true"]{background:var(--listen-gold);color:var(--listen-panel)}.line-now{display:none;font-size:11px;color:var(--listen-gold)}.ln.is-current .line-now{display:inline}.ln .th-line{cursor:pointer}.ln .th-line:focus-visible{outline:2px solid var(--listen-gold);outline-offset:4px}
+.lyric-text-jump{font:inherit;line-height:inherit;color:inherit;background:none;border:0;text-align:left;cursor:pointer;padding:0}.lyric-text-jump:focus-visible{outline:2px solid var(--listen-gold);outline-offset:3px}
+.song-dock{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:90;width:min(1120px,calc(100vw - 26px));padding:12px 19px 9px;border:1px solid var(--listen-edge);border-radius:12px;background:var(--listen-panel);color:var(--listen-ink);box-shadow:0 8px 32px #0006;font-family:'Microsoft YaHei',sans-serif}.dock-heading{display:flex;align-items:center;gap:13px;min-width:0;margin-bottom:8px}.dock-label{flex:0 0 auto;font:11px/1.5 'Microsoft YaHei',sans-serif;color:var(--listen-gold)}#dock-line{font:500 16px/1.7 'Song Mali','Microsoft YaHei',sans-serif;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}.dock-locate{background:none;border:0;color:var(--listen-mute);font:11px/1.7 'Microsoft YaHei',sans-serif;cursor:pointer;white-space:nowrap}.dock-main{display:flex;gap:18px;align-items:center}.transport{display:flex;align-items:center;gap:7px}.transport button{width:32px;height:34px;border:0;background:none;color:var(--listen-ink);font-size:17px;cursor:pointer}.transport .dock-play{width:42px;height:42px;border-radius:50%;background:var(--listen-gold);color:var(--listen-panel);font-size:17px}.track-progress{flex:1;min-width:90px}.time-labels{display:flex;justify-content:space-between;font:10px/1.4 'Microsoft YaHei',sans-serif;color:var(--listen-mute);font-variant-numeric:tabular-nums}#song-seek{width:100%;height:22px;display:block;margin:0;accent-color:var(--listen-gold);cursor:pointer;touch-action:pan-y}.practice-options{display:flex;gap:11px;align-items:center;white-space:nowrap;font-size:11px}.practice-options select{font:inherit;background:var(--listen-panel);color:var(--listen-ink);border:1px solid var(--listen-edge);border-radius:5px;padding:5px 3px}.practice-options button{font:inherit;border:1px solid var(--listen-edge);background:transparent;color:var(--listen-ink);border-radius:5px;padding:6px 9px;cursor:pointer}.practice-options button[aria-pressed="true"]{background:var(--listen-gold);color:var(--listen-panel)}.follow-label{display:flex;gap:4px;align-items:center;cursor:pointer}.follow-label input{accent-color:var(--listen-gold)}.track-status{font:10px/1.7 'Microsoft YaHei',sans-serif;color:var(--listen-mute);margin-top:4px;min-height:17px}.song-dock button:focus-visible,.song-listening button:focus-visible,.line-song-tools button:focus-visible{outline:2px solid var(--listen-gold);outline-offset:3px}#song-audio-status{bottom:165px!important}
+@media(max-width:740px){body{padding-bottom:220px!important}.song-dock{bottom:8px;width:calc(100vw - 16px);padding:9px 12px 7px}.dock-main{gap:10px;flex-wrap:wrap}.track-progress{flex:1}.practice-options{width:100%;justify-content:flex-end;gap:12px}.dock-heading{gap:8px;margin-bottom:3px}.dock-label{font-size:10px}#dock-line{font-size:14px}.transport button{width:28px}.transport .dock-play{width:36px;height:36px}.track-status{font-size:10px;margin-top:3px}.listening-head{padding:15px 16px;gap:10px}.listening-head h2{font-size:20px}.listening-eyebrow{letter-spacing:1px;font-size:9px}.track-length{font-size:10px;padding:3px 8px}.listening-stage{padding:20px 16px;min-height:245px}.now-thai{font-size:23px;line-height:1.9}.now-translation{font-size:13px}.song-chapters{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 6px;padding:6px 9px}.song-chapters button{font-size:11px;padding:8px 5px}.listening-hint{padding:12px 16px 6px}.timing-adjust{padding:4px 16px 14px}#main .ln{margin-left:-5px;margin-right:-5px;padding:10px 5px 13px}.line-song-tools{font-size:11px}.line-song-tools button{padding:4px 9px}#song-audio-status{bottom:190px!important}.line-now{font-size:10px}}
+@media(max-width:740px){body .paper{width:100%;max-width:100%;min-width:0;transform:none!important}}
+@media(prefers-reduced-motion:reduce){#main .ln{transition:none}}
+@media print{body{padding-bottom:0!important}.song-listening,.song-dock,.line-song-tools{display:none!important}#main .ln{border:0;box-shadow:none!important;background:transparent!important;padding:0;margin-left:0;margin-right:0}#main .ln.is-current .th-line{color:#222!important}}
+
+</style>
 </head>
 <body class="skin-chalk">
 <div class="ghost" aria-hidden="true">สักวันหนึ่ง</div>
@@ -354,8 +370,21 @@ button.say {
     <p class="sub">有一天／会有那么一天 · Someday<br>
     电影《初恋这件小事》插曲<br>
     BOYd KOSIYABONG feat. Marisa Sukosol Nunphakdi<br>
-    <b>逐句讲解 → 点击词卡听发音 → 🔊 整句跟读 🎧</b></p>
+    <b>听原唱 → 对上这一句 → 拆词慢读 → 循环跟唱 🎧</b></p>
   </header>
+
+<section class="song-listening" aria-labelledby="listening-title" id="listening-room">
+  <div class="listening-head"><div><p class="listening-eyebrow">สักวันหนึ่ง · ORIGINAL TRACK</p><h2 id="listening-title">把这一句，唱给你听</h2></div><span class="track-length">原唱 · 5:14</span></div>
+  <div class="listening-stage">
+    <p class="now-part" id="song-part">前奏 · 让旋律先走一会儿</p>
+    <p class="now-thai" id="song-current-th" lang="th">สักวันหนึ่ง</p>
+    <p class="now-translation" id="song-current-zh">有一天／会有那么一天</p>
+    <div class="stage-actions"><button type="button" class="track-button primary" data-track-action="play" aria-label="播放原唱">▶ 播放原唱</button><button type="button" class="track-button" data-track-action="first">从第一句开始 ↗</button></div>
+  </div>
+  <nav class="song-chapters" aria-label="原唱段落跳转"><button type="button" data-track-line="0">主歌一 <span>00:19</span></button><button type="button" data-track-line="4">副歌一 <span>00:50</span></button><button type="button" data-track-line="8">主歌二 <span>01:29</span></button><button type="button" data-track-line="12">副歌二 <span>01:59</span></button><button type="button" data-track-line="16">末次副歌 <span>03:04</span></button><button type="button" data-track-line="19">终章 <span>03:35</span></button></nav>
+  <p class="listening-hint">点「原唱」回到歌曲中的这一句，点词卡听发音。先听一遍，再循环慢慢唱。</p>
+  <details class="timing-adjust"><summary>歌词对齐微调</summary><p>歌词亮得偏早，就延后一点；亮得偏晚，就提前一点。设置保存在本机。</p><div><button type="button" data-track-action="earlier">提前 0.2 秒</button><output id="song-offset">0.0 秒</output><button type="button" data-track-action="later">延后 0.2 秒</button><button type="button" data-track-action="reset-offset">重置</button></div></details>
+</section>
 
   <!-- 阅读指南 -->
   <div class="legend">
@@ -390,7 +419,7 @@ button.say {
   </div>
 
   <p class="foot">音译说明：汉字为近似谐音(不含声调)，罗马化为教学简化拼写法；标注基于歌词文本分词，实际断句与发音以原曲音频为准。<br>
-  สักวันหนึ่ง · Boyd Kosiyabong / Marisa Sukosol Nunphakdi —— 收录于「云深不知处 · 歌曲教学」</p>
+  สักวันหนึ่ง · Boyd Kosiyabong / Marisa Sukosol Nunphakdi —— 收录于「云深不知处 · 歌曲教学」<br>原唱使用本次提供的音频。句首时间参考同版本公开歌词，前奏与间奏单独留白；循环句尾保留延音空间，可在上方微调对齐。<a href="https://music.163.com/#/song?id=4472917" target="_blank" rel="noopener noreferrer">时间轴参考</a></p>
 </div>
 
 <script>
@@ -549,6 +578,11 @@ const SECTIONS = [
   let speechWatchdog;
   const blobUrls = new Map();
 
+  document.addEventListener('sakwan:songplay', function(){
+    ++requestNumber; player.pause(); finishSpeech();
+    if ('speechSynthesis' in window) speechSynthesis.cancel();
+  });
+
   function normalizeWord(text) {
     const word = text.replace(/\s*\(.*?\)\s*$/, "").replace(/\s+/g, " ").trim();
     return word || text.replace(/^\s*\((.*)\)\s*$/, "$1").trim();
@@ -603,6 +637,7 @@ const SECTIONS = [
   async function speak(text, control) {
     text = control.classList.contains("say") ? text.replace(/\s+/g, " ").trim() : normalizeWord(text);
     if (!text) return;
+    document.dispatchEvent(new CustomEvent("sakwan:wordplay"));
     const attempt = ++requestNumber;
     player.onended = null;
     player.onerror = null;
@@ -677,11 +712,11 @@ const SECTIONS = [
       const control = source.querySelector(".say") || document.createElement("button");
       control.type = "button";
       control.className = "say";
-      control.textContent = "🔊 整句";
+      control.textContent = "🔊 慢读";
       control.dataset.say = text;
-      control.setAttribute("aria-label", "朗读整句");
+      control.setAttribute("aria-label", "慢读整句");
       control.setAttribute("aria-pressed", "false");
-      control.title = "朗读整句";
+      control.title = "教学慢读，与原唱分开练习";
       if (!control.parentNode) source.appendChild(control);
     }
   }
@@ -735,11 +770,11 @@ const SECTIONS = [
     if (legend) {
       const hint = document.createElement("p");
       hint.className = "song-tap-guide";
-      hint.textContent = "点词卡听单词，点「🔊 整句」听完整句子。";
+      hint.textContent = "点词卡听单词，点「🔊 慢读」练口语；点每句的「▶ 原唱」回到歌曲里。";
       legend.appendChild(hint);
     }
     // 先取回同域资源，首次点读即可直接播放。
-    ensureBundle();
+    // 发音包在首次点读时加载，先听原唱无需下载词卡音频。
   }
 
   function updateState() {
@@ -764,7 +799,7 @@ const SECTIONS = [
   function lineHtml(ln){
     if(ln.ref) ln = LIB[ln.ref] || {th:"(缺行)",zh:"",w:[]};
     NO++;
-    return '<div class="ln'+(ln.fin?' fin':'')+'">'+
+    return '<div class="ln'+(ln.fin?' fin':'')+'" id="song-line-'+NO+'" data-song-index="'+(NO-1)+'">'+
       '<span class="no">'+NO+'</span>'+
       '<p class="th-line">'+ln.th+'</p>'+
       '<p class="zh-line">'+ln.zh+'</p>'+
@@ -802,6 +837,189 @@ const SECTIONS = [
 
 <!-- 全站共享鼠标跟随交互；触屏与「减弱动态效果」自动关闭 -->
 <script src="fx.js" data-tilt="" data-mag=""></script>
+<audio id="sakwan-song" preload="none" src="sakwan-song.mp3?v=ad3108056090"></audio>
+<aside class="song-dock" aria-label="原唱播放器">
+  <div class="dock-heading"><span class="dock-label" id="dock-label">原唱跟唱</span><p id="dock-line" lang="th">สักวันหนึ่ง · 有一天</p><button type="button" class="dock-locate" data-track-action="locate" aria-label="定位当前歌词">定位歌词 ↑</button></div>
+  <div class="dock-main"><div class="transport"><button type="button" data-track-action="previous" aria-label="上一句">⏮</button><button type="button" class="dock-play" data-track-action="play" aria-label="播放原唱">▶</button><button type="button" data-track-action="next" aria-label="下一句">⏭</button></div><div class="track-progress"><div class="time-labels"><output id="song-time">00:00</output><output id="song-duration">05:14</output></div><input id="song-seek" type="range" min="0" max="314" step="0.05" value="0" aria-label="原唱播放进度" aria-valuetext="00:00 / 05:14"></div><div class="practice-options"><label class="speed-label">速度 <select id="song-rate" aria-label="原唱播放速度"><option value="0.65">0.65×</option><option value="0.75">0.75×</option><option value="0.85">0.85×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option></select></label><button type="button" id="song-loop" data-track-action="loop" aria-pressed="false">单句循环</button><label class="follow-label"><input id="song-follow" type="checkbox" checked> 跟随歌词</label></div></div>
+  <p id="track-status" class="track-status" role="status">准备好后，播放原唱或任选一句开始。</p>
+</aside>
+
+<script id="sakwan-song-player">
+(function(){
+ 'use strict';
+ const timeline=[{"start":18.75,"end":26.89,"section":"Verse 1 · 主歌一"},{"start":26.89,"end":34.5,"section":"Verse 1 · 主歌一"},{"start":34.5,"end":41.37,"section":"Verse 1 · 主歌一"},{"start":41.37,"end":49.53,"section":"Verse 1 · 主歌一"},{"start":49.53,"end":58.54,"section":"Chorus · 副歌 ①"},{"start":58.54,"end":64.99,"section":"Chorus · 副歌 ①"},{"start":64.99,"end":76.31,"section":"Chorus · 副歌 ①"},{"start":76.31,"end":84.3,"section":"Chorus · 副歌 ①"},{"start":88.5,"end":96.6,"section":"Verse 2 · 主歌二"},{"start":96.6,"end":104.11,"section":"Verse 2 · 主歌二"},{"start":104.11,"end":110.62,"section":"Verse 2 · 主歌二"},{"start":110.62,"end":118.88,"section":"Verse 2 · 主歌二"},{"start":118.88,"end":128.03,"section":"Chorus · 副歌 ②"},{"start":128.03,"end":134.53,"section":"Chorus · 副歌 ②"},{"start":134.53,"end":145.57,"section":"Chorus · 副歌 ②"},{"start":145.57,"end":154.5,"section":"Chorus · 副歌 ②"},{"start":184.41,"end":193.32,"section":"Chorus ③ + 终章 · ท่อนจบ"},{"start":193.32,"end":199.83,"section":"Chorus ③ + 终章 · ท่อนจบ"},{"start":199.83,"end":214.97,"section":"Chorus ③ + 终章 · ท่อนจบ"},{"start":214.97,"end":222.38,"section":"Chorus ③ + 终章 · ท่อนจบ"},{"start":222.38,"end":239,"section":"Chorus ③ + 终章 · ท่อนจบ"}];
+ const audio=document.getElementById('sakwan-song');
+ const rows=[...document.querySelectorAll('#main .ln')];
+ const seek=document.getElementById('song-seek');
+ const rate=document.getElementById('song-rate');
+ const follow=document.getElementById('song-follow');
+ const status=document.getElementById('track-status');
+ const th=document.getElementById('song-current-th');
+ const zh=document.getElementById('song-current-zh');
+ const part=document.getElementById('song-part');
+ const dockLine=document.getElementById('dock-line');
+ const dockLabel=document.getElementById('dock-label');
+ const loopButton=document.getElementById('song-loop');
+ const preferencesKey='sakwanListeningV1';
+ let saved={};try{saved=JSON.parse(localStorage.getItem(preferencesKey)||'{}')||{};}catch(_){}
+ let offset=typeof saved.offset==='number'&&Number.isFinite(saved.offset)?Math.max(-5,Math.min(5,saved.offset)):0;
+ if(['0.65','0.75','0.85','1','1.15'].includes(String(saved.rate)))rate.value=String(saved.rate);
+ if(typeof saved.follow==='boolean')follow.checked=saved.follow;
+ audio.playbackRate=Number(rate.value);if('preservesPitch' in audio)audio.preservesPitch=true;
+ let active=-2,activeKey='',selected=0,loopIndex=-1,token=0,frame=0,scrubbing=false,suspendFollowUntil=0,metadataPromise;
+ let playingRequested=false,loadFailed=false;
+ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const lines=rows.map((row,i)=>{
+  const source=row.querySelector('.th-line');
+  const clone=source.cloneNode(true);clone.querySelectorAll('button').forEach(button=>button.remove());
+  return {...timeline[i],row,th:clone.textContent.trim(),zh:row.querySelector('.zh-line').textContent.trim()};
+ });
+ const format=time=>{const total=Math.max(0,Math.floor(Number(time)||0));return String(Math.floor(total/60)).padStart(2,'0')+':'+String(total%60).padStart(2,'0');};
+ const startOf=index=>Math.max(0,lines[index].start+offset);
+ const endOf=index=>Math.min(Number.isFinite(audio.duration)?audio.duration:314.02,lines[index].end+offset);
+ const findLine=time=>lines.findIndex(line=>time>=line.start+offset&&time<line.end+offset);
+ function message(text){status.textContent=text;}
+ function save(){try{localStorage.setItem(preferencesKey,JSON.stringify({offset,rate:Number(rate.value),follow:follow.checked}));}catch(_){}}
+ function refreshOffset(){document.getElementById('song-offset').textContent=(offset>0?'+':'')+offset.toFixed(1)+' 秒';}
+ function reveal(index,scroll){
+  if(index<0||!lines[index])return;
+  const row=lines[index].row;let parent=row.parentElement;
+  while(parent&&parent!==document.body){if(parent.tagName==='DETAILS')parent.open=true;parent=parent.parentElement;}
+  if(scroll)row.scrollIntoView({block:'center',behavior:reducedMotion?'auto':'smooth'});
+ }
+ function renderActive(index,force=false){
+  const gapNext=index<0?lines.findIndex(line=>line.start+offset>audio.currentTime):-1;
+  const nextKey=index<0?'gap-'+gapNext:String(index);
+  if(nextKey===activeKey&&!force)return;
+  activeKey=nextKey;
+  if(lines[active]){lines[active].row.classList.remove('is-current');lines[active].row.removeAttribute('aria-current');}
+  active=index;
+  if(index>=0){
+   selected=index;lines[index].row.classList.add('is-current');lines[index].row.setAttribute('aria-current','true');
+   th.textContent=lines[index].th;zh.textContent=lines[index].zh;part.textContent=lines[index].section+' · 第 '+(index+1)+' / '+lines.length+' 句';
+   dockLine.textContent=lines[index].th;dockLabel.textContent=loopIndex>=0?'单句循环 · '+(loopIndex+1):'原唱 · 第 '+(index+1)+' 句';
+   reveal(index,!audio.paused&&follow.checked&&performance.now()>suspendFollowUntil);
+  }else{
+   const time=audio.currentTime;
+   const next=gapNext;
+   selected=Math.max(0,(next<0?lines.length:next)-1);
+   const label=time<startOf(0)?'前奏':next===-1?'尾奏':'间奏';
+   part.textContent=label+' · 跟着旋律，留一点呼吸';
+   th.textContent=label==='前奏'?'สักวันหนึ่ง':next>=0?lines[next].th:'สักวันหนึ่ง';
+   zh.textContent=label==='前奏'?'有一天／会有那么一天':next>=0?'下一句 · '+lines[next].zh:'唱过的这一句，再慢慢记住。';
+   dockLabel.textContent=label;dockLine.textContent=next>=0?'下一句：'+lines[next].th:'สักวันหนึ่ง · 有一天';
+  }
+ }
+ function updateLoop(){
+  loopButton.setAttribute('aria-pressed',String(loopIndex>=0));
+  loopButton.textContent=loopIndex>=0?'循环第 '+(loopIndex+1)+' 句':'单句循环';
+  rows.forEach((row,i)=>row.querySelector('.line-loop').setAttribute('aria-pressed',String(i===loopIndex)));
+  if(active>=0)dockLabel.textContent=loopIndex>=0?'单句循环 · '+(loopIndex+1):'原唱 · 第 '+(active+1)+' 句';
+ }
+ function updateTransport(){
+  document.querySelectorAll('[data-track-action="play"]').forEach(button=>{
+   const playing=!audio.paused;
+   button.setAttribute('aria-label',playing?'暂停原唱':'播放原唱');
+   button.textContent=button.classList.contains('dock-play')?(playing?'Ⅱ':'▶'):(playing?'Ⅱ 暂停原唱':'▶ 播放原唱');
+  });
+ }
+ function paint(){
+  const duration=Number.isFinite(audio.duration)?audio.duration:314.02;
+  const time=audio.currentTime||0;
+  if(!scrubbing){seek.max=String(duration);seek.value=String(time);}
+  document.getElementById('song-time').textContent=format(scrubbing?seek.value:time);
+  document.getElementById('song-duration').textContent=format(duration);
+  seek.setAttribute('aria-valuetext',format(scrubbing?seek.value:time)+' / '+format(duration));
+  renderActive(findLine(time));
+ }
+ function tick(){
+  if(loopIndex>=0&&!audio.paused&&audio.currentTime>=endOf(loopIndex)-.035){audio.currentTime=startOf(loopIndex);}
+  paint();
+  if(!audio.paused)frame=requestAnimationFrame(tick);
+ }
+ function ensureMetadata(){
+  if(audio.readyState>=1&&Number.isFinite(audio.duration))return Promise.resolve();
+  if(metadataPromise)return metadataPromise;
+  metadataPromise=new Promise((resolve,reject)=>{
+   let timeout;
+   const cleanup=()=>{clearTimeout(timeout);audio.removeEventListener('loadedmetadata',done);audio.removeEventListener('error',failed);metadataPromise=null;};
+   const done=()=>{cleanup();resolve();};
+   const failed=()=>{cleanup();reject(new Error('audio-load'));};
+   audio.addEventListener('loadedmetadata',done,{once:true});audio.addEventListener('error',failed,{once:true});timeout=setTimeout(failed,30000);audio.load();
+  });return metadataPromise;
+ }
+ async function play(at){
+  const attempt=++token;playingRequested=true;message('正在载入原唱…');
+  document.dispatchEvent(new CustomEvent('sakwan:songplay'));
+  try{
+   await ensureMetadata();if(attempt!==token)return;
+   if(typeof at==='number')audio.currentTime=Math.max(0,Math.min(at,audio.duration-.05));
+   if(audio.ended)audio.currentTime=0;
+   await audio.play();if(attempt!==token){audio.pause();return;}
+   loadFailed=false;message(loopIndex>=0?'正在循环第 '+(loopIndex+1)+' 句；点词卡可暂停原唱听发音。':'正在播放原唱；点词卡可暂停歌曲听发音。');
+  }catch(_){if(attempt===token){playingRequested=false;loadFailed=true;message('原唱暂时没能播放，请检查网络后再点播放。');updateTransport();}}
+ }
+ function pause(){++token;playingRequested=false;audio.pause();updateTransport();}
+ function choose(index,makeLoop=false){
+  index=Math.max(0,Math.min(lines.length-1,index));selected=index;
+  if(makeLoop||loopIndex>=0)loopIndex=index;
+  updateLoop();reveal(index,true);renderActive(index,true);
+  play(Math.max(0,startOf(index)-.08));
+ }
+ function act(action){
+  if(action==='play'){if(!audio.paused||playingRequested&&!loadFailed)pause();else play();}
+  if(action==='first')choose(0);
+  if(action==='previous')choose((active>=0?active:selected)-1);
+  if(action==='next')choose((active>=0?active:selected)+1);
+  if(action==='locate'){reveal(active>=0?active:selected,true);}
+  if(action==='loop'){
+   if(loopIndex>=0){loopIndex=-1;updateLoop();message('已退出单句循环。');}
+   else{choose(active>=0?active:selected,true);}
+  }
+  if(['earlier','later','reset-offset'].includes(action)){
+   offset=action==='reset-offset'?0:Math.round(Math.max(-5,Math.min(5,offset+(action==='earlier'?-.2:.2)))*10)/10;
+   refreshOffset();save();paint();message('歌词对齐已调整 '+(offset>0?'+':'')+offset.toFixed(1)+' 秒。');
+  }
+ }
+ rows.forEach((row,i)=>{
+  const source=row.querySelector('.th-line');
+  const jump=document.createElement('button');jump.type='button';jump.className='lyric-text-jump';jump.textContent=lines[i].th;jump.setAttribute('aria-label','播放第 '+(i+1)+' 句原唱歌词');
+  const slowRead=[...source.querySelectorAll('button')];source.replaceChildren(jump,...slowRead);
+  jump.addEventListener('click',()=>choose(i));
+  const tools=document.createElement('div');tools.className='line-song-tools';
+  const playButton=document.createElement('button');playButton.type='button';playButton.setAttribute('aria-label','播放第 '+(i+1)+' 句原唱');
+  const time=document.createElement('time');time.dateTime='PT'+lines[i].start+'S';time.textContent=format(lines[i].start);playButton.append('▶ 原唱 ',time);playButton.addEventListener('click',()=>choose(i));
+  const loop=document.createElement('button');loop.type='button';loop.className='line-loop';loop.textContent='↻ 循环这句';loop.setAttribute('aria-pressed','false');loop.setAttribute('aria-label','循环第 '+(i+1)+' 句原唱');
+  loop.addEventListener('click',()=>{if(loopIndex===i){loopIndex=-1;updateLoop();message('已退出单句循环。');}else choose(i,true);});
+  const now=document.createElement('span');now.className='line-now';now.textContent='♪ 正在唱';tools.append(playButton,loop,now);row.insertBefore(tools,source);
+ });
+ document.addEventListener('click',event=>{
+  const action=event.target.closest('[data-track-action]');if(action)act(action.dataset.trackAction);
+  const chapter=event.target.closest('[data-track-line]');if(chapter)choose(Number(chapter.dataset.trackLine));
+ });
+ document.addEventListener('sakwan:wordplay',()=>{pause();message('原唱已暂停，正在听词卡发音；点播放继续。');});
+ audio.addEventListener('play',()=>{playingRequested=false;updateTransport();cancelAnimationFrame(frame);tick();});
+ audio.addEventListener('pause',()=>{playingRequested=false;cancelAnimationFrame(frame);paint();updateTransport();});
+ audio.addEventListener('timeupdate',paint);
+ audio.addEventListener('seeked',paint);
+ audio.addEventListener('loadedmetadata',paint);
+ audio.addEventListener('ended',()=>{paint();updateTransport();message('这一遍唱完了。选一句，再练一次。');});
+ audio.addEventListener('error',()=>{playingRequested=false;loadFailed=true;message('音频暂时无法载入，检查网络后可重新播放。');updateTransport();});
+ seek.addEventListener('input',()=>{scrubbing=true;document.getElementById('song-time').textContent=format(seek.value);seek.setAttribute('aria-valuetext',format(seek.value)+' / '+format(seek.max));});
+ seek.addEventListener('change',async()=>{
+  const at=Number(seek.value),wasPlaying=!audio.paused;loopIndex=-1;updateLoop();
+  try{await ensureMetadata();audio.currentTime=Math.min(at,audio.duration);if(wasPlaying)await audio.play();paint();}catch(_){message('音频尚未载入，请点播放后再定位。');}finally{scrubbing=false;paint();}
+ });
+ rate.addEventListener('change',()=>{audio.playbackRate=Number(rate.value);save();message('播放速度 '+rate.value+'×，保持原调。');});
+ follow.addEventListener('change',()=>{suspendFollowUntil=0;save();if(follow.checked)reveal(active,true);});
+ const holdFollow=()=>{suspendFollowUntil=performance.now()+6500;};
+ window.addEventListener('wheel',holdFollow,{passive:true});window.addEventListener('touchmove',holdFollow,{passive:true});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!audio.paused){cancelAnimationFrame(frame);tick();}});
+ window.addEventListener('pagehide',()=>{pause();cancelAnimationFrame(frame);});
+ refreshOffset();paint();updateTransport();
+})();
+
+</script>
 <script>if("serviceWorker" in navigator && location.protocol.startsWith("http")){addEventListener("load",function(){navigator.serviceWorker.register("sw.js")})}</script>
 </body>
 </html>
