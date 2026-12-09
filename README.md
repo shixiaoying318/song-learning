@@ -27,10 +27,13 @@ GitHub Pages：https://shixiaoying318.github.io/song-learning/
 index.html              歌曲列表（分类可折叠，状态本地记忆）
 sakwan.html             歌页：สักวันหนึ่ง（有一天）
 sakwan-audio.js         离线发音包（单词/整句 base64 音频）
+sakwan-song.mp3         原唱音频（跟唱/时间轴）
 maithangkan.html        歌页：ไม่ต่างกัน（我们都一样）
 maithangkan-audio.js    离线发音包
-near.html               歌页：ใกล้ (Near)，发音内嵌
+maithangkan-song.mp3    原唱音频
+near.html               歌页：ใกล้ (Near)，发音内嵌，无原唱文件
 until-you.html          歌页：เธอทำให้รู้ (Until You)，系统朗读
+until-you-song.mp3      原唱音频
 theme.css / theme.js    全站昼夜主题
 fx.js                   鼠标跟随等轻交互
 sw.js                   离线缓存（导航网络优先，静态资源缓存优先）
