@@ -21,6 +21,20 @@ GitHub Pages：https://shixiaoying318.github.io/song-learning/
 - **离线**：下载 `song-desktop.zip`，解压后双击 `index.html`，无需联网。
 - 点词卡听单词发音；点 🔊 听整句；返回列表时分类展开状态会保留。
 
+### Near 线上原唱与校准
+
+在 Near 选择本机歌曲并校准起止后，展开「线上原唱与发布」，点击「管理员发布当前版本」。发布页会带入所选音频和完整的 30 句起止时间，也支持另选 MP3／M4A／WAV（最大 30 MB）及导入 Near 的 JSON 校准文件。学习站管理员才能发布，其他访客只能读取已发布版本。
+
+「发布后自动同步到 GitHub」开关保存在当前浏览器。关闭时仅发布云端；打开时发布完成后触发一次 GitHub Actions。**没有 schedule／cron，也没有 5 分钟或每小时轮询。** 云端发布与 Git 同步状态分别显示，Git 同步失败可重试，不会撤销已发布的云端版本。
+
+音频与校准先组成同一发布版本，音频校验完成后才切换线上版本。网页从云存储读取已发布音频；GitHub 自动保存 `near-song.<扩展名>`、`near-publication.json`，每一版另存到 `published/near/<版本>.json` 并生成独立提交。同步脚本会校验版本链、路径、大小和音频 SHA256，重复触发不会重复提交。网页使用云端版本，无需等待 GitHub Pages 重新构建。
+
+管理员发布页在腾讯云学习站，不在 GitHub Pages 登录。部署源码位于 `cloudbase/`：执行 `setup-publications.sql` 创建独立公开资源桶；部署 `song-publication-git-sync` 普通 Node.js 函数；为函数环境变量 `GITHUB_SYNC_TOKEN` 配置仅能访问本仓库、具有 **Actions: Read and write** 的 GitHub fine-grained token。令牌只在云函数环境中保存。函数按网站已有管理员身份校验调用者，不给普通成员发布或触发权限。
+
+腾讯云路径：`cloudbase/common.js` → `/common.js`；`cloudbase/publish.html` → `/apps/song/publish.html`；根目录 `song-publication-core.js` → `/apps/song/song-publication-core.js`；歌曲页使用源站版本的首页和主题路径。`cloudbase/` 是部署源码备份，访客入口仍为根目录的 `near.html`。
+
+工作流为 `.github/workflows/sync-song-publications.yml`，只响应发布事件和人工触发；首次部署同步代码时也会运行一次自检。GitHub 的内置令牌用于创建版本提交。手动重试可在仓库 Actions 中运行「Sync published song audio」。
+
 ## 目录结构
 
 ```

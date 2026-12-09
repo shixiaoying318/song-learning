@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Near · 发布原唱与歌词校准</title>
+<script src="../../config.js"></script><script src="../../common.js?v=20261209-publication"></script>
+<script src="song-publication-core.js?v=2"></script>
+<style>
+:root{color-scheme:dark;--bg:#151d23;--panel:#202b32;--ink:#edf3ee;--muted:#a7bbb5;--line:#42564f;--accent:#9ed5bb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,'Microsoft YaHei',sans-serif}main{max-width:760px;margin:auto;padding:32px 20px 72px}a{color:var(--accent)}h1{font-size:clamp(24px,5vw,36px);line-height:1.3;margin:16px 0}h2{font-size:20px;margin:0 0 14px}p{margin:8px 0}.muted,small{color:var(--muted)}section{padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--panel);margin:20px 0}label{display:block;margin:18px 0 7px}input[type=file]{max-width:100%;font:inherit;font-size:14px}button,.button{font:inherit;cursor:pointer;padding:10px 16px;border:1px solid var(--line);border-radius:9px;color:var(--ink);background:transparent;display:inline-block;text-decoration:none}button:disabled{opacity:.5;cursor:default}.primary{background:var(--accent);color:#18382b;font-weight:700;border-color:transparent}.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:20px}.toggle{display:flex;align-items:center;gap:10px;margin-top:24px}.toggle input{width:20px;height:20px;accent-color:var(--accent)}dl{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;margin:14px 0}dt{color:var(--muted)}dd{margin:0;overflow-wrap:anywhere}#status{white-space:pre-wrap;padding:14px 0;min-height:54px}audio{width:100%;margin-top:15px}#admin-panel[hidden],#login-panel[hidden],#retry-git[hidden]{display:none}.warning{color:#f3c995}button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}@media(max-width:480px){main{padding:20px 14px 54px}section{padding:18px}dl{grid-template-columns:78px minmax(0,1fr)}}
+</style>
+</head>
+<body><main>
+<a href="near.html">← 返回 Near</a>
+<h1>发布原唱与歌词校准</h1>
+<p class="muted">发布后，所有访客打开 Near 都可使用这份音频与时间轴。</p>
+<section id="login-panel"><h2>管理员登录</h2><p id="identity">正在检查登录状态…</p><div class="actions"><a class="button" href="../../login.html" target="_blank" rel="noopener">登录学习站</a><button type="button" id="check-login">重新检查</button></div></section>
+<div id="admin-panel" hidden>
+<section><h2>本次发布</h2>
+<label for="audio-file">原唱音频</label><input id="audio-file" type="file" accept=".mp3,.m4a,.wav,audio/mpeg,audio/mp4,audio/wav"><p class="muted">MP3、M4A 或 WAV，最大 30 MB。已有线上原唱时，可只更新歌词校准。</p>
+<label for="calibration-file">逐句校准文件（可选）</label><input id="calibration-file" type="file" accept=".json,application/json"><p class="muted">从 Near「整体同步与校准文件」导出。由歌曲页打开时，会自动带入当前校准。</p>
+<audio id="preview" controls preload="metadata" hidden></audio>
+<dl><dt>音频</dt><dd id="audio-summary">尚未选择</dd><dt>歌词校准</dt><dd id="timing-summary">30 句参考时间</dd><dt>当前线上</dt><dd id="online-summary">正在读取…</dd></dl>
+<label class="toggle"><input id="auto-git" type="checkbox" checked>发布后自动同步到 GitHub</label>
+<p class="muted">仅在发布时触发。关闭后只更新云端；没有定时检查。</p>
+<p class="muted" id="git-configuration">管理员登录后检查 GitHub 连接。</p>
+<div class="actions"><button type="button" id="publish" class="primary">发布给所有访客</button><button type="button" id="retry-git" hidden>重试同步 GitHub</button><a href="https://github.com/shixiaoying318/song-learning/actions" target="_blank" rel="noopener noreferrer">查看 GitHub 同步记录</a></div>
+<p id="status" role="status" aria-live="polite"></p>
+</section></div>
+</main>
+<script>
+(function(){
+ 'use strict';
+ const Core=SongPublication,$=id=>document.getElementById(id);
+ const allowedOrigins=new Set([Core.CLOUD_ORIGIN,'https://shixiaoying318.github.io','http://127.0.0.1:8378']);
+ const params=new URLSearchParams(location.search),nonce=params.get('session'),parentOrigin=params.get('origin');
+ let online=null,file=null,fileUrl=null,bridgeCues=null,calibration=null,duration=0,admin=false,busy=false,lastPublished=null;
+ const status=text=>$('status').textContent=text;
+ async function currentPublication(){
+  const response=await fetch(Core.publicUrl('near/current.json')+'?read='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(12000)});
+  if(response.status===404)return null;
+  if(!response.ok)throw new Error('暂时无法读取线上版本（'+response.status+'）。');
+  const value=await response.json();if(!Core.validManifest(value))throw new Error('线上歌曲数据格式无效。');return value;
+ }
+ function selectedCues(){
+  if(calibration)return Core.calibrationCues(calibration,duration);
+  const cues=bridgeCues||online?.cues||Core.DEFAULT_CUES;
+  if(!Core.validCues(cues,duration))throw new Error('所选音频与歌词时间不匹配，请先在 Near 校准后再发布。');
+  return cues.map(cue=>({start:cue.start,end:cue.end}));
+ }
+ function render(){
+  $('audio-summary').textContent=file?file.name+' · '+(file.size/1024/1024).toFixed(1)+' MB · '+duration.toFixed(2)+' 秒':online?'沿用线上原唱 · '+online.audio.duration.toFixed(2)+' 秒':'尚未选择';
+  $('timing-summary').textContent=calibration?'已导入逐句校准文件':bridgeCues?'已带入歌曲页的 30 句校准':online?'沿用线上 30 句校准':'30 句参考时间';
+  $('online-summary').textContent=online?'已发布 · '+new Date(online.publishedAt).toLocaleString('zh-CN'):'尚未发布';
+  $('publish').disabled=!admin||busy||(!file&&!online)||!duration;
+ }
+ async function selectAudio(value){
+  const extension=value.name?.split('.').pop().toLowerCase();
+  if(!Core.mimeFor(extension)||value.size<=0||value.size>Core.MAX_BYTES)throw new Error('请选择 30 MB 以内的 MP3、M4A 或 WAV 文件。');
+  if(fileUrl)URL.revokeObjectURL(fileUrl);file=value;duration=0;
+  fileUrl=URL.createObjectURL(value);const player=$('preview');player.hidden=false;player.src=fileUrl;
+  await new Promise((resolve,reject)=>{const timer=setTimeout(()=>done(new Error('音频读取超时，请重新选择。')),15000);function done(error){clearTimeout(timer);player.removeEventListener('loadedmetadata',success);player.removeEventListener('error',failed);error?reject(error):resolve();}function success(){duration=player.duration;done();}function failed(){done(new Error('浏览器无法读取这个音频文件。'));}player.addEventListener('loadedmetadata',success,{once:true});player.addEventListener('error',failed,{once:true});player.load();});
+  if(!Number.isFinite(duration)||duration>1800)throw new Error('音频时长无效，最长支持 30 分钟。');render();
+ }
+ async function checkIdentity(){
+  $('identity').textContent='正在检查登录状态…';
+  try{if(!await Site.init())throw new Error('云服务暂时未连接。');const me=await Site.currentUser();admin=me?.role==='admin';$('login-panel').hidden=admin;$('admin-panel').hidden=!admin;$('identity').textContent=me?'当前账号没有发布权限，请使用管理员账号。':'请先登录管理员账号，登录后点「重新检查」。';if(admin){online=await currentPublication();if(!file)duration=online?.audio.duration||0;render();try{const result=await Site.requestSongGitSync({action:'status'});$('git-configuration').textContent=result?.ok?'GitHub 已连接，发布后可自动同步。':'GitHub 尚未连接；可先关闭自动同步，只发布云端版本。';}catch(_){$('git-configuration').textContent='GitHub 暂未连接；可先关闭自动同步，只发布云端版本。';}}}
+  catch(error){$('identity').textContent=error.message;status(error.message);}
+ }
+ async function syncGit(publication){
+  const result=await Site.requestSongGitSync({action:'dispatch',revision:publication.revision});
+  if(!result?.ok)throw new Error(result?.message||'GitHub 同步暂时未成功。');
+  $('retry-git').hidden=true;status('云端已发布。GitHub 同步已触发，可在同步记录中查看结果。');
+ }
+ $('audio-file').addEventListener('change',async()=>{const value=$('audio-file').files[0];if(!value)return;try{status('正在读取音频…');await selectAudio(value);status('音频已准备好，点击发布后才会上传。');}catch(error){file=null;duration=online?.audio.duration||0;status(error.message);render();}});
+ $('calibration-file').addEventListener('change',async()=>{try{const chosen=$('calibration-file').files[0];if(!chosen)return;if(chosen.size>65536)throw new Error('校准文件过大。');const value=JSON.parse(await chosen.text());Core.calibrationCues(value,duration||1800);calibration=value;render();status('已导入 Near 校准，发布后访客将使用这份时间轴。');}catch(error){status(error.message);}});
+ try{$('auto-git').checked=localStorage.getItem('nearAutoGitSyncV1')!=='off';}catch(_){}
+ $('auto-git').addEventListener('change',()=>{try{localStorage.setItem('nearAutoGitSyncV1',$('auto-git').checked?'on':'off');}catch(_){}});
+ $('check-login').addEventListener('click',checkIdentity);
+ $('retry-git').addEventListener('click',async()=>{if(!lastPublished||busy)return;busy=true;$('retry-git').disabled=true;try{await syncGit(lastPublished);}catch(error){status('云端版本已保留；'+error.message);}finally{busy=false;$('retry-git').disabled=false;render();}});
+ $('publish').addEventListener('click',async()=>{
+  if(busy||!admin)return;busy=true;$('preview').pause();render();
+  try{
+   const cues=selectedCues(),before=await currentPublication();
+   if((before?.revision||null)!==(online?.revision||null))throw new Error('线上版本已被更新，请重新检查后再发布。');
+   const bucket=Site.songPublicationStorage();if(!bucket)throw new Error('云存储尚未连接。');
+   const put=async(key,body,options)=>{const result=await bucket.upload(key,body,options);if(result.error)throw new Error('上传失败：'+result.error.message);};
+   let audio=online?.audio;
+   if(file){
+    status('正在上传原唱…');const extension=file.name.split('.').pop().toLowerCase(),sha256=[...new Uint8Array(await crypto.subtle.digest('SHA-256',await file.arrayBuffer()))].map(value=>value.toString(16).padStart(2,'0')).join('');
+    audio={key:'near/audio/'+sha256+'.'+extension,sha256,extension,mime:Core.mimeFor(extension),bytes:file.size,duration};
+    if(online?.audio.sha256!==sha256)await put(audio.key,file,{contentType:audio.mime,cacheControl:'31536000',upsert:true});
+   }
+   const publication={version:1,song:'near',count:Core.COUNT,revision:crypto.randomUUID(),previous:online?.revision||null,publishedAt:new Date().toISOString(),audio,cues};
+   if(!Core.validManifest(publication))throw new Error('本次音频或校准数据无效。');
+   const body=new Blob([JSON.stringify(publication,null,2)],{type:'application/json'});
+   status('正在保存歌词校准…');await put('near/releases/'+publication.revision+'.json',body,{contentType:'application/json',cacheControl:'31536000'});
+   const latest=await currentPublication();if((latest?.revision||null)!==(online?.revision||null))throw new Error('另一次发布已完成，本次未替换线上版本，请重新检查。');
+   await put('near/current.json',body,{contentType:'application/json',cacheControl:'0',upsert:true});
+   online=publication;lastPublished=publication;render();status('云端已发布，所有访客刷新 Near 后即可使用。');
+   if(window.opener&&allowedOrigins.has(parentOrigin)&&nonce)window.opener.postMessage({type:'song-publication:published',nonce,publication},parentOrigin);
+   if($('auto-git').checked){$('retry-git').hidden=false;try{await syncGit(publication);}catch(error){status('云端已发布，GitHub 尚未同步：'+error.message+'\n可稍后点击「重试同步 GitHub」。');}}
+  }catch(error){status(error.message);}finally{busy=false;render();}
+ });
+ window.addEventListener('message',async event=>{
+  if(event.source!==window.opener||event.origin!==parentOrigin||!allowedOrigins.has(event.origin)||event.data?.nonce!==nonce||event.data?.type!=='song-publication:prepare')return;
+  try{const data=event.data;if(!Core.validCues(data.cues,data.duration))throw new Error('歌曲页校准数据无效。');bridgeCues=data.cues;if(data.file)await selectAudio(data.file);render();status('已带入歌曲页的音频和校准，确认后即可发布。');}catch(error){status(error.message);}
+ });
+ if(window.opener&&allowedOrigins.has(parentOrigin)&&nonce)window.opener.postMessage({type:'song-publication:ready',nonce},parentOrigin);
+ checkIdentity();
+})();
+</script></body></html>

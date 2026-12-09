@@ -431,6 +431,7 @@ body{padding-bottom:190px!important}.song-listening{position:relative;margin:30p
 @media(max-width:740px){.cue-time-inputs{gap:8px}.cue-time-inputs input{width:102px}.cue-timing-panel{padding:10px}.cue-time-actions button{font-size:11px;padding:5px 8px}.reading-guide{margin:16px 0 10px}.reading-guide .legend{margin:5px 8px 10px!important}}
 @media print{.cue-timing-editor{display:none!important}.reading-guide>.guide-body{display:block!important}.reading-guide>summary{display:none}}
 </style>
+<style>.publication-panel{border-top:1px solid var(--line, #557566);padding-top:15px;margin-top:15px}.publication-panel summary{cursor:pointer;font-weight:700}.publication-panel p{font-size:13px;line-height:1.7;opacity:.85}.publication-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.publication-actions button{font:inherit;font-size:13px;border:1px solid currentColor;border-radius:8px;background:transparent;color:inherit;padding:9px 12px;cursor:pointer}.publication-actions button:disabled{opacity:.45;cursor:default}</style>
 </head>
 <body class="skin-vinyl">
 <nav class="song-nav" aria-label="站点导航"><a href="index.html">← 回首页</a></nav>
@@ -453,7 +454,7 @@ body{padding-bottom:190px!important}.song-listening{position:relative;margin:30p
     <div class="stage-actions"><button type="button" class="track-button primary" data-track-action="play" aria-label="播放原唱">▶ 播放原唱</button><button type="button" class="track-button" data-track-action="first">从第一句开始 ↗</button></div>
   </div>
   <nav class="song-chapters" aria-label="原唱段落跳转"><button type="button" data-track-line="0">开头 <span>待原唱</span></button><button type="button" data-track-line="4">副歌一 <span>待原唱</span></button><button type="button" data-track-line="11">再次靠近 <span>待原唱</span></button><button type="button" data-track-line="13">副歌二 <span>待原唱</span></button><button type="button" data-track-line="20">桥段 <span>待原唱</span></button><button type="button" data-track-line="22">末次副歌 <span>待原唱</span></button><button type="button" data-track-line="28">尾声 <span>待原唱</span></button></nav>
-  <p class="local-source-note">Near 的原唱稍后补入。可先选本机 Club 版音频（约 4:18）试用同步播放，文件仅在当前浏览器中使用。</p><p class="listening-hint">点「原唱」回到歌曲中的这一句，点词卡听发音。先听一遍，再循环慢慢唱。</p>
+  <p class="local-source-note">可先选择本机音频试听、校准歌词，再打开「线上原唱与发布」；管理员发布后，其他设备也可使用。</p><p class="listening-hint">点「原唱」回到歌曲中的这一句，点词卡听发音。先听一遍，再循环慢慢唱。</p>
   <details class="timing-adjust"><summary>整体同步与校准文件</summary><p>歌词亮得偏早，就延后一点；亮得偏晚，就提前一点。设置保存在本机。</p><div><button type="button" data-track-action="earlier">提前 0.2 秒</button><output id="song-offset">0.0 秒</output><button type="button" data-track-action="later">延后 0.2 秒</button><button type="button" data-track-action="reset-offset">重置</button></div></details>
 </section>
 
@@ -976,6 +977,7 @@ for (const button of answerButtons) {
 })(typeof window==='object'?window:this);
 
 </script>
+<script src="song-publication-core.js?v=2"></script>
 <script id="song-original-player">
 (function(){
  'use strict';
@@ -998,7 +1000,7 @@ for (const button of answerButtons) {
  let localUrl='',pendingAt=0,versionNote='';
  let loopLast=-1,loopBoundaryTimer=0;
  let saved={};try{saved=JSON.parse(localStorage.getItem(preferencesKey)||'{}')||{};}catch(_){}
- let cueBounds={};
+ let cueBounds={},publishedBounds={};
  if(saved.cueBounds&&typeof saved.cueBounds==='object')for(const [key,value] of Object.entries(saved.cueBounds)){if(/^\d+$/.test(key)&&Number(key)<rows.length&&value&&Number.isFinite(value.start)&&Number.isFinite(value.end)&&value.end-value.start>=.15)cueBounds[key]={start:value.start,end:value.end};}
  let offset=typeof saved.offset==='number'&&Number.isFinite(saved.offset)?Math.max(-30,Math.min(30,saved.offset)):0;
  if(['0.65','0.75','0.85','1','1.15'].includes(String(saved.rate)))rate.value=String(saved.rate);
@@ -1012,7 +1014,7 @@ for (const button of answerButtons) {
   return {...timeline[i],row,th:originals.join(' '),zh:[...row.querySelectorAll(config.translationSelector)].map(node=>node.textContent.trim()).join('')};
  });
  const format=time=>{const total=Math.max(0,Math.floor(Number(time)||0));return String(Math.floor(total/60)).padStart(2,'0')+':'+String(total%60).padStart(2,'0');};
- const rawBounds=index=>cueBounds[index]||lines[index];
+ const rawBounds=index=>cueBounds[index]||publishedBounds[index]||lines[index];
  const startOf=index=>Math.max(0,rawBounds(index).start+offset);
  const endOf=index=>Math.min(Number.isFinite(audio.duration)?audio.duration:config.duration,Math.max(startOf(index)+.15,rawBounds(index).end+offset));
  const findLine=time=>SongCueTiming.latest(lines.length,time,startOf,endOf);
@@ -1245,20 +1247,66 @@ for (const button of answerButtons) {
  }
  refreshBoundaryEditors();
 
+ const pubCore=SongPublication;
+ let publishedManifest=null,selectedOriginalFile=null,publisherWindow=null,publisherNonce=null;
+ const publicationPanel=document.createElement('details');publicationPanel.className='publication-panel';
+ publicationPanel.innerHTML='<summary>线上原唱与发布</summary><p class="publication-state">正在检查线上原唱…</p><div class="publication-actions"><button type="button" class="use-published">使用线上原唱与校准</button><button type="button" class="publish-current">管理员发布当前版本 ↗</button></div><p>本机选择仅用于试听。管理员发布后，所有访客都能使用；可在发布页开关自动同步 GitHub。</p>';
+ document.querySelector('.timing-adjust').after(publicationPanel);
+ const publicationState=publicationPanel.querySelector('.publication-state'),usePublished=publicationPanel.querySelector('.use-published');usePublished.disabled=true;
+ function applyPublication(manifest,resetLocal=false){
+  if(!pubCore.validManifest(manifest))throw new Error('线上原唱数据无效。');
+  pause();publishedManifest=manifest;publishedBounds=Object.fromEntries(manifest.cues.map((cue,index)=>[index,{start:cue.start,end:cue.end}]));
+  if(resetLocal){cueBounds={};offset=0;save();refreshOffset();}
+  if(localUrl){URL.revokeObjectURL(localUrl);localUrl=null;}
+  selectedOriginalFile=null;config.duration=manifest.audio.duration;audio.src=pubCore.publicUrl(manifest.audio.key);metadataPromise=null;activeKey='';loopIndex=-1;loopLast=-1;
+  document.querySelector('.track-length').textContent='线上原唱 · '+format(manifest.audio.duration);
+  publicationState.textContent='线上版本 · '+new Date(manifest.publishedAt).toLocaleString('zh-CN');usePublished.disabled=false;
+  refreshBoundaryEditors();updateLoop();paint();updateTransport();message('已载入线上原唱；点击播放开始。');
+ }
+ usePublished.addEventListener('click',()=>{if(publishedManifest)applyPublication(publishedManifest,true);});
+ publicationPanel.querySelector('.publish-current').addEventListener('click',()=>{
+  pause();publisherNonce=crypto.randomUUID();
+  const origin=location.origin,query=new URLSearchParams({session:publisherNonce,origin});
+  publisherWindow=window.open(pubCore.CLOUD_ORIGIN+'/apps/song/publish.html?'+query,'near-song-publisher');
+  if(!publisherWindow)message('请允许打开发布页，或直接访问学习站的 Near 发布页面。');
+ });
+ window.addEventListener('message',event=>{
+  if(event.origin!==pubCore.CLOUD_ORIGIN||event.source!==publisherWindow||event.data?.nonce!==publisherNonce)return;
+  if(event.data.type==='song-publication:ready'){
+   const duration=Number.isFinite(audio.duration)?audio.duration:publishedManifest?.audio.duration||config.duration;
+   const cues=lines.map((_,index)=>({start:startOf(index),end:endOf(index)}));
+   publisherWindow.postMessage({type:'song-publication:prepare',nonce:publisherNonce,cues,duration,file:selectedOriginalFile},pubCore.CLOUD_ORIGIN);
+  }
+  if(event.data.type==='song-publication:published'&&pubCore.validManifest(event.data.publication))applyPublication(event.data.publication,true);
+ });
+ async function loadPublication(){
+  if(location.protocol==='file:'){publicationState.textContent='离线版：联网打开学习站可发布原唱。';return;}
+  try{
+   const response=await fetch(pubCore.publicUrl('near/current.json')+'?read='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(8000)});
+   if(response.status===404){publicationState.textContent='尚未发布线上原唱，可先选择本机音频试听。';return;}
+   if(!response.ok)throw new Error('暂时无法读取线上原唱');
+   const manifest=await response.json();if(!pubCore.validManifest(manifest))throw new Error('线上原唱数据无效');
+   publishedManifest=manifest;usePublished.disabled=false;
+   if(!selectedOriginalFile&&!audio.getAttribute('src'))applyPublication(manifest);
+   else publicationState.textContent='已发现线上原唱；当前仍使用本机试听。';
+  }catch(_){publicationState.textContent='线上原唱暂时未连接，仍可选择本机音频。';}
+ }
+ loadPublication();
+
  window.addEventListener('pagehide',()=>{pause();cancelAnimationFrame(frame);});
  localFile.addEventListener('change',async()=>{
   const file=localFile.files[0];if(!file)return;
-  pause();if(localUrl)URL.revokeObjectURL(localUrl);localUrl=URL.createObjectURL(file);audio.src=localUrl;activeKey='';
+  pause();selectedOriginalFile=file;metadataPromise=null;if(localUrl)URL.revokeObjectURL(localUrl);localUrl=URL.createObjectURL(file);audio.src=localUrl;activeKey='';
   try{
    await ensureMetadata();
    versionNote=Math.abs(audio.duration-config.referenceDuration)>5?'这个文件与 Club 参考版时长不同，同步位置可能有差异。 ':'';
    document.querySelector('.track-length').textContent='本机原唱 · '+format(audio.duration);
-   rows.forEach((row,i)=>row.querySelector('.line-song-tools time').textContent=format(lines[i].start));
+   refreshBoundaryEditors();
    updateTransport();play(pendingAt);
   }catch(_){message('这个音频暂时无法读取，请选择浏览器支持的 MP3、M4A 或 WAV 文件。');}
  });
  refreshOffset();paint();updateTransport();
- if(!audio.getAttribute('src'))message('原唱稍后补入；可以先点词卡和慢读练习。');
+ if(!audio.getAttribute('src'))message('尚未载入线上原唱；可先选择本机音频或练习词卡。');
 })();
 
 </script>

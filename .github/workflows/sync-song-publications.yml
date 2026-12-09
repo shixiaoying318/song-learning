@@ -1,0 +1,34 @@
+name: Sync published song audio
+
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Published revision (optional for a manual retry)
+        required: false
+        type: string
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/sync-song-publications.yml
+      - .github/scripts/sync-song-publications.cjs
+      - song-publication-core.js
+
+permissions:
+  contents: write
+
+concurrency:
+  group: song-publication-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          ref: main
+      - name: Import published audio and lyric timing
+        run: node .github/scripts/sync-song-publications.cjs
