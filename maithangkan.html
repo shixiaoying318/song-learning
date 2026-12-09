@@ -413,6 +413,10 @@ body{padding-bottom:190px!important}.song-listening{position:relative;margin:30p
 .song-sync-cue.is-current :is(.jp-line,.lyric-original){color:var(--listen-gold)!important}.song-sync-cue :is(.jp-line,.lyric-original){min-width:0;overflow-wrap:anywhere}.song-sync-cue .lyric-text-jump{font-family:inherit;white-space:normal;overflow-wrap:anywhere;max-width:100%}.paired-cue-note,.recording-variant,.local-source-note{font:12px/1.9 'Microsoft YaHei',sans-serif;color:var(--listen-mute);margin:8px 0;padding:8px 12px;border-left:2px solid var(--listen-gold);background:var(--listen-wash)}.local-source-note{margin:12px 22px}.song-sync-cue>.line-song-tools{margin-bottom:10px}.song-sync-cue article{border-color:var(--listen-edge)}#audio-status,#audio-error{bottom:170px!important}@media(max-width:740px){#audio-status,#audio-error{bottom:195px!important}.listening-head{display:block;position:relative}.listening-eyebrow{padding-right:65px;min-height:18px}.listening-head h2{font-size:19px;line-height:1.65;margin-top:6px}.track-length{position:absolute;right:14px;top:13px}}
 .original-source-foot{max-width:1000px;margin:20px auto 35px;padding:0 20px;color:var(--site-muted,#b8cbb4);font:11px/1.9 'Microsoft YaHei',sans-serif}.original-source-foot a{color:inherit}@media print{.original-source-foot{display:none}}
 </style>
+<style id="cue-boundary-editor-style">.reading-guide{margin:22px 0 12px;border:1px solid var(--listen-edge);border-radius:7px;background:var(--listen-wash);color:var(--listen-ink);font-family:'Microsoft YaHei',sans-serif}.reading-guide>summary{padding:12px 15px;font-size:13px;cursor:pointer;list-style:disclosure-closed}.reading-guide[open]>summary{list-style:disclosure-open}.reading-guide .legend{margin:8px 12px 12px!important}.reading-guide .guide-body{padding:0 15px 14px}.reading-guide .cap{position:static;background:none;padding:0;margin:0 0 10px}.reading-guide:not([open])>.guide-body{display:none}.cue-timing-editor{position:relative;display:inline-block;font:12px/1.8 'Microsoft YaHei',sans-serif;max-width:100%;flex-basis:100%}.cue-timing-editor>summary{cursor:pointer;display:list-item;color:var(--listen-mute);padding:3px 0}.cue-timing-panel{margin-top:7px;padding:13px;border:1px solid var(--listen-edge);background:var(--listen-panel);color:var(--listen-ink);border-radius:7px;max-width:100%}.cue-timing-panel>p{font-size:12px;margin:0 0 10px;color:var(--listen-mute)}.cue-time-inputs{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.cue-time-inputs label{display:flex;align-items:center;gap:6px;color:var(--listen-ink);font-size:12px}.cue-time-inputs input{width:108px;max-width:100%;padding:6px 8px;background:var(--listen-bg);color:var(--listen-ink);border:1px solid var(--listen-edge);border-radius:4px;font:14px/1.5 'Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums}.cue-length{color:var(--listen-gold);font-size:11px}.cue-time-actions,.cue-transfer{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.cue-time-actions button,.cue-transfer button{font:12px/1.7 'Microsoft YaHei',sans-serif;min-height:34px;padding:5px 9px;border:1px solid var(--listen-edge);border-radius:5px;color:var(--listen-ink);background:var(--listen-wash);cursor:pointer}.cue-timing-panel button:focus-visible,.cue-timing-panel input:focus-visible{outline:2px solid var(--listen-gold);outline-offset:2px}.cue-timing-panel button:disabled{opacity:.5;cursor:default}.song-sync-cue.is-range,.ln.is-range{border-color:var(--listen-gold)}
+@media(max-width:740px){.cue-time-inputs{gap:8px}.cue-time-inputs input{width:102px}.cue-timing-panel{padding:10px}.cue-time-actions button{font-size:11px;padding:5px 8px}.reading-guide{margin:16px 0 10px}.reading-guide .legend{margin:5px 8px 10px!important}}
+@media print{.cue-timing-editor{display:none!important}.reading-guide>.guide-body{display:block!important}.reading-guide>summary{display:none}}
+</style>
 </head>
 <body class="skin-vinyl">
 <div class="ghost" aria-hidden="true">ไม่ต่างกัน</div>
@@ -425,12 +429,10 @@ body{padding-bottom:190px!important}.song-listening{position:relative;margin:30p
 
   <!-- 页眉 -->
   <header class="hdr">
-    <div class="kicker">🎵 歌曲教学 · 泰语歌 · Thai Lyric Notes</div><br>
     <h1><ruby>ไม่ต่างกัน<rt>我们都一样 · Mai Tang Kan</rt></ruby><span class="hana">🌫</span></h1>
     <p class="sub">ไม่ต่างกัน —— <b>25 hours (ทเวนตี้ไฟฟ์อาเวอส์)</b> <span class="rom">(สมพล รุ่งพาณิชย์ / ปิยวัฒน์ มีเครือ 词曲)</span><br>
     2014 电影《คิดถึงวิทยา · 教师日记》主题曲 · 中文常译《我们都一样》<br>
-    看不见却感受得到 我们没什么不同 🌫<br>
-    <b>泰文标拼读 → 逐词拆卡 → 跟着原曲唱 🎧</b></p>
+    看不见却感受得到 我们没什么不同 🌫<br></p>
   </header>
 <section class="song-listening" aria-labelledby="listening-title" id="listening-room">
   <div class="listening-head"><div><p class="listening-eyebrow">ไม่ต่างกัน · ORIGINAL TRACK</p><h2 id="listening-title">跟着原唱，练好这一句</h2></div><span class="track-length">原唱 · 04:23</span></div>
@@ -442,12 +444,12 @@ body{padding-bottom:190px!important}.song-listening{position:relative;margin:30p
   </div>
   <nav class="song-chapters" aria-label="原唱段落跳转"><button type="button" data-track-line="0">主歌一 <span>00:19</span></button><button type="button" data-track-line="7">副歌一 <span>00:52</span></button><button type="button" data-track-line="14">主歌二 <span>01:26</span></button><button type="button" data-track-line="18">副歌二 <span>01:43</span></button><button type="button" data-track-line="26">桥段 <span>02:17</span></button><button type="button" data-track-line="30">末次副歌 <span>02:39</span></button></nav>
   <p class="listening-hint">点「原唱」回到歌曲中的这一句，点词卡听发音。先听一遍，再循环慢慢唱。</p>
-  <details class="timing-adjust"><summary>歌词对齐微调</summary><p>歌词亮得偏早，就延后一点；亮得偏晚，就提前一点。设置保存在本机。</p><div><button type="button" data-track-action="earlier">提前 0.2 秒</button><output id="song-offset">0.0 秒</output><button type="button" data-track-action="later">延后 0.2 秒</button><button type="button" data-track-action="reset-offset">重置</button></div></details>
+  <details class="timing-adjust"><summary>整体同步与校准文件</summary><p>歌词亮得偏早，就延后一点；亮得偏晚，就提前一点。设置保存在本机。</p><div><button type="button" data-track-action="earlier">提前 0.2 秒</button><output id="song-offset">0.0 秒</output><button type="button" data-track-action="later">延后 0.2 秒</button><button type="button" data-track-action="reset-offset">重置</button></div></details>
 </section>
 
 
   <!-- 阅读指南 -->
-  <div class="legend">
+  <details class="reading-guide"><summary>阅读指南</summary><div class="guide-body"><div class="legend">
     <span class="cap">✎ 阅读指南 · 这页怎么看</span>
     <div class="demo-row">
       <span class="w big demo-card"><span class="w-jp">ไม่ต่างกัน</span><span class="w-rom">mai tang kan</span><span class="w-zh">没有什么不同</span></span>
@@ -460,7 +462,7 @@ body{padding-bottom:190px!important}.song-listening{position:relative;margin:30p
     <p style="margin-top:12px">📖 <b>歌词每行</b>：泰文原句 → <span class="rom">整句拼读</span> → 中文翻译 → 逐词卡片；<b>💡 注</b> 讲词义与语法</p>
     <p>🔊 <b>点任意词卡 / 行末 🔊 按钮</b> = 朗读 <span id="ttsState" style="color:var(--brick)"></span></p>
     <p>汉字音译只作入门提示，末尾 k / p / t 表示收尾，不另加元音；声调、长短音以罗马音和原声为准。🎼 罗马音为<b>实用拼读</b>(非严格 RTGS)，连字符分拍：<span class="rom">mai-tang-kan</span> = ไม่ต่างกัน</p>
-  </div>
+  </div></div></details>
 
   <!-- 高频词速查 -->
   <h2 class="sec">🔁 高频词速查(点一下听发音)</h2>
@@ -1916,6 +1918,25 @@ const SECTIONS = [
   <p id="track-status" class="track-status" role="status">准备好后，播放原唱或任选一句开始。</p>
 </aside>
 
+<script id="cue-timing-core">
+(function(root){
+ 'use strict';
+ const parse=value=>{
+  if(typeof value==='number')return Number.isFinite(value)?value:NaN;
+  const parts=String(value).trim().split(':');
+  if(parts.length>3||parts.some(part=>!/^\d+(?:\.\d+)?$/.test(part)))return NaN;
+  if(parts.length>1&&parts.slice(1).some(part=>Number(part)>=60))return NaN;
+  return parts.reduce((total,part)=>total*60+Number(part),0);
+ };
+ const format=value=>{const centiseconds=Math.round(Math.max(0,value)*100);return String(Math.floor(centiseconds/6000)).padStart(2,'0')+':'+String(Math.floor(centiseconds%6000/100)).padStart(2,'0')+'.'+String(centiseconds%100).padStart(2,'0');};
+ const valid=(start,end,limit)=>Number.isFinite(start)&&Number.isFinite(end)&&start>=0&&end-start>=.15&&end<=limit+.001;
+ const latest=(count,time,startOf,endOf)=>{let result=-1,latestStart=-Infinity;for(let i=0;i<count;i++){const start=startOf(i);if(time>=start&&time<endOf(i)&&start>=latestStart){latestStart=start;result=i;}}return result;};
+ const rangeEnd=(first,last,endOf)=>{let end=-Infinity;for(let i=first;i<=last;i++)end=Math.max(end,endOf(i));return end;};
+ const api={parse,format,valid,latest,rangeEnd};
+ if(typeof module==='object'&&module.exports)module.exports=api;else root.SongCueTiming=api;
+})(typeof window==='object'?window:this);
+
+</script>
 <script id="song-original-player">
 (function(){
  'use strict';
@@ -1936,8 +1957,11 @@ const SECTIONS = [
  const preferencesKey=config.preferencesKey;
  const localFile=document.getElementById('local-original-file');
  let localUrl='',pendingAt=0,versionNote='';
+ let loopLast=-1,loopBoundaryTimer=0;
  let saved={};try{saved=JSON.parse(localStorage.getItem(preferencesKey)||'{}')||{};}catch(_){}
- let offset=typeof saved.offset==='number'&&Number.isFinite(saved.offset)?Math.max(-5,Math.min(5,saved.offset)):0;
+ let cueBounds={};
+ if(saved.cueBounds&&typeof saved.cueBounds==='object')for(const [key,value] of Object.entries(saved.cueBounds)){if(/^\d+$/.test(key)&&Number(key)<rows.length&&value&&Number.isFinite(value.start)&&Number.isFinite(value.end)&&value.end-value.start>=.15)cueBounds[key]={start:value.start,end:value.end};}
+ let offset=typeof saved.offset==='number'&&Number.isFinite(saved.offset)?Math.max(-30,Math.min(30,saved.offset)):0;
  if(['0.65','0.75','0.85','1','1.15'].includes(String(saved.rate)))rate.value=String(saved.rate);
  if(typeof saved.follow==='boolean')follow.checked=saved.follow;
  audio.playbackRate=Number(rate.value);if('preservesPitch' in audio)audio.preservesPitch=true;
@@ -1949,11 +1973,13 @@ const SECTIONS = [
   return {...timeline[i],row,th:originals.join(' '),zh:[...row.querySelectorAll(config.translationSelector)].map(node=>node.textContent.trim()).join('')};
  });
  const format=time=>{const total=Math.max(0,Math.floor(Number(time)||0));return String(Math.floor(total/60)).padStart(2,'0')+':'+String(total%60).padStart(2,'0');};
- const startOf=index=>Math.max(0,lines[index].start+offset);
- const endOf=index=>Math.min(Number.isFinite(audio.duration)?audio.duration:config.duration,lines[index].end+offset);
- const findLine=time=>lines.findIndex(line=>time>=line.start+offset&&time<line.end+offset);
+ const rawBounds=index=>cueBounds[index]||lines[index];
+ const startOf=index=>Math.max(0,rawBounds(index).start+offset);
+ const endOf=index=>Math.min(Number.isFinite(audio.duration)?audio.duration:config.duration,Math.max(startOf(index)+.15,rawBounds(index).end+offset));
+ const findLine=time=>SongCueTiming.latest(lines.length,time,startOf,endOf);
+
  function message(text){status.textContent=text;}
- function save(){try{localStorage.setItem(preferencesKey,JSON.stringify({offset,rate:Number(rate.value),follow:follow.checked}));}catch(_){}}
+ function save(){try{localStorage.setItem(preferencesKey,JSON.stringify({offset,rate:Number(rate.value),follow:follow.checked,cueBounds}));}catch(_){}}
  function refreshOffset(){document.getElementById('song-offset').textContent=(offset>0?'+':'')+offset.toFixed(1)+' 秒';}
  function reveal(index,scroll){
   if(index<0||!lines[index])return;
@@ -1962,16 +1988,21 @@ const SECTIONS = [
   if(scroll)row.scrollIntoView({block:'center',behavior:reducedMotion?'auto':'smooth'});
  }
  function renderActive(index,force=false){
-  const gapNext=index<0?lines.findIndex(line=>line.start+offset>audio.currentTime):-1;
-  const nextKey=index<0?'gap-'+gapNext:String(index);
+  const gapNext=index<0?lines.findIndex(line=>startOf(lines.indexOf(line))>audio.currentTime):-1;
+  const nextKey=index<0?'gap-'+gapNext:String(index)+':'+(loopIndex>=0?loopLast:index);
   if(nextKey===activeKey&&!force)return;
   activeKey=nextKey;
-  if(lines[active]){lines[active].row.classList.remove('is-current');lines[active].row.removeAttribute('aria-current');}
+  rows.forEach(row=>{row.classList.remove('is-current','is-range');row.removeAttribute('aria-current');});
   active=index;
   if(index>=0){
-   selected=index;lines[index].row.classList.add('is-current');lines[index].row.setAttribute('aria-current','true');
-   th.textContent=lines[index].th;zh.textContent=lines[index].zh;part.textContent=lines[index].section+' · 第 '+(index+1)+' / '+lines.length+' 句';
-   dockLine.textContent=lines[index].th;dockLabel.textContent=loopIndex>=0?'单句循环 · '+(loopIndex+1):'原唱 · 第 '+(index+1)+' 句';
+   selected=index;
+   const last=loopIndex>=0?Math.max(index,loopLast):index;
+   const selectedLines=lines.slice(index,last+1);
+   for(let j=index;j<=last;j++){lines[j].row.classList.add('is-current');if(last>index)lines[j].row.classList.add('is-range');reveal(j,false);}
+   lines[index].row.setAttribute('aria-current','true');
+   const rangeTitle=String(index+1)+(last>index?'–'+(last+1):'');
+   th.textContent=selectedLines.map(line=>line.th).join(' ');zh.textContent=selectedLines.map(line=>line.zh).join('');part.textContent=lines[index].section+' · 第 '+rangeTitle+' / '+lines.length+' 句';
+   dockLine.textContent=selectedLines.map(line=>line.th).join(' ');dockLabel.textContent=loopIndex>=0?'循环 · '+rangeTitle:'原唱 · 第 '+(index+1)+' 句';
    reveal(index,!audio.paused&&follow.checked&&performance.now()>suspendFollowUntil);
   }else{
    if(!audio.getAttribute('src')){part.textContent='原唱稍后补入 · 先把词卡读顺';th.textContent=config.title;zh.textContent='选择本机音频后，可按参考版本逐句跟唱。';dockLabel.textContent='待补原唱';dockLine.textContent=config.title+' · '+config.subtitle;return;}
@@ -1987,11 +2018,13 @@ const SECTIONS = [
  }
  function updateLoop(){
   loopButton.setAttribute('aria-pressed',String(loopIndex>=0));
-  loopButton.textContent=loopIndex>=0?'循环第 '+(loopIndex+1)+' 句':'单句循环';
-  rows.forEach((row,i)=>row.querySelector('.line-loop').setAttribute('aria-pressed',String(i===loopIndex)));
-  if(active>=0)dockLabel.textContent=loopIndex>=0?'单句循环 · '+(loopIndex+1):'原唱 · 第 '+(active+1)+' 句';
+  loopButton.textContent=loopIndex>=0?'循环第 '+(loopIndex+1)+(loopLast>loopIndex?'–'+(loopLast+1):'')+' 句':'单句循环';
+  rows.forEach((row,i)=>row.querySelector('.line-loop').setAttribute('aria-pressed',String(loopIndex>=0&&i>=loopIndex&&i<=loopLast)));
+  if(active>=0)dockLabel.textContent=loopIndex>=0?'循环 · '+(loopIndex+1)+(loopLast>loopIndex?'–'+(loopLast+1):''):'原唱 · 第 '+(active+1)+' 句';
+  activeKey='';paint();scheduleLoopBoundary();
  }
  function updateTransport(){
+  document.querySelectorAll('.line-now').forEach(node=>node.textContent=audio.paused?'当前练习':'♪ 正在唱');
   document.querySelectorAll('[data-track-action="play"]').forEach(button=>{
    const playing=!audio.paused;
    if(!audio.getAttribute('src')){button.setAttribute('aria-label','选择本机原唱');button.textContent=button.classList.contains('dock-play')?'＋':'选择本机原唱';return;}
@@ -2006,12 +2039,22 @@ const SECTIONS = [
   document.getElementById('song-time').textContent=format(scrubbing?seek.value:time);
   document.getElementById('song-duration').textContent=audio.getAttribute('src')?format(duration):'—:—';seek.disabled=!audio.getAttribute('src');
   seek.setAttribute('aria-valuetext',format(scrubbing?seek.value:time)+' / '+format(duration));
-  renderActive(findLine(time));
+  renderActive(loopIndex>=0&&audio.getAttribute('src')?loopIndex:findLine(time));
  }
  function tick(){
-  if(loopIndex>=0&&!audio.paused&&audio.currentTime>=endOf(loopIndex)-.035){audio.currentTime=startOf(loopIndex);}
+  enforceLoopBoundary();
   paint();
   if(!audio.paused)frame=requestAnimationFrame(tick);
+ }
+ const loopEnd=()=>SongCueTiming.rangeEnd(loopIndex,Math.max(loopIndex,loopLast),endOf);
+ function enforceLoopBoundary(){
+  if(loopIndex>=0&&!audio.paused&&audio.currentTime>=loopEnd()){audio.currentTime=startOf(loopIndex);scheduleLoopBoundary();}
+ }
+ function scheduleLoopBoundary(){
+  clearTimeout(loopBoundaryTimer);
+  if(loopIndex<0||audio.paused)return;
+  const remaining=(loopEnd()-audio.currentTime)/audio.playbackRate;
+  loopBoundaryTimer=setTimeout(()=>{enforceLoopBoundary();scheduleLoopBoundary();},Math.max(20,remaining*1000));
  }
  function ensureMetadata(){
   if(audio.readyState>=1&&Number.isFinite(audio.duration))return Promise.resolve();
@@ -2036,10 +2079,10 @@ const SECTIONS = [
    loadFailed=false;message(versionNote+(loopIndex>=0?'正在循环第 '+(loopIndex+1)+' 句；点词卡可暂停原唱听发音。':'正在播放原唱；点词卡可暂停歌曲听发音。'));
   }catch(_){if(attempt===token){playingRequested=false;loadFailed=true;message('原唱暂时没能播放，请检查网络后再点播放。');updateTransport();}}
  }
- function pause(){++token;playingRequested=false;audio.pause();updateTransport();}
+ function pause(){++token;playingRequested=false;clearTimeout(loopBoundaryTimer);audio.pause();updateTransport();}
  function choose(index,makeLoop=false){
   index=Math.max(0,Math.min(lines.length-1,index));selected=index;
-  if(makeLoop||loopIndex>=0)loopIndex=index;
+  if(makeLoop||loopIndex>=0){loopIndex=index;loopLast=index;}
   if(!audio.getAttribute('src')){updateLoop();reveal(index,true);pendingAt=startOf(index);message('选择 Near 的本机原唱后，就从这一句开始。');localFile.click();return;}
   updateLoop();reveal(index,true);renderActive(index,true);
   play(Math.max(0,startOf(index)));
@@ -2052,12 +2095,12 @@ const SECTIONS = [
   if(action==='next')choose((active>=0?active:selected)+1);
   if(action==='locate'){reveal(active>=0?active:selected,true);}
   if(action==='loop'){
-   if(loopIndex>=0){loopIndex=-1;updateLoop();message('已退出单句循环。');}
+   if(loopIndex>=0){loopIndex=-1;loopLast=-1;clearTimeout(loopBoundaryTimer);updateLoop();message('已退出单句循环。');}
    else{choose(active>=0?active:selected,true);}
   }
   if(['earlier','later','reset-offset'].includes(action)){
-   offset=action==='reset-offset'?0:Math.round(Math.max(-5,Math.min(5,offset+(action==='earlier'?-.2:.2)))*10)/10;
-   refreshOffset();save();paint();message('歌词对齐已调整 '+(offset>0?'+':'')+offset.toFixed(1)+' 秒。');
+   offset=action==='reset-offset'?0:Math.round(Math.max(-30,Math.min(30,offset+(action==='earlier'?-.2:.2)))*10)/10;
+   refreshOffset();refreshBoundaryEditors();save();activeKey='';paint();scheduleLoopBoundary();message('歌词对齐已调整 '+(offset>0?'+':'')+offset.toFixed(1)+' 秒。');
   }
  }
  rows.forEach((row,i)=>{
@@ -2070,7 +2113,7 @@ const SECTIONS = [
   const playButton=document.createElement('button');playButton.type='button';playButton.setAttribute('aria-label','播放第 '+(i+1)+' 句原唱');
   const time=document.createElement('time');time.dateTime='PT'+lines[i].start+'S';time.textContent=audio.getAttribute('src')?format(lines[i].start):'待载入';playButton.append('▶ 原唱 ',time);playButton.addEventListener('click',()=>choose(i));
   const loop=document.createElement('button');loop.type='button';loop.className='line-loop';loop.textContent='↻ 循环这句';loop.setAttribute('aria-pressed','false');loop.setAttribute('aria-label','循环第 '+(i+1)+' 句原唱');
-  loop.addEventListener('click',()=>{if(loopIndex===i){loopIndex=-1;updateLoop();message('已退出单句循环。');}else choose(i,true);});
+  loop.addEventListener('click',()=>{if(loopIndex===i){loopIndex=-1;loopLast=-1;clearTimeout(loopBoundaryTimer);updateLoop();message('已退出单句循环。');}else choose(i,true);});
   const now=document.createElement('span');now.className='line-now';now.textContent='♪ 正在唱';tools.append(playButton,loop,now);row.insertBefore(tools,row.firstChild);
  });
  document.addEventListener('click',event=>{
@@ -2078,23 +2121,91 @@ const SECTIONS = [
   const chapter=event.target.closest('[data-track-line]');if(chapter)choose(Number(chapter.dataset.trackLine));
  });
  document.addEventListener('song-original:word',()=>{pause();message(audio.getAttribute('src')?'原唱已暂停，正在听词卡发音；点播放继续。':'正在学习词卡发音，原唱稍后补入。');});
- audio.addEventListener('play',()=>{playingRequested=false;updateTransport();cancelAnimationFrame(frame);tick();});
- audio.addEventListener('pause',()=>{playingRequested=false;cancelAnimationFrame(frame);paint();updateTransport();});
- audio.addEventListener('timeupdate',paint);
- audio.addEventListener('seeked',paint);
- audio.addEventListener('loadedmetadata',paint);
- audio.addEventListener('ended',()=>{paint();updateTransport();message('这一遍唱完了。选一句，再练一次。');});
+ audio.addEventListener('play',()=>{playingRequested=false;updateTransport();cancelAnimationFrame(frame);tick();scheduleLoopBoundary();});
+ audio.addEventListener('pause',()=>{playingRequested=false;cancelAnimationFrame(frame);clearTimeout(loopBoundaryTimer);paint();updateTransport();});
+ audio.addEventListener('timeupdate',()=>{enforceLoopBoundary();paint();});
+ audio.addEventListener('seeked',()=>{paint();scheduleLoopBoundary();});
+ audio.addEventListener('loadedmetadata',()=>{paint();refreshBoundaryEditors();});
+ audio.addEventListener('ended',()=>{if(loopIndex>=0){play(startOf(loopIndex));return;}paint();updateTransport();message('这一遍唱完了。选一句，再练一次。');});
  audio.addEventListener('error',()=>{playingRequested=false;loadFailed=true;message('音频暂时无法载入，检查网络后可重新播放。');updateTransport();});
  seek.addEventListener('input',()=>{scrubbing=true;document.getElementById('song-time').textContent=format(seek.value);seek.setAttribute('aria-valuetext',format(seek.value)+' / '+format(seek.max));});
  seek.addEventListener('change',async()=>{
-  const at=Number(seek.value),wasPlaying=!audio.paused;loopIndex=-1;updateLoop();
+  const at=Number(seek.value),wasPlaying=!audio.paused;loopIndex=-1;loopLast=-1;clearTimeout(loopBoundaryTimer);updateLoop();
   try{await ensureMetadata();audio.currentTime=Math.min(at,audio.duration);if(wasPlaying)await audio.play();paint();}catch(_){message('音频尚未载入，请点播放后再定位。');}finally{scrubbing=false;paint();}
  });
- rate.addEventListener('change',()=>{audio.playbackRate=Number(rate.value);save();message('播放速度 '+rate.value+'×，保持原调。');});
+ rate.addEventListener('change',()=>{audio.playbackRate=Number(rate.value);scheduleLoopBoundary();save();message('播放速度 '+rate.value+'×，保持原调。');});
  follow.addEventListener('change',()=>{suspendFollowUntil=0;save();if(follow.checked)reveal(active,true);});
  const holdFollow=()=>{suspendFollowUntil=performance.now()+6500;};
  window.addEventListener('wheel',holdFollow,{passive:true});window.addEventListener('touchmove',holdFollow,{passive:true});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!audio.paused){cancelAnimationFrame(frame);tick();}});
+  const boundaryEditors=[];
+ const trackLimit=()=>Number.isFinite(audio.duration)?audio.duration:config.duration;
+ function refreshBoundaryEditors(){
+  rows.forEach((row,i)=>{
+   const editor=boundaryEditors[i];
+   if(editor){editor.start.value=SongCueTiming.format(startOf(i));editor.end.value=SongCueTiming.format(endOf(i));editor.length.textContent=(endOf(i)-startOf(i)).toFixed(2)+' 秒';}
+   const stamp=row.querySelector('.line-song-tools time');if(stamp&&audio.getAttribute('src'))stamp.textContent=format(startOf(i));
+  });
+ }
+ function storeBounds(index,start,end){
+  if(!SongCueTiming.valid(start,end,trackLimit())){message('请设置有效的起止时间：终点至少晚于起点 0.15 秒，并位于音频时长内。');return false;}
+  cueBounds[index]={start:Math.round((start-offset)*1000)/1000,end:Math.round((end-offset)*1000)/1000};
+  save();refreshBoundaryEditors();activeKey='';paint();scheduleLoopBoundary();message('已保存第 '+(index+1)+' 句起点和终点。');return true;
+ }
+ function button(text,label,handler){const node=document.createElement('button');node.type='button';node.textContent=text;if(label)node.setAttribute('aria-label',label);node.addEventListener('click',handler);return node;}
+ function extendLoop(index){
+  if(!audio.getAttribute('src')){choose(index,true);return;}
+  loopLast=loopIndex===index&&loopLast>index?Math.min(lines.length-1,loopLast+1):Math.min(lines.length-1,index+1);
+  loopIndex=index;selected=index;updateLoop();renderActive(index,true);reveal(index,true);play(startOf(index));
+ }
+ rows.forEach((row,index)=>{
+  const details=document.createElement('details');details.className='cue-timing-editor';
+  const summary=document.createElement('summary');summary.textContent='校准这句';details.appendChild(summary);
+  const panel=document.createElement('div');panel.className='cue-timing-panel';
+  const hint=document.createElement('p');hint.textContent='开头漏字就提前起点；没唱完就延后终点。';panel.appendChild(hint);
+  const labelRow=document.createElement('div');labelRow.className='cue-time-inputs';
+  const start=document.createElement('input'),end=document.createElement('input');
+  for(const [input,label] of [[start,'起点'],[end,'终点']]){
+   const wrapper=document.createElement('label');wrapper.textContent=label+' ';input.type='text';input.inputMode='decimal';input.maxLength=16;input.setAttribute('aria-label','第 '+(index+1)+' 句'+label);wrapper.appendChild(input);labelRow.appendChild(wrapper);
+  }
+  const length=document.createElement('output');length.className='cue-length';labelRow.appendChild(length);panel.appendChild(labelRow);
+  const nudges=document.createElement('div');nudges.className='cue-time-actions';
+  for(const [kind,title] of [['start','起点'],['end','终点']])for(const [delta,text] of [[-.1,'−0.1'],[.1,'+0.1']]){
+   nudges.appendChild(button(title+' '+text,'第 '+(index+1)+' 句'+title+(delta<0?'提前':'延后')+' 0.1 秒',()=>storeBounds(index,startOf(index)+(kind==='start'?delta:0),endOf(index)+(kind==='end'?delta:0))));
+  }
+  panel.appendChild(nudges);
+  const tapActions=document.createElement('div');tapActions.className='cue-time-actions';
+  tapActions.append(button('当前播放 → 起点','用当前播放设置第 '+(index+1)+' 句起点',()=>{if(!audio.readyState){message('先播放原唱，在起唱处再点这里。');return;}storeBounds(index,audio.currentTime,endOf(index));}),button('当前播放 → 终点','用当前播放设置第 '+(index+1)+' 句终点',()=>{if(!audio.readyState){message('先播放原唱，在唱完时再点这里。');return;}storeBounds(index,startOf(index),audio.currentTime);}));
+  panel.appendChild(tapActions);
+  const actions=document.createElement('div');actions.className='cue-time-actions';
+  actions.append(button('保存起止','保存第 '+(index+1)+' 句起止',()=>storeBounds(index,SongCueTiming.parse(start.value),SongCueTiming.parse(end.value))),button('试听循环','试听循环第 '+(index+1)+' 句',()=>{if(storeBounds(index,SongCueTiming.parse(start.value),SongCueTiming.parse(end.value)))choose(index,true);}),button('连下一句循环','从第 '+(index+1)+' 句连下一句循环',()=>extendLoop(index)),button('恢复这句','恢复第 '+(index+1)+' 句原始时间',()=>{delete cueBounds[index];save();refreshBoundaryEditors();activeKey='';paint();scheduleLoopBoundary();message('已恢复第 '+(index+1)+' 句的参考时间。');}));
+  panel.appendChild(actions);details.appendChild(panel);row.querySelector('.line-song-tools').appendChild(details);
+  boundaryEditors[index]={start,end,length};
+ });
+ const adjustment=document.querySelector('.timing-adjust');
+ if(adjustment){
+  const description=document.createElement('p');description.textContent='整首歌统一早晚才用整体偏移；某一句切断，请在那句旁打开「校准这句」。';adjustment.appendChild(description);
+  const transfer=document.createElement('div');transfer.className='cue-transfer';
+  transfer.appendChild(button('导出逐句校准','导出逐句校准',()=>{
+   const payload={version:1,song:preferencesKey,count:lines.length,offset,cueBounds};
+   const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));const link=document.createElement('a');link.href=url;link.download=preferencesKey+'-timing.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }));
+  const input=document.createElement('input');input.type='file';input.accept='.json,application/json';input.hidden=true;transfer.appendChild(input);
+  transfer.appendChild(button('导入逐句校准','导入逐句校准',()=>input.click()));
+  input.addEventListener('change',async()=>{
+   const file=input.files[0];if(!file)return;
+   try{
+    const imported=JSON.parse(await file.text());if(imported.version!==1||imported.song!==preferencesKey||imported.count!==lines.length||!Number.isFinite(imported.offset)||Math.abs(imported.offset)>30)throw new Error('wrong-track');
+    const next={};for(const [key,value] of Object.entries(imported.cueBounds||{})){
+     const index=Number(key);if(!Number.isInteger(index)||index<0||index>=lines.length||!value||!SongCueTiming.valid(value.start+imported.offset,value.end+imported.offset,trackLimit()))throw new Error('invalid-boundary');next[index]={start:value.start,end:value.end};
+    }
+    pause();cueBounds=next;offset=imported.offset;save();refreshOffset();refreshBoundaryEditors();activeKey='';paint();message('逐句校准已导入并保存在本机。');
+   }catch(_){message('这个校准文件不适用于当前歌曲，或起止时间无效。');}input.value='';
+  });
+  adjustment.appendChild(transfer);
+ }
+ refreshBoundaryEditors();
+
  window.addEventListener('pagehide',()=>{pause();cancelAnimationFrame(frame);});
  localFile.addEventListener('change',async()=>{
   const file=localFile.files[0];if(!file)return;
