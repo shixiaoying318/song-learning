@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>云深不知处 · 管理台</title>
+<link href="style.css" rel="stylesheet">
+<style>
+.uidbox{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.uidbox code{background:rgba(23,168,146,.10);padding:6px 12px;border-radius:8px;color:var(--gold-soft);font-size:13px;word-break:break-all}
+.vis-editor{border:1px dashed var(--line);border-radius:10px;padding:12px 14px;margin-top:10px}
+.vis-editor .uidlist{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--ink)}
+.vis-editor .uidlist label{display:flex;gap:5px;align-items:center;cursor:pointer}
+.vis-editor input[type=checkbox]{width:auto}
+select.sel{width:auto;min-width:150px}
+/* ② 按大类分组折叠 */
+.pgroup{border:1px solid var(--line);border-radius:12px;margin-top:10px;background:var(--panel);color:var(--cream);overflow:hidden}
+.pg-head{display:flex;align-items:center;gap:10px;padding:12px 16px;cursor:pointer;font-size:14px;user-select:none;color:var(--cream);transition:background .14s}
+.pg-head:hover{background:var(--panel2)}
+.pg-arrow{color:var(--mute);font-size:12px;width:12px}
+.pg-n{margin-left:auto;font-size:12px;color:var(--mute)}
+.pg-body{border-top:1px solid var(--line)}
+.pg-body .vis-editor{border:none;border-radius:0;border-top:1px dashed var(--line);margin:0}
+.pg-body .vis-editor:first-child{border-top:none}
+</style>
+<link rel="stylesheet" href="theme.css?v=20261120">
+<script src="theme.js?v=20261120" data-page="shared"></script>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar rise">
+    <div class="logo">🛠 管理台
+      <small>仅管理员可见</small>
+    </div>
+    <div class="userbox" id="userbox"><span style="color:var(--mute)">加载中…</span></div>
+  </div>
+
+  <div id="guard" style="display:none" class="notice warn">此页面仅管理员可见。如果你刚注册，请按 DEPLOY.md 第 6 步在控制台把自己设为管理员。</div>
+
+  <div id="main" style="display:none">
+
+    <h2 class="sec">① 我的管理员 UID</h2>
+    <div class="card">
+      <div class="uidbox">
+        <code id="myUid">…</code>
+        <button class="btn sm" onclick="copyUid()">复制</button>
+      </div>
+      <div class="notice">新版权限（RLS）会按 <b>users 表的 role 字段</b>自动判断管理员，<b>不再需要</b>把这个 UID 粘进任何安全规则。UID 仅用于排障和下面「指定用户」可见性勾选。</div>
+    </div>
+
+    <h2 class="sec">② 内容开放管理 <small>控制谁能看到哪个内容页</small></h2>
+    <div class="card">
+      <div id="pagesAdmin"><span style="color:var(--mute)">加载中…</span></div>
+      <h3 style="margin-top:20px;font-size:14px;color:var(--gold-soft)">新增内容条目</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:10px">
+        <input id="npCat" placeholder="大类（如：语言学习）">
+        <input id="npSub" placeholder="小类（如：泰语）">
+        <input id="npTitle" placeholder="标题">
+        <input id="npDesc" placeholder="一句话描述">
+        <input id="npPath" placeholder="页面路径（如 apps/xxx/index.html，占位内容留空）">
+        <select id="npVis" class="sel" style="width:100%">
+          <option value="all">所有人可见</option>
+          <option value="members">仅登录用户</option>
+          <option value="admin">仅管理员（标签对他人隐藏）</option>
+        </select>
+      </div>
+      <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn gold" onclick="addPage()">添加条目</button>
+        <button class="btn" onclick="syncSeed()">同步本地目录（补缺失条目）</button>
+        <button class="btn" onclick="seedPages()">初始化示例内容（内容为空时用）</button>
+      </div>
+    </div>
+
+    <h2 class="sec">③ 邀请码 <small>注册必须使用，发给熟人</small></h2>
+    <div class="card">
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn gold" onclick="genCode()">生成新邀请码</button>
+        <span style="font-size:12.5px;color:var(--mute)">6 位字母数字，一个码只能用一次</span>
+      </div>
+      <div style="margin-top:14px"><table class="tbl" id="codeTbl"></table></div>
+    </div>
+
+    <h2 class="sec">④ 用户列表</h2>
+    <div class="card">
+      <table class="tbl" id="userTbl"></table>
+      <div class="notice">改某人的角色（member ↔ admin）：去云开发控制台「数据库 → SQL 编辑器」执行
+        <code>UPDATE public.users SET role='admin' WHERE uid='...';</code>——网页端被 RLS 权限策略禁止改角色，防止被乱改。</div>
+      <div class="notice">用户忘了密码：让其走<b>登录页 →「忘记密码？」</b>自助重置（邮箱验证码 → 新密码，全程无需管理员）。
+        邮箱也用不了时：云开发控制台「身份认证 → 用户管理」处理该账号（禁用 / 删除）。
+        ❗ 密码在云端只存不可逆哈希，<b>任何地方都查不到明文</b>——包括控制台；能查的系统才是真有漏洞。</div>
+    </div>
+
+    <h2 class="sec">⑤ 学习进度总览 <small>泰语 / 韩语 / 日语 / 英语 / 藏语 / 爱好打卡 · 仅管理员可见</small></h2>
+    <div class="card">
+      <button class="btn" id="loadLearning" onclick="refreshLearning()">查看学习进度</button>
+      <div id="learnDash" style="margin-top:14px"><span style="color:var(--mute)">点击上方按钮查看全站学习统计。</span></div>
+    </div>
+
+  </div>
+
+  <footer><a href="index.html">← 回首页</a></footer>
+</div>
+
+<script src="config.js"></script>
+<script src="common.js?v=20261209-admin-uploads"></script>
+<script>
+const esc=Site.escapeHtml;
+let me = null, users = [];
+
+function fmtTime(t) { return t ? new Date(t).toLocaleDateString("zh-CN") : "-"; }
+
+async function loadAll() {
+  // 用户列表
+  try {
+    users = await Site.listUsers(100);
+  } catch (e) { users = []; }
+  renderUsers();
+  renderPagesAdmin();
+  renderCodes();
+}
+
+function renderUsers() {
+  document.getElementById("userTbl").innerHTML =
+    "<tr><th>昵称</th><th>邮箱</th><th>角色</th><th>注册时间</th><th>UID</th></tr>" +
+    (users.length ? users.map(u => `<tr>
+      <td>${esc(u.nickname || "-")}</td><td>${esc(u.email || "-")}</td>
+      <td>${u.role === "admin" ? '<span class="tag gold">管理员</span>' : '<span class="tag">成员</span>'}</td>
+      <td>${fmtTime(u.createdAt)}</td><td style="font-size:11px;color:var(--mute)">${esc(u.uid || "")}</td>
+    </tr>`).join("") : '<tr><td colspan="5" style="color:var(--mute)">还没有用户数据（你可能要按下面提示补建自己的 users 记录）</td></tr>');
+}
+
+async function renderPagesAdmin() {
+  let pages = await Site.fetchPages({ fresh: true });
+  const box = document.getElementById("pagesAdmin");
+  if (!pages || !pages.length) {
+    box.innerHTML = '<span style="color:var(--mute)">pages 集合为空——点下方「初始化示例内容」写入首批内容。</span>';
+    return;
+  }
+  // 按大类分组，折叠展示；组内每行一个条目
+  const CAT_ORDER = ["语言学习", "程序语言学习", "歌曲教学", "兴趣爱好", "项目展示", "旅游攻略"];
+  const groups = {};
+  pages.forEach((p, i) => { (groups[p.category] = groups[p.category] || []).push(i); });
+  const cats = CAT_ORDER.filter(c => groups[c]).concat(Object.keys(groups).filter(c => CAT_ORDER.indexOf(c) < 0));
+  box.innerHTML = cats.map((c, g) => `
+    <div class="pgroup">
+      <div class="pg-head" onclick="toggleGroup(${g})">
+        <span class="pg-arrow" id="pga${g}">▸</span><b>${esc(c)}</b><span class="pg-n">${groups[c].length} 个条目</span>
+      </div>
+      <div class="pg-body" id="pgb${g}" style="display:none">
+        ${groups[c].map(i => {
+          const p = pages[i];
+          const v = p.visibility || { mode: "all" };
+          return `<div class="vis-editor">
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between">
+        <b>${esc(p.title)}</b>
+        <span style="display:flex;gap:8px;align-items:center">
+          <select class="sel" id="sel${i}" onchange="visChange(${i})">
+            <option value="all" ${v.mode === "all" ? "selected" : ""}>所有人可见</option>
+            <option value="members" ${v.mode === "members" ? "selected" : ""}>仅登录用户</option>
+            <option value="uids" ${v.mode === "uids" ? "selected" : ""}>指定用户（标签对他人隐藏）</option>
+            <option value="admin" ${v.mode === "admin" ? "selected" : ""}>仅管理员（标签对他人隐藏）</option>
+          </select>
+          <button class="btn sm gold" onclick="saveVis(${i})">保存</button>
+          <button class="btn sm danger" onclick="delPage(${i})">删除</button>
+        </span>
+      </div>
+      <div class="uidlist" id="uids${i}" style="display:${v.mode === "uids" ? "flex" : "none"}">
+        ${users.map(u => `<label><input type="checkbox" data-uid="${esc(u.uid)}" ${(v.uids || []).indexOf(u.uid) >= 0 ? "checked" : ""}> ${esc(u.nickname || u.email)}</label>`).join("")}
+      </div>
+    </div>`;
+        }).join("")}
+      </div>
+    </div>`).join("");
+  window._pages = pages;
+}
+
+function toggleGroup(g) {
+  const b = document.getElementById("pgb" + g);
+  const open = b.style.display !== "none";
+  b.style.display = open ? "none" : "block";
+  document.getElementById("pga" + g).textContent = open ? "▸" : "▾";
+}
+
+function visChange(i) {
+  const m = document.getElementById("sel" + i).value;
+  document.getElementById("uids" + i).style.display = m === "uids" ? "flex" : "none";
+}
+
+async function saveVis(i) {
+  const p = window._pages[i];
+  const mode = document.getElementById("sel" + i).value;
+  const uids = mode === "uids"
+    ? [...document.querySelectorAll("#uids" + i + " input:checked")].map(x => x.dataset.uid)
+    : [];
+  try {
+    await Site.setPageVisibility(p._id, { mode, uids });
+    Site.toast("已保存：" + p.title, true);
+  } catch (e) {
+    Site.toast("保存失败：写入被拒。确认当前账号 role=admin（控制台 SQL 编辑器可查）");
+  }
+}
+
+async function delPage(i) {
+  const p = window._pages[i];
+  if (!confirm("确定删除内容条目「" + p.title + "」？（只删目录条目，不删页面文件）")) return;
+  try {
+    await Site.deletePage(p._id);
+    Site.toast("已删除", true);
+    renderPagesAdmin();
+  } catch (e) { Site.toast("删除失败：确认当前账号 role=admin"); }
+}
+
+async function seedPages() {
+  const existing = await Site.fetchPages();
+  if (existing && existing.length) { Site.toast("pages 已有内容，不重复初始化"); return; }
+  const ok = await Site.seedPages();
+  if (ok) { Site.toast(`已写入 ${ok} 条内容 ✓`, true); renderPagesAdmin(); }
+  else Site.toast("写入失败：确认当前账号 role=admin（控制台 SQL 编辑器可查）");
+}
+
+async function syncSeed() {
+  try {
+    const added = await Site.syncSeedPages();
+    if (added.length) { Site.toast("已同步 " + added.length + " 条：" + added.join(" / ") + " ✓", true); renderPagesAdmin(); }
+    else Site.toast("本地目录与云端一致，无需补充", true);
+  } catch (e) { Site.toast(e.message || "同步失败"); }
+}
+
+async function addPage() {
+  const g = id => document.getElementById(id).value.trim();
+  const cat = g("npCat"), sub = g("npSub"), title = g("npTitle");
+  if (!cat || !title) return Site.toast("大类和标题必填");
+  try {
+    await Site.addPage({
+      category: cat, sub, title, desc: g("npDesc"), path: g("npPath"),
+      visibility: { mode: document.getElementById("npVis").value, uids: [] },
+      order: Date.now() % 100000
+    });
+    Site.toast("已添加：" + title, true);
+    ["npCat", "npSub", "npTitle", "npDesc", "npPath"].forEach(id => document.getElementById(id).value = "");
+    renderPagesAdmin();
+  } catch (e) { Site.toast("添加失败：确认当前账号 role=admin"); }
+}
+
+function rndCode() {
+  const cs = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let s = "";
+  for (let i = 0; i < 6; i++) s += cs[Math.floor(Math.random() * cs.length)];
+  return s;
+}
+
+async function genCode() {
+  const code = rndCode();
+  try {
+    await Site.addInviteCode(code);
+    Site.toast("新邀请码：" + code + "（已复制到下方列表）", true);
+    renderCodes();
+  } catch (e) { Site.toast("生成失败：" + (e.message || "检查 invite_codes 表是否已创建")); }
+}
+
+async function renderCodes() {
+  let docs = [];
+  try {
+    docs = await Site.listInviteCodes(50);
+  } catch (e) {}
+  document.getElementById("codeTbl").innerHTML =
+    "<tr><th>邀请码</th><th>状态</th><th>创建时间</th><th></th></tr>" +
+    (docs.length ? docs.map(c => `<tr>
+      <td><b style="color:var(--gold-soft);letter-spacing:2px">${esc(c.code)}</b></td>
+      <td>${c.usedBy ? '<span class="tag red">已使用</span>' : '<span class="tag jade">未使用</span>'}</td>
+      <td>${fmtTime(c.createdAt)}</td>
+      <td>${c.usedBy ? "" : `<button class="btn sm danger" onclick="revokeCode(${Number(c._id)||0})">作废</button>`}</td>
+    </tr>`).join("") : '<tr><td colspan="4" style="color:var(--mute)">还没有邀请码，点上方按钮生成</td></tr>');
+}
+
+async function revokeCode(id) {
+  try { await Site.revokeInviteCode(id); Site.toast("已作废", true); renderCodes(); }
+  catch (e) { Site.toast("作废失败：" + (e.message || "")); }
+}
+
+/* ---------- ⑤ 学习进度总览 ---------- */
+const APP_META = {
+  thai:   { label: "泰语", color: "#17a892" },
+  korean: { label: "韩语", color: "#3f6fb5" },
+  japanese:{ label: "日语", color: "#c73e2e" },
+  english:{ label: "英语", color: "#1f3864" },
+  tibetan:{ label: "藏语", color: "#873c46" },
+  hobby:  { label: "爱好打卡", color: "#e99d38" }
+};
+
+function aggRow(r) {
+  const d=r.data&&typeof r.data==='object'?r.data:{},logs=Array.isArray(d.logs)?d.logs.filter(l=>l&&typeof l==='object'):[];
+  const minutes=value=>{const number=Number(value);return Number.isFinite(number)?Math.max(0,Math.min(1440,number)):0;};
+  const known=Array.isArray(d.known)?d.known.length:0;
+  if(r.app==='thai')return {min:logs.reduce((sum,l)=>sum+minutes(l.min),0),days:new Set(logs.map(l=>String(l.date))).size,known,ms:(Array.isArray(d.ms)?d.ms:[]).filter(x=>x===2).length};
+  if(['korean','japanese','english','tibetan'].includes(r.app))return {min:logs.reduce((sum,l)=>sum+minutes(l.m),0),days:new Set(logs.map(l=>String(l.d))).size,known,ms:Object.values(d.msStatus||{}).filter(x=>x===2).length};
+  if(r.app==='hobby'){const days=new Set();Object.values(d.records&&typeof d.records==='object'?d.records:{}).forEach(o=>{if(o&&typeof o==='object')Object.keys(o).forEach(k=>days.add(k));});return {min:0,days:days.size,known:0,ms:0};}
+  return {min:0,days:0,known:0,ms:0};
+}
+
+function donutSvg(parts, total) {
+  const C = 2 * Math.PI * 54;
+  let off = 0;
+  const segs = parts.filter(p => p.val > 0).map(p => {
+    const frac = p.val / (total || 1);
+    const s = `<circle r="54" cx="70" cy="70" fill="none" stroke="${p.color}" stroke-width="26" stroke-dasharray="${(frac * C).toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="${(-off * C).toFixed(1)}" transform="rotate(-90 70 70)"/>`;
+    off += frac; return s;
+  }).join("");
+  return `<svg width="140" height="140" viewBox="0 0 140 140">${segs || '<circle r="54" cx="70" cy="70" fill="none" stroke="#eef3f9" stroke-width="26"/>'}<text x="70" y="66" text-anchor="middle" font-size="22" font-weight="800" fill="#2f4550">${total || 0}</text><text x="70" y="86" text-anchor="middle" font-size="10" fill="#8a97a6">总分钟</text></svg>`;
+}
+
+function hbarHtml(list) {
+  const max = Math.max.apply(null, list.map(u => u.min).concat([1]));
+  return list.map(u => `
+    <div style="display:flex;align-items:center;gap:10px;margin:6px 0">
+      <span style="width:90px;font-size:12.5px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(u.name)}</span>
+      <div style="flex:1;height:14px;background:#eef3f9;border-radius:99px;overflow:hidden"><div style="width:${Math.max(Math.round(u.min / max * 100), u.min ? 4 : 0)}%;height:100%;background:linear-gradient(90deg,var(--gold),#0f8f7c)"></div></div>
+      <span style="font-size:12px;color:var(--mute);min-width:64px;text-align:right">${u.min}${u.unit || " 分"}</span>
+    </div>`).join("");
+}
+
+async function refreshLearning() {
+  const button = document.getElementById("loadLearning");
+  if (button.disabled) return;
+  button.disabled = true; button.textContent = "正在读取…";
+  try { await renderLearning(); }
+  finally { button.disabled = false; button.textContent = "刷新学习进度"; }
+}
+
+async function renderLearning() {
+  const box = document.getElementById("learnDash");
+  let rows = [];
+  try { rows = await Site.listAllLearningData(); }
+  catch (e) {
+    box.innerHTML = '<div class="notice warn">读不到学习数据：请在 SQL 编辑器跑 <code>CREATE POLICY learning_data_admin_read ON public.learning_data FOR SELECT TO authenticated USING (public.is_admin());</code> 后刷新。</div>';
+    return;
+  }
+  if (!rows.length) { box.innerHTML = '<span style="color:var(--mute)">还没有人产生学习数据。自己或朋友在泰语 / 韩语 / 爱好页打卡后，这里就会出现统计。</span>'; return; }
+
+  const byUser = Object.create(null);
+  rows.forEach(r => {
+    const u = byUser[r.owner_id] || (byUser[r.owner_id] = { apps: Object.create(null) });
+    u.apps[r.app] = aggRow(r);
+  });
+  const uname = uid => { const u = users.find(x => x.uid === uid); return (u && (u.nickname || u.email)) || uid.slice(0, 8); };
+
+  // 模块分钟占比（环形图）
+  const perApp = Object.create(null);
+  rows.forEach(r => { perApp[r.app] = (perApp[r.app] || 0) + aggRow(r).min; });
+  const donutParts = Object.keys(APP_META).map(k => ({ label: APP_META[k].label, color: APP_META[k].color, val: perApp[k] || 0 }));
+  const totalMin = donutParts.reduce((s, p) => s + p.val, 0);
+
+  // 用户总分钟排行 / 爱好打卡排行
+  const rankMin = Object.keys(byUser).map(uid => { const a = byUser[uid].apps; return { name: uname(uid), min: (a.thai ? a.thai.min : 0) + (a.korean ? a.korean.min : 0) + (a.japanese ? a.japanese.min : 0) + (a.english ? a.english.min : 0) + (a.tibetan ? a.tibetan.min : 0) }; }).sort((a, b) => b.min - a.min);
+  const rankHobby = Object.keys(byUser).map(uid => ({ name: uname(uid), min: (byUser[uid].apps.hobby || {}).days || 0, unit: " 天" })).sort((a, b) => b.min - a.min);
+
+  box.innerHTML = `
+    <div style="display:flex;gap:26px;flex-wrap:wrap;align-items:flex-start">
+      <div>
+        <div style="font-size:13px;color:var(--mute);margin-bottom:8px">全站学习分钟 · 按模块</div>
+        ${donutSvg(donutParts, totalMin)}
+        <div style="display:flex;flex-direction:column;gap:6px;margin-top:10px">
+          ${donutParts.map(p => `<span style="font-size:12.5px;color:var(--ink)"><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${p.color};margin-right:6px"></i>${p.label} · ${p.val} 分</span>`).join("")}
+        </div>
+      </div>
+      <div style="flex:1;min-width:260px">
+        <div style="font-size:13px;color:var(--mute);margin-bottom:8px">学习分钟排行（语言模块）</div>
+        ${hbarHtml(rankMin)}
+        <div style="font-size:13px;color:var(--mute);margin:16px 0 8px">爱好打卡天数排行</div>
+        ${hbarHtml(rankHobby)}
+      </div>
+    </div>
+    <h3 style="font-size:14px;color:var(--gold-soft);margin:20px 0 10px">明细</h3>
+    <table class="tbl">
+      <tr><th>用户</th><th>泰语分钟</th><th>泰语打卡</th><th>泰语里程碑</th><th>韩语分钟</th><th>韩语打卡</th><th>藏语分钟</th><th>藏语打卡</th><th>掌握词</th><th>爱好打卡</th></tr>
+      ${Object.keys(byUser).map(uid => {
+        const a = byUser[uid].apps; const t = a.thai || {}, k = a.korean || {}, b = a.tibetan || {}, h = a.hobby || {};
+        return `<tr><td>${esc(uname(uid))}</td><td>${t.min || 0}</td><td>${t.days || 0} 天</td><td>${t.ms || 0}/6</td><td>${k.min || 0}</td><td>${k.days || 0} 天</td><td>${b.min || 0}</td><td>${b.days || 0} 天</td><td>${(t.known || 0) + (k.known || 0) + (b.known || 0)}</td><td>${h.days || 0} 天</td></tr>`;
+      }).join("")}
+    </table>`;
+}
+
+function copyUid() {
+  const t = document.getElementById("myUid").textContent;
+  if (navigator.clipboard) navigator.clipboard.writeText(t).then(() => Site.toast("UID 已复制 ✓", true));
+  else Site.toast("手动复制一下吧");
+}
+
+(async function () {
+  await Site.init();
+  if (!Site.isReady()) {
+    document.getElementById("guard").style.display = "block";
+    document.getElementById("guard").textContent = "云环境未配置或连接失败，管理台不可用。";
+    return;
+  }
+  me = await Site.currentUser();
+  if (!me) { location.href = "login.html"; return; }
+  document.getElementById("userbox").innerHTML =
+    `<span>👑 ${esc(me.nickname)}</span><a class="btn sm" href="index.html">回首页</a><button class="btn sm" onclick="Site.signOut().then(()=>location.href='index.html')">退出</button>`;
+  if (me.role !== "admin") { document.getElementById("guard").style.display = "block"; return; }
+  document.getElementById("myUid").textContent = me.uid;
+  document.getElementById("main").style.display = "block";
+  loadAll();
+})();
+</script>
+<div id="toast"></div>
+
+<!-- 全站共享鼠标跟随交互；触屏与「减弱动态效果」自动关闭 -->
+<script src="fx.js" data-tilt=".card" data-mag=".btn"></script>
+</body>
+</html>

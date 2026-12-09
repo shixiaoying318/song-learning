@@ -15,6 +15,7 @@ const CORE = [
   "./maithangkan-audio.js",
   "./near.html",
   "./song-publication-core.js?v=2",
+  "./admin-uploads.js?v=20261209a",
   "./until-you.html",
   "./theme.css?v=20261120",
   "./theme.js?v=20261120",
@@ -28,8 +29,9 @@ self.addEventListener("install", function (event) {
   event.waitUntil((async function () {
     const cache = await caches.open(CACHE);
     // 逐个 add：某个文件 404 不至于让整个 SW 安装失败、离线全废
-    await Promise.all(CORE.map(function (url) {
-      return cache.add(new Request(url, { cache: "reload" })).catch(function () {});
+    await Promise.all(CORE.map(async function (url) {
+      // Only add the new guard; keep already downloaded pronunciation audio.
+      if (!await cache.match(url)) return cache.add(new Request(url, { cache: "reload" })).catch(function () {});
     }));
     self.skipWaiting();
   })());

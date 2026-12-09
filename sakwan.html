@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
+<style>html:not([data-site-upload-role="admin"]) [data-admin-upload],html:not([data-site-upload-role="admin"]) input[type="file"]{display:none!important}</style>
+<script src="admin-uploads.js?v=20261209a"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>สักวันหนึ่ง · 有一天／会有那么一天 · 初恋这件小事</title>
@@ -1111,11 +1113,11 @@ const SECTIONS = [
    const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));const link=document.createElement('a');link.href=url;link.download=preferencesKey+'-timing.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   }));
   const input=document.createElement('input');input.type='file';input.accept='.json,application/json';input.hidden=true;transfer.appendChild(input);
-  transfer.appendChild(button('导入逐句校准','导入逐句校准',()=>input.click()));
+  const importButton=button('导入逐句校准','导入逐句校准',()=>{if(AdminUploads.allowed())input.click();});importButton.setAttribute('data-admin-upload','');transfer.appendChild(importButton);
   input.addEventListener('change',async()=>{
    const file=input.files[0];if(!file)return;
    try{
-    const imported=JSON.parse(await file.text());if(imported.version!==1||imported.song!==preferencesKey||imported.count!==lines.length||!Number.isFinite(imported.offset)||Math.abs(imported.offset)>30)throw new Error('wrong-track');
+    const imported=await AdminUploads.readJson(file);if(imported.version!==1||imported.song!==preferencesKey||imported.count!==lines.length||!Number.isFinite(imported.offset)||Math.abs(imported.offset)>30)throw new Error('wrong-track');
     const next={};for(const [key,value] of Object.entries(imported.cueBounds||{})){
      const index=Number(key);if(!Number.isInteger(index)||index<0||index>=lines.length||!value||!SongCueTiming.valid(value.start+imported.offset,value.end+imported.offset,trackLimit()))throw new Error('invalid-boundary');next[index]={start:value.start,end:value.end};
     }

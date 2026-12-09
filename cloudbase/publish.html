@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
+<style>html:not([data-site-upload-role="admin"]) [data-admin-upload],html:not([data-site-upload-role="admin"]) input[type="file"]{display:none!important}</style>
+<script src="../../admin-uploads.js?v=20261209a"></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Near · 发布原唱与歌词校准</title>
 <script src="../../config.js"></script><script src="../../common.js?v=20261209-publication"></script>
@@ -16,7 +18,7 @@
 <p class="muted">发布后，所有访客打开 Near 都可使用这份音频与时间轴。</p>
 <section id="login-panel"><h2>管理员登录</h2><p id="identity">正在检查登录状态…</p><div class="actions"><a class="button" href="../../login.html" target="_blank" rel="noopener">登录学习站</a><button type="button" id="check-login">重新检查</button></div></section>
 <div id="admin-panel" hidden>
-<section><h2>本次发布</h2>
+<section data-admin-upload><h2>本次发布</h2>
 <label for="audio-file">原唱音频</label><input id="audio-file" type="file" accept=".mp3,.m4a,.wav,audio/mpeg,audio/mp4,audio/wav"><p class="muted">MP3、M4A 或 WAV，最大 30 MB。已有线上原唱时，可只更新歌词校准。</p>
 <label for="calibration-file">逐句校准文件（可选）</label><input id="calibration-file" type="file" accept=".json,application/json"><p class="muted">从 Near「整体同步与校准文件」导出。由歌曲页打开时，会自动带入当前校准。</p>
 <audio id="preview" controls preload="metadata" hidden></audio>
@@ -55,6 +57,7 @@
   $('publish').disabled=!admin||busy||(!file&&!online)||!duration;
  }
  async function selectAudio(value){
+  await AdminUploads.readAudio(value);
   const extension=value.name?.split('.').pop().toLowerCase();
   if(!Core.mimeFor(extension)||value.size<=0||value.size>Core.MAX_BYTES)throw new Error('请选择 30 MB 以内的 MP3、M4A 或 WAV 文件。');
   if(fileUrl)URL.revokeObjectURL(fileUrl);file=value;duration=0;
@@ -64,7 +67,7 @@
  }
  async function checkIdentity(){
   $('identity').textContent='正在检查登录状态…';
-  try{if(!await Site.init())throw new Error('云服务暂时未连接。');const me=await Site.currentUser();admin=me?.role==='admin';$('login-panel').hidden=admin;$('admin-panel').hidden=!admin;$('identity').textContent=me?'当前账号没有发布权限，请使用管理员账号。':'请先登录管理员账号，登录后点「重新检查」。';if(admin){online=await currentPublication();if(!file)duration=online?.audio.duration||0;render();try{const result=await Site.requestSongGitSync({action:'status'});$('git-configuration').textContent=result?.ok?'GitHub 已连接，发布后可自动同步。':'GitHub 尚未连接；可先关闭自动同步，只发布云端版本。';}catch(_){$('git-configuration').textContent='GitHub 暂未连接；可先关闭自动同步，只发布云端版本。';}}}
+  try{if(!await Site.init())throw new Error('云服务暂时未连接。');const me=await Site.currentUser();admin=me?.role==='admin'&&await Site.canAdminUpload();$('login-panel').hidden=admin;$('admin-panel').hidden=!admin;$('identity').textContent=me?'当前账号没有发布权限，请使用管理员账号。':'请先登录管理员账号，登录后点「重新检查」。';if(admin){online=await currentPublication();if(!file)duration=online?.audio.duration||0;render();try{const result=await Site.requestSongGitSync({action:'status'});$('git-configuration').textContent=result?.ok?'GitHub 已连接，发布后可自动同步。':'GitHub 尚未连接；可先关闭自动同步，只发布云端版本。';}catch(_){$('git-configuration').textContent='GitHub 暂未连接；可先关闭自动同步，只发布云端版本。';}}}
   catch(error){$('identity').textContent=error.message;status(error.message);}
  }
  async function syncGit(publication){
@@ -73,7 +76,7 @@
   $('retry-git').hidden=true;status('云端已发布。GitHub 同步已触发，可在同步记录中查看结果。');
  }
  $('audio-file').addEventListener('change',async()=>{const value=$('audio-file').files[0];if(!value)return;try{status('正在读取音频…');await selectAudio(value);status('音频已准备好，点击发布后才会上传。');}catch(error){file=null;duration=online?.audio.duration||0;status(error.message);render();}});
- $('calibration-file').addEventListener('change',async()=>{try{const chosen=$('calibration-file').files[0];if(!chosen)return;if(chosen.size>65536)throw new Error('校准文件过大。');const value=JSON.parse(await chosen.text());Core.calibrationCues(value,duration||1800);calibration=value;render();status('已导入 Near 校准，发布后访客将使用这份时间轴。');}catch(error){status(error.message);}});
+ $('calibration-file').addEventListener('change',async()=>{try{const chosen=$('calibration-file').files[0];if(!chosen)return;if(chosen.size>65536)throw new Error('校准文件过大。');const value=await AdminUploads.readJson(chosen);Core.calibrationCues(value,duration||1800);calibration=value;render();status('已导入 Near 校准，发布后访客将使用这份时间轴。');}catch(error){status(error.message);}});
  try{$('auto-git').checked=localStorage.getItem('nearAutoGitSyncV1')!=='off';}catch(_){}
  $('auto-git').addEventListener('change',()=>{try{localStorage.setItem('nearAutoGitSyncV1',$('auto-git').checked?'on':'off');}catch(_){}});
  $('check-login').addEventListener('click',checkIdentity);
@@ -81,6 +84,7 @@
  $('publish').addEventListener('click',async()=>{
   if(busy||!admin)return;busy=true;$('preview').pause();render();
   try{
+   await AdminUploads.require();
    const cues=selectedCues(),before=await currentPublication();
    if((before?.revision||null)!==(online?.revision||null))throw new Error('线上版本已被更新，请重新检查后再发布。');
    const bucket=Site.songPublicationStorage();if(!bucket)throw new Error('云存储尚未连接。');
@@ -104,7 +108,7 @@
  });
  window.addEventListener('message',async event=>{
   if(event.source!==window.opener||event.origin!==parentOrigin||!allowedOrigins.has(event.origin)||event.data?.nonce!==nonce||event.data?.type!=='song-publication:prepare')return;
-  try{const data=event.data;if(!Core.validCues(data.cues,data.duration))throw new Error('歌曲页校准数据无效。');bridgeCues=data.cues;if(data.file)await selectAudio(data.file);render();status('已带入歌曲页的音频和校准，确认后即可发布。');}catch(error){status(error.message);}
+  try{await AdminUploads.require();const data=event.data;if(!Core.validCues(data.cues,data.duration))throw new Error('歌曲页校准数据无效。');bridgeCues=data.cues;if(data.file)await selectAudio(data.file);render();status('已带入歌曲页的音频和校准，确认后即可发布。');}catch(error){status(error.message);}
  });
  if(window.opener&&allowedOrigins.has(parentOrigin)&&nonce)window.opener.postMessage({type:'song-publication:ready',nonce},parentOrigin);
  checkIdentity();

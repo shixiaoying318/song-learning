@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
+<style>html:not([data-site-upload-role="admin"]) [data-admin-upload],html:not([data-site-upload-role="admin"]) input[type="file"]{display:none!important}</style>
+<script src="admin-uploads.js?v=20261209a"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="referrer" content="no-referrer">
@@ -454,7 +456,7 @@ body{padding-bottom:190px!important}.song-listening{position:relative;margin:30p
     <div class="stage-actions"><button type="button" class="track-button primary" data-track-action="play" aria-label="播放原唱">▶ 播放原唱</button><button type="button" class="track-button" data-track-action="first">从第一句开始 ↗</button></div>
   </div>
   <nav class="song-chapters" aria-label="原唱段落跳转"><button type="button" data-track-line="0">开头 <span>待原唱</span></button><button type="button" data-track-line="4">副歌一 <span>待原唱</span></button><button type="button" data-track-line="11">再次靠近 <span>待原唱</span></button><button type="button" data-track-line="13">副歌二 <span>待原唱</span></button><button type="button" data-track-line="20">桥段 <span>待原唱</span></button><button type="button" data-track-line="22">末次副歌 <span>待原唱</span></button><button type="button" data-track-line="28">尾声 <span>待原唱</span></button></nav>
-  <p class="local-source-note">可先选择本机音频试听、校准歌词，再打开「线上原唱与发布」；管理员发布后，其他设备也可使用。</p><p class="listening-hint">点「原唱」回到歌曲中的这一句，点词卡听发音。先听一遍，再循环慢慢唱。</p>
+  <p class="local-source-note" data-admin-upload>可先选择本机音频试听、校准歌词，再打开「线上原唱与发布」；管理员发布后，其他设备也可使用。</p><p class="listening-hint">点「原唱」回到歌曲中的这一句，点词卡听发音。先听一遍，再循环慢慢唱。</p>
   <details class="timing-adjust"><summary>整体同步与校准文件</summary><p>歌词亮得偏早，就延后一点；亮得偏晚，就提前一点。设置保存在本机。</p><div><button type="button" data-track-action="earlier">提前 0.2 秒</button><output id="song-offset">0.0 秒</output><button type="button" data-track-action="later">延后 0.2 秒</button><button type="button" data-track-action="reset-offset">重置</button></div></details>
 </section>
 
@@ -1046,7 +1048,7 @@ for (const button of answerButtons) {
    dockLine.textContent=selectedLines.map(line=>line.th).join(' ');dockLabel.textContent=loopIndex>=0?'循环 · '+rangeTitle:'原唱 · 第 '+(index+1)+' 句';
    reveal(index,!audio.paused&&follow.checked&&performance.now()>suspendFollowUntil);
   }else{
-   if(!audio.getAttribute('src')){part.textContent='原唱稍后补入 · 先把词卡读顺';th.textContent=config.title;zh.textContent='选择本机音频后，可按参考版本逐句跟唱。';dockLabel.textContent='待补原唱';dockLine.textContent=config.title+' · '+config.subtitle;return;}
+   if(!audio.getAttribute('src')){part.textContent='原唱稍后补入 · 先把词卡读顺';th.textContent=config.title;zh.textContent='原唱发布后即可逐句跟唱，现在可以先练习词卡。';dockLabel.textContent='待补原唱';dockLine.textContent=config.title+' · '+config.subtitle;return;}
    const time=audio.currentTime;
    const next=gapNext;
    selected=Math.max(0,(next<0?lines.length:next)-1);
@@ -1068,7 +1070,7 @@ for (const button of answerButtons) {
   document.querySelectorAll('.line-now').forEach(node=>node.textContent=audio.paused?'当前练习':'♪ 正在唱');
   document.querySelectorAll('[data-track-action="play"]').forEach(button=>{
    const playing=!audio.paused;
-   if(!audio.getAttribute('src')){button.setAttribute('aria-label','选择本机原唱');button.textContent=button.classList.contains('dock-play')?'＋':'选择本机原唱';return;}
+   if(!audio.getAttribute('src')){const canPick=AdminUploads.allowed();button.disabled=!canPick;button.setAttribute('aria-label',canPick?'选择本机原唱':'原唱尚未发布');button.textContent=canPick?(button.classList.contains('dock-play')?'＋':'选择本机原唱'):'待补原唱';return;}button.disabled=false;
    button.setAttribute('aria-label',playing?'暂停原唱':'播放原唱');
    button.textContent=button.classList.contains('dock-play')?(playing?'Ⅱ':'▶'):(playing?'Ⅱ 暂停原唱':'▶ 播放原唱');
   });
@@ -1109,7 +1111,7 @@ for (const button of answerButtons) {
   });return metadataPromise;
  }
  async function play(at){
-  if(!audio.getAttribute('src')){pendingAt=typeof at==='number'?at:0;message('选择 Near 的本机音频后即可逐句播放；文件只在当前浏览器使用。');localFile.click();return;}
+  if(!audio.getAttribute('src')){if(!AdminUploads.allowed()){message('原唱尚未发布，可以先练习词卡。');return;}pendingAt=typeof at==='number'?at:0;message('选择 Near 的本机音频后即可逐句播放；文件只在当前浏览器使用。');localFile.click();return;}
   const attempt=++token;playingRequested=true;message('正在载入原唱…');
   document.dispatchEvent(new CustomEvent('song-original:play'));
   try{
@@ -1124,12 +1126,12 @@ for (const button of answerButtons) {
  function choose(index,makeLoop=false){
   index=Math.max(0,Math.min(lines.length-1,index));selected=index;
   if(makeLoop||loopIndex>=0){loopIndex=index;loopLast=index;}
-  if(!audio.getAttribute('src')){updateLoop();reveal(index,true);pendingAt=startOf(index);message('选择 Near 的本机原唱后，就从这一句开始。');localFile.click();return;}
+  if(!audio.getAttribute('src')){if(!AdminUploads.allowed()){message('原唱尚未发布，可以先练习词卡。');return;}updateLoop();reveal(index,true);pendingAt=startOf(index);message('选择 Near 的本机原唱后，就从这一句开始。');localFile.click();return;}
   updateLoop();reveal(index,true);renderActive(index,true);
   play(Math.max(0,startOf(index)));
  }
  function act(action){
-  if(action==='pick-file'){pendingAt=audio.currentTime||0;localFile.click();}
+  if(action==='pick-file'){if(!AdminUploads.allowed())return;pendingAt=audio.currentTime||0;localFile.click();}
   if(action==='play'){if(!audio.paused||playingRequested&&!loadFailed)pause();else play();}
   if(action==='first')choose(0);
   if(action==='previous')choose((active>=0?active:selected)-1);
@@ -1232,11 +1234,11 @@ for (const button of answerButtons) {
    const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));const link=document.createElement('a');link.href=url;link.download=preferencesKey+'-timing.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   }));
   const input=document.createElement('input');input.type='file';input.accept='.json,application/json';input.hidden=true;transfer.appendChild(input);
-  transfer.appendChild(button('导入逐句校准','导入逐句校准',()=>input.click()));
+  const importButton=button('导入逐句校准','导入逐句校准',()=>{if(AdminUploads.allowed())input.click();});importButton.setAttribute('data-admin-upload','');transfer.appendChild(importButton);
   input.addEventListener('change',async()=>{
    const file=input.files[0];if(!file)return;
    try{
-    const imported=JSON.parse(await file.text());if(imported.version!==1||imported.song!==preferencesKey||imported.count!==lines.length||!Number.isFinite(imported.offset)||Math.abs(imported.offset)>30)throw new Error('wrong-track');
+    const imported=await AdminUploads.readJson(file);if(imported.version!==1||imported.song!==preferencesKey||imported.count!==lines.length||!Number.isFinite(imported.offset)||Math.abs(imported.offset)>30)throw new Error('wrong-track');
     const next={};for(const [key,value] of Object.entries(imported.cueBounds||{})){
      const index=Number(key);if(!Number.isInteger(index)||index<0||index>=lines.length||!value||!SongCueTiming.valid(value.start+imported.offset,value.end+imported.offset,trackLimit()))throw new Error('invalid-boundary');next[index]={start:value.start,end:value.end};
     }
@@ -1250,7 +1252,7 @@ for (const button of answerButtons) {
  const pubCore=SongPublication;
  let publishedManifest=null,selectedOriginalFile=null,publisherWindow=null,publisherNonce=null;
  const publicationPanel=document.createElement('details');publicationPanel.className='publication-panel';
- publicationPanel.innerHTML='<summary>线上原唱与发布</summary><p class="publication-state">正在检查线上原唱…</p><div class="publication-actions"><button type="button" class="use-published">使用线上原唱与校准</button><button type="button" class="publish-current">管理员发布当前版本 ↗</button></div><p>本机选择仅用于试听。管理员发布后，所有访客都能使用；可在发布页开关自动同步 GitHub。</p>';
+ publicationPanel.innerHTML='<summary>线上原唱与发布</summary><p class="publication-state">正在检查线上原唱…</p><div class="publication-actions"><button type="button" class="use-published">使用线上原唱与校准</button><button type="button" class="publish-current" data-admin-upload>管理员发布当前版本 ↗</button></div><p data-admin-upload>本机选择仅用于试听。管理员发布后，所有访客都能使用；可在发布页开关自动同步 GitHub。</p>';
  document.querySelector('.timing-adjust').after(publicationPanel);
  const publicationState=publicationPanel.querySelector('.publication-state'),usePublished=publicationPanel.querySelector('.use-published');usePublished.disabled=true;
  function applyPublication(manifest,resetLocal=false){
@@ -1264,7 +1266,8 @@ for (const button of answerButtons) {
   refreshBoundaryEditors();updateLoop();paint();updateTransport();message('已载入线上原唱；点击播放开始。');
  }
  usePublished.addEventListener('click',()=>{if(publishedManifest)applyPublication(publishedManifest,true);});
- publicationPanel.querySelector('.publish-current').addEventListener('click',()=>{
+ publicationPanel.querySelector('.publish-current').addEventListener('click',async()=>{
+  try{await AdminUploads.require();}catch(error){message(error.message);return;}
   pause();publisherNonce=crypto.randomUUID();
   const origin=location.origin,query=new URLSearchParams({session:publisherNonce,origin});
   publisherWindow=window.open(pubCore.CLOUD_ORIGIN+'/apps/song/publish.html?'+query,'near-song-publisher');
@@ -1272,7 +1275,7 @@ for (const button of answerButtons) {
  });
  window.addEventListener('message',event=>{
   if(event.origin!==pubCore.CLOUD_ORIGIN||event.source!==publisherWindow||event.data?.nonce!==publisherNonce)return;
-  if(event.data.type==='song-publication:ready'){
+  if(event.data.type==='song-publication:ready'&&AdminUploads.allowed()){
    const duration=Number.isFinite(audio.duration)?audio.duration:publishedManifest?.audio.duration||config.duration;
    const cues=lines.map((_,index)=>({start:startOf(index),end:endOf(index)}));
    publisherWindow.postMessage({type:'song-publication:prepare',nonce:publisherNonce,cues,duration,file:selectedOriginalFile},pubCore.CLOUD_ORIGIN);
@@ -1283,19 +1286,20 @@ for (const button of answerButtons) {
   if(location.protocol==='file:'){publicationState.textContent='离线版：联网打开学习站可发布原唱。';return;}
   try{
    const response=await fetch(pubCore.publicUrl('near/current.json')+'?read='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(8000)});
-   if(response.status===404){publicationState.textContent='尚未发布线上原唱，可先选择本机音频试听。';return;}
+   if(response.status===404){publicationState.textContent='原唱尚未发布，可以先练习词卡。';return;}
    if(!response.ok)throw new Error('暂时无法读取线上原唱');
    const manifest=await response.json();if(!pubCore.validManifest(manifest))throw new Error('线上原唱数据无效');
    publishedManifest=manifest;usePublished.disabled=false;
    if(!selectedOriginalFile&&!audio.getAttribute('src'))applyPublication(manifest);
    else publicationState.textContent='已发现线上原唱；当前仍使用本机试听。';
-  }catch(_){publicationState.textContent='线上原唱暂时未连接，仍可选择本机音频。';}
+  }catch(_){publicationState.textContent='线上原唱暂时未连接，请稍后重试。';}
  }
  loadPublication();
 
  window.addEventListener('pagehide',()=>{pause();cancelAnimationFrame(frame);});
  localFile.addEventListener('change',async()=>{
   const file=localFile.files[0];if(!file)return;
+  try{await AdminUploads.readAudio(file);}catch(error){localFile.value='';message(error.message);return;}
   pause();selectedOriginalFile=file;metadataPromise=null;if(localUrl)URL.revokeObjectURL(localUrl);localUrl=URL.createObjectURL(file);audio.src=localUrl;activeKey='';
   try{
    await ensureMetadata();
@@ -1305,8 +1309,9 @@ for (const button of answerButtons) {
    updateTransport();play(pendingAt);
   }catch(_){message('这个音频暂时无法读取，请选择浏览器支持的 MP3、M4A 或 WAV 文件。');}
  });
+ document.addEventListener('site:upload-access',()=>{activeKey='';paint();updateTransport();});
  refreshOffset();paint();updateTransport();
- if(!audio.getAttribute('src'))message('尚未载入线上原唱；可先选择本机音频或练习词卡。');
+ if(!audio.getAttribute('src'))message('原唱尚未发布，可以先练习词卡。');
 })();
 
 </script>

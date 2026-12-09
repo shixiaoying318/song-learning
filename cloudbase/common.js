@@ -72,6 +72,13 @@
 
   function isReady() { return ready; }
 
+  function escapeHtml(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  }
+  function safePagePath(value) {
+    return typeof value === 'string' && /^apps\/[a-zA-Z0-9/_-]+\.html(?:\?[a-zA-Z0-9_=&%.-]+)?$/.test(value) ? value : '';
+  }
+
   /* ---------- 返回形态兼容 & 归一化 ---------- */
   /* 兼容 {data, error} 与裸对象两种返回，统一取出负载 */
   function unwrap(r) {
@@ -203,6 +210,16 @@
     const result = req(await Reflect.apply(fn, auth, [{ username: email, password }]));
     resetSessionMemo();
     return result;
+  }
+
+  async function canAdminUpload() {
+    if (!await init()) return false;
+    try { return req(await db.rpc('is_admin')) === true; }
+    catch (_) { return false; }
+  }
+
+  async function requireAdminUpload() {
+    if (!await canAdminUpload()) throw new Error('仅管理员可上传或发布文件。');
   }
 
   async function signOut() {
@@ -517,7 +534,9 @@
 
   window.Site = {
     CFG, init, isReady, configured,
+    escapeHtml, safePagePath,
     currentUser, signInWithEmail, signOut,
+    canAdminUpload, requireAdminUpload,
     requestPasswordReset, pwdPolicyOk, loginErrText,
     requestEmailCode, checkInviteCode, completeSignUp,
     pageVisible, fetchPages, SEED_PAGES,
@@ -525,6 +544,7 @@
     songPublicationStorage: function () { return app ? app.storage.from('song-publications') : null; },
     requestSongGitSync: async function (data) {
       if (!ready) throw new Error('云服务尚未连接');
+      await requireAdminUpload();
       const result = req(await app.callFunction({ name: 'song-publication-git-sync', data }));
       const payload = result && result.result !== undefined ? result.result : result;
       return typeof payload === 'string' ? JSON.parse(payload) : payload;
