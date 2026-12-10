@@ -17,6 +17,12 @@ async function readAudio(audio){
  const body=Buffer.concat(chunks);
  if(bytes!==audio.bytes||crypto.createHash('sha256').update(body).digest('hex')!==audio.sha256)throw new Error('Audio checksum mismatch');return body;
 }
+function withBundledPublication(html,publication){
+ const pattern=/<script id="near-bundled-publication" type="application\/json">[\s\S]*?<\/script>/;
+ if(!pattern.test(html))throw new Error('Missing standalone publication snapshot');
+ const json=JSON.stringify(publication).replace(/</g,'\\u003c');
+ return html.replace(pattern,()=>'<script id="near-bundled-publication" type="application/json">'+json+'</script>');
+}
 async function main(){
  const current=await readJson('near/current.json',true);if(!current){console.log('No Near publication yet; nothing to sync.');return;}
  const localPath=path.join(root,'near-publication.json');
@@ -35,15 +41,19 @@ async function main(){
   const audioName='near-song.'+publication.audio.extension,audioPath=path.join(root,audioName);
   let same=false;if(fs.existsSync(audioPath)){const data=fs.readFileSync(audioPath);same=data.length===publication.audio.bytes&&crypto.createHash('sha256').update(data).digest('hex')===publication.audio.sha256;}
   if(!same)fs.writeFileSync(audioPath,await readAudio(publication.audio));
+  const immutableAudio='published/'+publication.audio.key,immutablePath=path.join(root,immutableAudio);
+  fs.mkdirSync(path.dirname(immutablePath),{recursive:true});fs.copyFileSync(audioPath,immutablePath);
   const serialized=JSON.stringify(publication,null,2)+'\n',releasePath='published/near/'+publication.revision+'.json';
   fs.mkdirSync(path.dirname(path.join(root,releasePath)),{recursive:true});fs.writeFileSync(path.join(root,releasePath),serialized);fs.writeFileSync(localPath,serialized);
-  git('add','--',audioName,'near-publication.json',releasePath);
+  const htmlPath=path.join(root,'near.html');fs.writeFileSync(htmlPath,withBundledPublication(fs.readFileSync(htmlPath,'utf8'),publication));
+  git('add','--',audioName,immutableAudio,'near-publication.json',releasePath,'near.html');
   git('commit','-m','chore: sync Near publication '+publication.revision);
  }
  for(let attempt=0;attempt<3;attempt++){
-  try{git('push','origin','HEAD:main');console.log('Synced '+pending.length+' publication(s).');return;}
+  try{git('push','origin','HEAD:main');break;}
   catch(error){if(attempt===2)throw error;git('fetch','origin','main');git('rebase','origin/main');}
  }
+ console.log('Synced '+pending.length+' publication(s).');
 }
 if(require.main===module)main().catch(error=>{console.error(error.message);process.exitCode=1;});
-module.exports={main,readJson,readAudio};
+module.exports={main,readJson,readAudio,withBundledPublication};

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-song-edition="standalone">
 <head>
 <style>html:not([data-site-upload-role="admin"]) [data-admin-upload],html:not([data-site-upload-role="admin"]) input[type="file"]{display:none!important}</style>
 <script src="admin-uploads.js?v=20261209a"></script>
@@ -358,6 +358,7 @@ body{padding-bottom:190px!important}.song-listening{position:relative;margin:30p
 @media(max-width:740px){.cue-time-inputs{gap:8px}.cue-time-inputs input{width:102px}.cue-timing-panel{padding:10px}.cue-time-actions button{font-size:11px;padding:5px 8px}}
 @media print{.cue-timing-editor{display:none!important}}
 </style>
+<link rel="stylesheet" href="song-study.css?v=20261210b">
 </head>
 <body class="skin-chalk">
 <div class="ghost" aria-hidden="true">สักวันหนึ่ง</div>
@@ -1072,7 +1073,7 @@ const SECTIONS = [
  rate.addEventListener('change',()=>{audio.playbackRate=Number(rate.value);scheduleLoopBoundary();save();message('播放速度 '+rate.value+'×，保持原调。');});
  follow.addEventListener('change',()=>{suspendFollowUntil=0;save();if(follow.checked)reveal(active,true);});
  const holdFollow=()=>{suspendFollowUntil=performance.now()+6500;};
- window.addEventListener('wheel',holdFollow,{passive:true});window.addEventListener('touchmove',holdFollow,{passive:true});
+ window.addEventListener('wheel',holdFollow,{passive:true});window.addEventListener('touchmove',holdFollow,{passive:true});window.addEventListener('song-study:top',holdFollow);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!audio.paused){cancelAnimationFrame(frame);tick();}});
   const boundaryEditors=[];
  const trackLimit=()=>Number.isFinite(audio.duration)?audio.duration:313.973333;
@@ -1158,6 +1159,7 @@ const SECTIONS = [
 })();
 
 </script>
+<script src="song-study.js?v=20261210b"></script>
 <script>if("serviceWorker" in navigator && location.protocol.startsWith("http")){addEventListener("load",function(){navigator.serviceWorker.register("sw.js")})}</script>
 </body>
 </html>

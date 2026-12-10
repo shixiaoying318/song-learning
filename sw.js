@@ -14,7 +14,10 @@ const CORE = [
   "./maithangkan.html",
   "./maithangkan-audio.js",
   "./near.html",
-  "./song-publication-core.js?v=3",
+  "./song-publication-core.js?v=5",
+  "./song-study.css?v=20261210b",
+  "./song-study.js?v=20261210b",
+  "./near-publication.json",
   "./admin-uploads.js?v=20261209a",
   "./until-you.html",
   "./theme.css?v=20261120",
@@ -88,6 +91,19 @@ self.addEventListener("fetch", function (event) {
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+
+  // A published timeline must be read from the network before a cached copy.
+  if (url.pathname.endsWith('/near-publication.json')) {
+    event.respondWith(fetch(request, {cache: 'no-store'}).then(function(response) {
+      if (!response.ok) throw new Error('Publication unavailable');
+      const copy = response.clone();
+      event.waitUntil(caches.open(CACHE).then(function(cache) { return cache.put(request, copy); }));
+      return response;
+    }).catch(function() {
+      return caches.match(request).then(function(hit) { return hit || Response.error(); });
+    }));
+    return;
+  }
 
   if (request.mode === "navigate") {
     event.respondWith(networkFirst(request));

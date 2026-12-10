@@ -29,7 +29,9 @@ GitHub Pages：https://shixiaoying318.github.io/song-learning/
 
 「发布后自动同步到 GitHub」开关保存在当前浏览器。关闭时仅发布云端；打开时发布完成后触发一次 GitHub Actions。**没有 schedule／cron，也没有 5 分钟或每小时轮询。** 云端发布与 Git 同步状态分别显示，Git 同步失败可重试，不会撤销已发布的云端版本。
 
-音频与校准先组成同一发布版本，音频校验完成后才切换线上版本。网页从云存储读取已发布音频；GitHub 自动保存 `near-song.<扩展名>`、`near-publication.json`，每一版另存到 `published/near/<版本>.json` 并生成独立提交。同步脚本会校验版本链、路径、大小和音频 SHA256，重复触发不会重复提交。网页使用云端版本，无需等待 GitHub Pages 重新构建。
+音频与校准先组成同一发布版本，音频校验完成后才切换线上版本。主站读取云存储；独立歌曲站优先从 GitHub 公开仓库实时读取 `near-publication.json`，音频读取 `published/near/audio/<SHA256>.<扩展名>`，无需等待 Pages 重新构建，也不依赖腾讯云跨域读取。音频使用不可变文件名，避免旧缓存与新版校准混用。网络不可用时回退独立站同目录的 JSON 与音频，以及 HTML 的离线校准快照。每版另存到 `published/near/<版本>.json` 并生成独立提交。同步脚本校验版本链、路径、大小和音频 SHA256，重复触发不会重复提交，工作流保持原有 `contents: write` 权限。
+
+新版发布时间轴优先于旧版本的本机调整；切换前保存本机草稿，展开「版本与校准」可恢复。当前发布版本内的新调整仍会在本机保留。Near 的导出文件包含完整 30 句校准，跨设备导入时不会漏掉已发布的参考时间。Service Worker 对发布 JSON 使用网络优先，离线时回退已缓存的版本；不清空原有音频缓存。
 
 管理员发布页在腾讯云学习站，不在 GitHub Pages 登录。部署源码位于 `cloudbase/`：执行 `setup-publications.sql` 创建独立公开资源桶；部署 `song-publication-git-sync` 普通 Node.js 函数；为函数环境变量 `GITHUB_SYNC_TOKEN` 配置仅能访问本仓库、具有 **Actions: Read and write** 的 GitHub fine-grained token。令牌只在云函数环境中保存。函数按网站已有管理员身份校验调用者，不给普通成员发布或触发权限。
 
@@ -47,7 +49,10 @@ sakwan-song.mp3         原唱音频（跟唱/时间轴）
 maithangkan.html        歌页：ไม่ต่างกัน（我们都一样）
 maithangkan-audio.js    离线发音包
 maithangkan-song.mp3    原唱音频
-near.html               歌页：ใกล้ (Near)，发音内嵌，无原唱文件
+near.html               歌页：ใกล้ (Near)，发音内嵌
+near-song.mp3           管理员已发布的原唱（实际扩展名随上传音频）
+near-publication.json   当前发布版本和完整 30 句校准
+song-study.css / .js    模板式歌词布局与回到页首箭头
 until-you.html          歌页：เธอทำให้รู้ (Until You)，系统朗读
 until-you-song.mp3      原唱音频
 theme.css / theme.js    全站昼夜主题

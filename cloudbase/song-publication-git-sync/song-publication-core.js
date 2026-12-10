@@ -33,6 +33,26 @@
   if(typeof key!=='string'||!/^near\/(?:current\.json|releases\/[0-9a-f-]+\.json|audio\/[0-9a-f]{64}\.(?:mp3|m4a|wav))$/.test(key))throw new Error('无效的歌曲资源路径。');
   return STORAGE_ROOT+key;
  }
- const api={CLOUD_ORIGIN,STORAGE_ROOT,MAX_BYTES,COUNT,DEFAULT_CUES,uuid,mimeFor,validCues,timelineIssue,calibrationCues,validManifest,publicUrl};
+ async function readManifest(url,fetcher){
+  const response=await (fetcher||fetch)(url,{cache:'no-store',signal:AbortSignal.timeout(8000)});
+  if(!response.ok)throw new Error('暂时无法读取已发布版本（'+response.status+'）');
+  const text=await response.text();if(text.length>65536)throw new Error('发布数据过大。');
+  const manifest=JSON.parse(text);if(!validManifest(manifest))throw new Error('已发布原唱数据无效。');
+  return manifest;
+ }
+ const REPOSITORY_ROOT='https://raw.githubusercontent.com/shixiaoying318/song-learning/main/';
+ function repositoryUrl(key){
+  if(key!=='near-publication.json'&&!/^published\/near\/audio\/[0-9a-f]{64}\.(?:mp3|m4a|wav)$/.test(key))throw new Error('无效的仓库资源路径。');
+  return REPOSITORY_ROOT+key;
+ }
+ function audioUrl(manifest,repository,baseUrl,liveRepository=false){
+  if(!validManifest(manifest))throw new Error('已发布原唱数据无效。');
+  if(repository&&liveRepository)return repositoryUrl('published/'+manifest.audio.key);
+  return repository?new URL('near-song.'+manifest.audio.extension+'?v='+manifest.audio.sha256,baseUrl).href:publicUrl(manifest.audio.key);
+ }
+ function needsPublishedTiming(preferences,manifest,repository){
+  return preferences.publicationRevision?preferences.publicationRevision!==manifest.revision:!!repository;
+ }
+ const api={CLOUD_ORIGIN,STORAGE_ROOT,MAX_BYTES,COUNT,DEFAULT_CUES,uuid,mimeFor,validCues,timelineIssue,calibrationCues,validManifest,publicUrl,readManifest,audioUrl,needsPublishedTiming,repositoryUrl};
  if(typeof module==='object'&&module.exports)module.exports=api;else root.SongPublication=api;
 })(typeof window==='object'?window:this);

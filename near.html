@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-song-edition="standalone">
 <head>
 <style>html:not([data-site-upload-role="admin"]) [data-admin-upload],html:not([data-site-upload-role="admin"]) input[type="file"]{display:none!important}</style>
 <script src="admin-uploads.js?v=20261209a"></script>
@@ -433,14 +433,153 @@ body{padding-bottom:190px!important}.song-listening{position:relative;margin:30p
 @media print{.cue-timing-editor{display:none!important}}
 </style>
 <style>.publication-panel{border-top:1px solid var(--line, #557566);padding-top:15px;margin-top:15px}.publication-panel summary{cursor:pointer;font-weight:700}.publication-panel p{font-size:13px;line-height:1.7;opacity:.85}.publication-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.publication-actions button{font:inherit;font-size:13px;border:1px solid currentColor;border-radius:8px;background:transparent;color:inherit;padding:9px 12px;cursor:pointer}.publication-actions button:disabled{opacity:.45;cursor:default}</style>
+<link rel="stylesheet" href="song-study.css?v=20261210b">
+<script id="near-bundled-publication" type="application/json">{
+  "version": 1,
+  "song": "near",
+  "count": 30,
+  "revision": "9b39383b-5b0a-46a4-8753-cde01255bb01",
+  "previous": null,
+  "publishedAt": "2026-12-10T01:34:23.261Z",
+  "audio": {
+    "key": "near/audio/c21f5192e6e46d82149beae60ff8596c68e1c758e7218536d9a214c39f48a03c.mp3",
+    "sha256": "c21f5192e6e46d82149beae60ff8596c68e1c758e7218536d9a214c39f48a03c",
+    "extension": "mp3",
+    "mime": "audio/mpeg",
+    "bytes": 10350987,
+    "duration": 258.70666666666665
+  },
+  "cues": [
+    {
+      "start": 30.058,
+      "end": 37.225
+    },
+    {
+      "start": 37.225,
+      "end": 43.823
+    },
+    {
+      "start": 43.823,
+      "end": 51.916
+    },
+    {
+      "start": 51.916,
+      "end": 58.608
+    },
+    {
+      "start": 58.608,
+      "end": 62.571
+    },
+    {
+      "start": 62.571,
+      "end": 66.744
+    },
+    {
+      "start": 66.744,
+      "end": 70.062
+    },
+    {
+      "start": 70.062,
+      "end": 74.107
+    },
+    {
+      "start": 74.107,
+      "end": 80.951
+    },
+    {
+      "start": 80.951,
+      "end": 86.723
+    },
+    {
+      "start": 86.723,
+      "end": 91.8
+    },
+    {
+      "start": 103.256,
+      "end": 110.904
+    },
+    {
+      "start": 110.904,
+      "end": 117.63900000000001
+    },
+    {
+      "start": 117.63900000000001,
+      "end": 121.601
+    },
+    {
+      "start": 121.601,
+      "end": 125.80799999999999
+    },
+    {
+      "start": 125.80799999999999,
+      "end": 129.248
+    },
+    {
+      "start": 129.248,
+      "end": 133.202
+    },
+    {
+      "start": 133.202,
+      "end": 140.065
+    },
+    {
+      "start": 140.065,
+      "end": 145.802
+    },
+    {
+      "start": 145.802,
+      "end": 150.8
+    },
+    {
+      "start": 162.85399999999998,
+      "end": 170.20600000000002
+    },
+    {
+      "start": 170.20600000000002,
+      "end": 180
+    },
+    {
+      "start": 195.191,
+      "end": 199.144
+    },
+    {
+      "start": 199.144,
+      "end": 203.303
+    },
+    {
+      "start": 203.303,
+      "end": 206.72
+    },
+    {
+      "start": 206.72,
+      "end": 210.68
+    },
+    {
+      "start": 210.68,
+      "end": 217.618
+    },
+    {
+      "start": 217.618,
+      "end": 223.29
+    },
+    {
+      "start": 223.29,
+      "end": 230.2
+    },
+    {
+      "start": 239.748,
+      "end": 246
+    }
+  ]
+}
+</script>
 </head>
-<body class="skin-vinyl">
+<body class="skin-vinyl song-study-page" style="--song-thai-font: 'Song Mali'">
 <nav class="song-nav" aria-label="站点导航"><a href="index.html">← 回首页</a></nav>
 <main class="paper">
   <header class="hdr">
     <h1 lang="th">ใกล้</h1>
-    <p class="song-reading">Near · klâi</p>
-    <p class="sub"><b>Scrubb</b> · 《Club》 · 2005</p>
+        <p class="sub">Near · <b>Scrubb</b> · 《Club》 · 2005</p>
     <div class="source-links">
       <a href="https://c6.y.qq.com/base/fcgi-bin/u?__=3zDP5CEKqLc2" target="_blank" rel="noopener noreferrer">QQ 音乐 ↗</a>
       <a href="https://www.youtube.com/watch?v=0Nxv4Btut4I" target="_blank" rel="noopener noreferrer">官方歌词视频 ↗</a>
@@ -459,309 +598,277 @@ body{padding-bottom:190px!important}.song-listening{position:relative;margin:30p
   <details class="timing-adjust"><summary>整体同步与校准文件</summary><p>歌词亮得偏早，就延后一点；亮得偏晚，就提前一点。设置保存在本机。</p><div><button type="button" data-track-action="earlier">提前 0.2 秒</button><output id="song-offset">0.0 秒</output><button type="button" data-track-action="later">延后 0.2 秒</button><button type="button" data-track-action="reset-offset">重置</button></div></details>
 </section>
 
-  <section aria-labelledby="line-title">
-    <h2 class="sec" id="line-title">逐句讲解</h2>
-    <div class="lyrics-overview"><span>30 句原词 · 重复段已展开</span><output id="lyric-progress" aria-live="polite">0 / 30 句已练顺</output></div><nav id="section-nav" aria-label="歌曲段落"><a href="#section-1">开头 · 靠近</a><a href="#section-2">副歌 ① · 相遇与试探</a><a href="#section-3">过门 · 再次靠近</a><a href="#section-4">副歌 ② · 为何停下</a><a href="#section-5">桥段 · 留还是走</a><a href="#section-6">副歌 ③ · 再次试探</a><a href="#section-7">尾声 · 是否同行</a></nav>
-    <p id="near-save-status" class="save-status" role="status">练顺标记与逐句笔记保存在本机</p>
-    <div id="lines"><section class="song-section" id="section-1" aria-labelledby="section-1-title"><h3 class="sec" id="section-1-title">开头 · 靠近</h3><article class="ln song-lyric-line song-sync-cue" id="line-1" data-line-id="near-01">
- <h4 class="line-head"><span class="line-number">第 1 句</span>近到失语</h4>
- <p class="jp-line" lang="th">ใกล้เกินกว่าที่จะพูดคำใดๆออกไป</p>
- <p class="rom-line" lang="th-Latn">klâi kəən kwàa thîi jà phûut kham dai-dai ɔ̀ɔk pai</p>
+  <section id="lyric-study" aria-labelledby="line-title">
+    <div class="lyrics-heading"><h2 id="line-title">逐句歌词</h2><output id="lyric-progress" aria-live="polite">0 / 30 句已练顺</output></div><p id="near-save-status" class="save-status" role="status" aria-live="polite"></p>
+<div id="lines"><section class="song-section" id="section-1" aria-labelledby="section-1-title"><h3 class="sec" id="section-1-title">开头 · 靠近</h3><article class="ln song-lyric-line song-sync-cue" id="line-1" data-line-id="near-01">
+ <span class="no">1</span>
+ <p class="th-line jp-line" lang="th">ใกล้เกินกว่าที่จะพูดคำใดๆออกไป</p>
  <p class="zh-line">近得连任何话都说不出口。</p>
  <div class="words lyric-words"><button type="button" class="w" data-say="ใกล้" aria-pressed="false" aria-label="朗读 ใกล้"><span class="w-th" lang="th">ใกล้</span><span class="w-zh">近；靠近</span><span class="w-cy">格莱</span><span class="w-rom">klâi</span></button><button type="button" class="w" data-say="เกิน" aria-pressed="false" aria-label="朗读 เกิน"><span class="w-th" lang="th">เกิน</span><span class="w-zh">超过；过于</span><span class="w-cy">根（长元音）</span><span class="w-rom">kəən</span></button><button type="button" class="w" data-say="กว่า" aria-pressed="false" aria-label="朗读 กว่า"><span class="w-th" lang="th">กว่า</span><span class="w-zh">比；超过</span><span class="w-cy">瓜</span><span class="w-rom">kwàa</span></button><button type="button" class="w" data-say="ที่" aria-pressed="false" aria-label="朗读 ที่"><span class="w-th" lang="th">ที่</span><span class="w-zh">的；引出后续内容</span><span class="w-cy">梯</span><span class="w-rom">thîi</span></button><button type="button" class="w" data-say="จะ" aria-pressed="false" aria-label="朗读 จะ"><span class="w-th" lang="th">จะ</span><span class="w-zh">会；将；要</span><span class="w-cy">假</span><span class="w-rom">jà</span></button><button type="button" class="w" data-say="พูด" aria-pressed="false" aria-label="朗读 พูด"><span class="w-th" lang="th">พูด</span><span class="w-zh">说</span><span class="w-cy">普t</span><span class="w-rom">phûut</span></button><button type="button" class="w" data-say="คำ" aria-pressed="false" aria-label="朗读 คำ"><span class="w-th" lang="th">คำ</span><span class="w-zh">词；话语</span><span class="w-cy">坎姆</span><span class="w-rom">kham</span></button><button type="button" class="w" data-say="ใดๆ" aria-pressed="false" aria-label="朗读 ใดๆ"><span class="w-th" lang="th">ใดๆ</span><span class="w-zh">任何；无论哪个</span><span class="w-cy">代·代</span><span class="w-rom">dai-dai</span></button><button type="button" class="w" data-say="ออก" aria-pressed="false" aria-label="朗读 ออก"><span class="w-th" lang="th">ออก</span><span class="w-zh">出；向外</span><span class="w-cy">奥k</span><span class="w-rom">ɔ̀ɔk</span></button><button type="button" class="w" data-say="ไป" aria-pressed="false" aria-label="朗读 ไป"><span class="w-th" lang="th">ไป</span><span class="w-zh">去；离开</span><span class="w-cy">百</span><span class="w-rom">pai</span></button></div>
  <p class="note">💡 ใกล้เกินกว่าที่จะ… 表示“近到无法…”。คำใดๆ 是“任何话”，ๆ 表示重叠；ออกไป 接在 พูด 后，强调把话说出口。</p>
- <div class="lyric-controls"><button type="button" data-say="ใกล้เกินกว่าที่จะพูดคำใดๆออกไป" aria-pressed="false" aria-label="慢读第 1 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 1 句已练顺">这句顺了</button></div>
- <details class="line-note"><summary>第 1 句笔记</summary><label for="line-1-note">我的发现</label><textarea id="line-1-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
+ <details class="line-note"><summary>慢读与笔记</summary>
+ <div class="lyric-controls"><button type="button" data-say="ใกล้เกินกว่าที่จะพูดคำใดๆออกไป" aria-pressed="false" aria-label="慢读第 1 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 1 句已练顺">这句顺了</button></div><label for="line-1-note">我的发现</label><textarea id="line-1-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
 </article>
 <article class="ln song-lyric-line song-sync-cue" id="line-2" data-line-id="near-02">
- <h4 class="line-head"><span class="line-number">第 2 句</span>视线被眼前的人占满</h4>
- <p class="jp-line" lang="th">มันใกล้เกินกว่าจะมองเห็นใคร</p>
- <p class="rom-line" lang="th-Latn">man klâi kəən kwàa jà mɔɔng hěn khrai</p>
+ <span class="no">2</span>
+ <p class="th-line jp-line" lang="th">มันใกล้เกินกว่าจะมองเห็นใคร</p>
  <p class="zh-line">近得眼里已看不见任何别人。</p>
  <div class="words lyric-words"><button type="button" class="w" data-say="มัน" aria-pressed="false" aria-label="朗读 มัน"><span class="w-th" lang="th">มัน</span><span class="w-zh">它；这件事</span><span class="w-cy">曼</span><span class="w-rom">man</span></button><button type="button" class="w" data-say="ใกล้" aria-pressed="false" aria-label="朗读 ใกล้"><span class="w-th" lang="th">ใกล้</span><span class="w-zh">近；靠近</span><span class="w-cy">格莱</span><span class="w-rom">klâi</span></button><button type="button" class="w" data-say="เกิน" aria-pressed="false" aria-label="朗读 เกิน"><span class="w-th" lang="th">เกิน</span><span class="w-zh">超过；过于</span><span class="w-cy">根（长元音）</span><span class="w-rom">kəən</span></button><button type="button" class="w" data-say="กว่า" aria-pressed="false" aria-label="朗读 กว่า"><span class="w-th" lang="th">กว่า</span><span class="w-zh">比；超过</span><span class="w-cy">瓜</span><span class="w-rom">kwàa</span></button><button type="button" class="w" data-say="จะ" aria-pressed="false" aria-label="朗读 จะ"><span class="w-th" lang="th">จะ</span><span class="w-zh">会；将；要</span><span class="w-cy">假</span><span class="w-rom">jà</span></button><button type="button" class="w" data-say="มอง" aria-pressed="false" aria-label="朗读 มอง"><span class="w-th" lang="th">มอง</span><span class="w-zh">看；望</span><span class="w-cy">芒</span><span class="w-rom">mɔɔng</span></button><button type="button" class="w" data-say="เห็น" aria-pressed="false" aria-label="朗读 เห็น"><span class="w-th" lang="th">เห็น</span><span class="w-zh">看见</span><span class="w-cy">很</span><span class="w-rom">hěn</span></button><button type="button" class="w" data-say="ใคร" aria-pressed="false" aria-label="朗读 ใคร"><span class="w-th" lang="th">ใคร</span><span class="w-zh">谁；任何人</span><span class="w-cy">克赖</span><span class="w-rom">khrai</span></button></div>
  <p class="note">💡 มอง 是把目光投过去，เห็น 是看见；มองเห็น 连在一起表示“看见”。ใคร 在这里泛指其他人。</p>
- <div class="lyric-controls"><button type="button" data-say="มันใกล้เกินกว่าจะมองเห็นใคร" aria-pressed="false" aria-label="慢读第 2 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 2 句已练顺">这句顺了</button></div>
- <details class="line-note"><summary>第 2 句笔记</summary><label for="line-2-note">我的发现</label><textarea id="line-2-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
+ <details class="line-note"><summary>慢读与笔记</summary>
+ <div class="lyric-controls"><button type="button" data-say="มันใกล้เกินกว่าจะมองเห็นใคร" aria-pressed="false" aria-label="慢读第 2 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 2 句已练顺">这句顺了</button></div><label for="line-2-note">我的发现</label><textarea id="line-2-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
 </article>
 <article class="ln song-lyric-line song-sync-cue" id="line-3" data-line-id="near-03">
- <h4 class="line-head"><span class="line-number">第 3 句</span>靠近时的身体反应</h4>
- <p class="jp-line" lang="th">เมื่อเราใกล้จนอยากจะหยุดหายใจ</p>
- <p class="rom-line" lang="th-Latn">mûea rao klâi jon yàak jà yùt hǎai-jai</p>
+ <span class="no">3</span>
+ <p class="th-line jp-line" lang="th">เมื่อเราใกล้จนอยากจะหยุดหายใจ</p>
  <p class="zh-line">当我们靠近，近得想要屏住呼吸。</p>
  <div class="words lyric-words"><button type="button" class="w" data-say="เมื่อ" aria-pressed="false" aria-label="朗读 เมื่อ"><span class="w-th" lang="th">เมื่อ</span><span class="w-zh">当…时</span><span class="w-cy">缪（长元音）</span><span class="w-rom">mûea</span></button><button type="button" class="w" data-say="เรา" aria-pressed="false" aria-label="朗读 เรา"><span class="w-th" lang="th">เรา</span><span class="w-zh">我们</span><span class="w-cy">劳</span><span class="w-rom">rao</span></button><button type="button" class="w" data-say="ใกล้" aria-pressed="false" aria-label="朗读 ใกล้"><span class="w-th" lang="th">ใกล้</span><span class="w-zh">近；靠近</span><span class="w-cy">格莱</span><span class="w-rom">klâi</span></button><button type="button" class="w" data-say="จน" aria-pressed="false" aria-label="朗读 จน"><span class="w-th" lang="th">จน</span><span class="w-zh">直到；到…的程度</span><span class="w-cy">忠</span><span class="w-rom">jon</span></button><button type="button" class="w" data-say="อยาก" aria-pressed="false" aria-label="朗读 อยาก"><span class="w-th" lang="th">อยาก</span><span class="w-zh">想要</span><span class="w-cy">亚k</span><span class="w-rom">yàak</span></button><button type="button" class="w" data-say="จะ" aria-pressed="false" aria-label="朗读 จะ"><span class="w-th" lang="th">จะ</span><span class="w-zh">会；将；要</span><span class="w-cy">假</span><span class="w-rom">jà</span></button><button type="button" class="w" data-say="หยุด" aria-pressed="false" aria-label="朗读 หยุด"><span class="w-th" lang="th">หยุด</span><span class="w-zh">停止；停下</span><span class="w-cy">玉t</span><span class="w-rom">yùt</span></button><button type="button" class="w" data-say="หายใจ" aria-pressed="false" aria-label="朗读 หายใจ"><span class="w-th" lang="th">หายใจ</span><span class="w-zh">呼吸</span><span class="w-cy">海·哉</span><span class="w-rom">hǎai-jai</span></button></div>
  <p class="note">💡 เมื่อ 引出“当…时”，จน 引出程度或结果。หยุดหายใจ 字面是“停止呼吸”，这里是表达亲近感的夸张说法。</p>
- <div class="lyric-controls"><button type="button" data-say="เมื่อเราใกล้จนอยากจะหยุดหายใจ" aria-pressed="false" aria-label="慢读第 3 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 3 句已练顺">这句顺了</button></div>
- <details class="line-note"><summary>第 3 句笔记</summary><label for="line-3-note">我的发现</label><textarea id="line-3-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
+ <details class="line-note"><summary>慢读与笔记</summary>
+ <div class="lyric-controls"><button type="button" data-say="เมื่อเราใกล้จนอยากจะหยุดหายใจ" aria-pressed="false" aria-label="慢读第 3 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 3 句已练顺">这句顺了</button></div><label for="line-3-note">我的发现</label><textarea id="line-3-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
 </article>
 <article class="ln song-lyric-line song-sync-cue" id="line-4" data-line-id="near-04">
- <h4 class="line-head"><span class="line-number">第 4 句</span>注意力只剩两个人</h4>
- <p class="jp-line" lang="th">มันใกล้จนมีแต่เธอกับฉันวันนี้เท่านั้น</p>
- <p class="rom-line" lang="th-Latn">man klâi jon mii tàe thəə kàp chǎn wan níi thâo-nán</p>
+ <span class="no">4</span>
+ <p class="th-line jp-line" lang="th">มันใกล้จนมีแต่เธอกับฉันวันนี้เท่านั้น</p>
  <p class="zh-line">近得今天只剩下你和我，仅此而已。</p>
  <div class="words lyric-words"><button type="button" class="w" data-say="มัน" aria-pressed="false" aria-label="朗读 มัน"><span class="w-th" lang="th">มัน</span><span class="w-zh">它；这件事</span><span class="w-cy">曼</span><span class="w-rom">man</span></button><button type="button" class="w" data-say="ใกล้" aria-pressed="false" aria-label="朗读 ใกล้"><span class="w-th" lang="th">ใกล้</span><span class="w-zh">近；靠近</span><span class="w-cy">格莱</span><span class="w-rom">klâi</span></button><button type="button" class="w" data-say="จน" aria-pressed="false" aria-label="朗读 จน"><span class="w-th" lang="th">จน</span><span class="w-zh">直到；到…的程度</span><span class="w-cy">忠</span><span class="w-rom">jon</span></button><button type="button" class="w" data-say="มี" aria-pressed="false" aria-label="朗读 มี"><span class="w-th" lang="th">มี</span><span class="w-zh">有</span><span class="w-cy">咪</span><span class="w-rom">mii</span></button><button type="button" class="w" data-say="แต่" aria-pressed="false" aria-label="朗读 แต่"><span class="w-th" lang="th">แต่</span><span class="w-zh">只；仅（此处）</span><span class="w-cy">带</span><span class="w-rom">tàe</span></button><button type="button" class="w" data-say="เธอ" aria-pressed="false" aria-label="朗读 เธอ"><span class="w-th" lang="th">เธอ</span><span class="w-zh">你</span><span class="w-cy">特（长元音）</span><span class="w-rom">thəə</span></button><button type="button" class="w" data-say="กับ" aria-pressed="false" aria-label="朗读 กับ"><span class="w-th" lang="th">กับ</span><span class="w-zh">和；与</span><span class="w-cy">嘎p</span><span class="w-rom">kàp</span></button><button type="button" class="w" data-say="ฉัน" aria-pressed="false" aria-label="朗读 ฉัน"><span class="w-th" lang="th">ฉัน</span><span class="w-zh">我</span><span class="w-cy">产</span><span class="w-rom">chǎn</span></button><button type="button" class="w" data-say="วัน" aria-pressed="false" aria-label="朗读 วัน"><span class="w-th" lang="th">วัน</span><span class="w-zh">天；日</span><span class="w-cy">万</span><span class="w-rom">wan</span></button><button type="button" class="w" data-say="นี้" aria-pressed="false" aria-label="朗读 นี้"><span class="w-th" lang="th">นี้</span><span class="w-zh">这个</span><span class="w-cy">尼</span><span class="w-rom">níi</span></button><button type="button" class="w" data-say="เท่านั้น" aria-pressed="false" aria-label="朗读 เท่านั้น"><span class="w-th" lang="th">เท่านั้น</span><span class="w-zh">仅此；而已</span><span class="w-cy">套·难</span><span class="w-rom">thâo-nán</span></button></div>
  <p class="note">💡 มีแต่… 是“只有…”，此处的 แต่ 不是转折。วันนี้ 由 วัน“天”和 นี้“这个”组成；เท่านั้น 在句尾再次限定范围。</p>
- <div class="lyric-controls"><button type="button" data-say="มันใกล้จนมีแต่เธอกับฉันวันนี้เท่านั้น" aria-pressed="false" aria-label="慢读第 4 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 4 句已练顺">这句顺了</button></div>
- <details class="line-note"><summary>第 4 句笔记</summary><label for="line-4-note">我的发现</label><textarea id="line-4-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
+ <details class="line-note"><summary>慢读与笔记</summary>
+ <div class="lyric-controls"><button type="button" data-say="มันใกล้จนมีแต่เธอกับฉันวันนี้เท่านั้น" aria-pressed="false" aria-label="慢读第 4 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 4 句已练顺">这句顺了</button></div><label for="line-4-note">我的发现</label><textarea id="line-4-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
 </article></section>
 <section class="sec-chorus" id="section-2" aria-labelledby="section-2-title"><h3 class="sec" id="section-2-title">副歌 ① · 相遇与试探</h3><article class="ln song-lyric-line song-sync-cue" id="line-5" data-line-id="near-05">
- <h4 class="line-head"><span class="line-number">第 5 句</span>第一次推测，偶然碰面</h4>
- <p class="jp-line" lang="th">อาจเป็นเพราะว่าเธอบังเอิญได้เจอฉัน</p>
- <p class="rom-line" lang="th-Latn">àat pen phráw wâa thəə bang-əən dâi jəə chǎn</p>
+ <span class="no">5</span>
+ <p class="th-line jp-line" lang="th">อาจเป็นเพราะว่าเธอบังเอิญได้เจอฉัน</p>
  <p class="zh-line">也许是因为，你碰巧遇见了我。</p>
  <div class="words lyric-words"><button type="button" class="w" data-say="อาจ" aria-pressed="false" aria-label="朗读 อาจ"><span class="w-th" lang="th">อาจ</span><span class="w-zh">也许；可能</span><span class="w-cy">阿t</span><span class="w-rom">àat</span></button><button type="button" class="w" data-say="เป็น" aria-pressed="false" aria-label="朗读 เป็น"><span class="w-th" lang="th">เป็น</span><span class="w-zh">是；成为</span><span class="w-cy">奔</span><span class="w-rom">pen</span></button><button type="button" class="w" data-say="เพราะ" aria-pressed="false" aria-label="朗读 เพราะ"><span class="w-th" lang="th">เพราะ</span><span class="w-zh">因为</span><span class="w-cy">坡</span><span class="w-rom">phráw</span></button><button type="button" class="w" data-say="ว่า" aria-pressed="false" aria-label="朗读 ว่า"><span class="w-th" lang="th">ว่า</span><span class="w-zh">引出所说的内容</span><span class="w-cy">哇</span><span class="w-rom">wâa</span></button><button type="button" class="w" data-say="เธอ" aria-pressed="false" aria-label="朗读 เธอ"><span class="w-th" lang="th">เธอ</span><span class="w-zh">你</span><span class="w-cy">特（长元音）</span><span class="w-rom">thəə</span></button><button type="button" class="w" data-say="บังเอิญ" aria-pressed="false" aria-label="朗读 บังเอิญ"><span class="w-th" lang="th">บังเอิญ</span><span class="w-zh">偶然；碰巧</span><span class="w-cy">邦·恩（长元音）</span><span class="w-rom">bang-əən</span></button><button type="button" class="w" data-say="ได้" aria-pressed="false" aria-label="朗读 ได้"><span class="w-th" lang="th">ได้</span><span class="w-zh">得以；已经</span><span class="w-cy">代</span><span class="w-rom">dâi</span></button><button type="button" class="w" data-say="เจอ" aria-pressed="false" aria-label="朗读 เจอ"><span class="w-th" lang="th">เจอ</span><span class="w-zh">遇见</span><span class="w-cy">哲（长元音）</span><span class="w-rom">jəə</span></button><button type="button" class="w" data-say="ฉัน" aria-pressed="false" aria-label="朗读 ฉัน"><span class="w-th" lang="th">ฉัน</span><span class="w-zh">我</span><span class="w-cy">产</span><span class="w-rom">chǎn</span></button></div>
  <p class="note">💡 อาจเป็นเพราะว่า… 是“也许是因为…”。บังเอิญ 表示偶然，ได้ 放在 เจอ 前，凸显已经发生的相遇。</p>
- <div class="lyric-controls"><button type="button" data-say="อาจเป็นเพราะว่าเธอบังเอิญได้เจอฉัน" aria-pressed="false" aria-label="慢读第 5 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 5 句已练顺">这句顺了</button></div>
- <details class="line-note"><summary>第 5 句笔记</summary><label for="line-5-note">我的发现</label><textarea id="line-5-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
+ <details class="line-note"><summary>慢读与笔记</summary>
+ <div class="lyric-controls"><button type="button" data-say="อาจเป็นเพราะว่าเธอบังเอิญได้เจอฉัน" aria-pressed="false" aria-label="慢读第 5 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 5 句已练顺">这句顺了</button></div><label for="line-5-note">我的发现</label><textarea id="line-5-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
 </article>
 <article class="ln song-lyric-line song-sync-cue" id="line-6" data-line-id="near-06">
- <h4 class="line-head"><span class="line-number">第 6 句</span>第二次推测，恰好相处</h4>
- <p class="jp-line" lang="th">อาจเป็นเพราะว่าเราบังเอิญอยู่ด้วยกัน</p>
- <p class="rom-line" lang="th-Latn">àat pen phráw wâa rao bang-əən yùu dûai kan</p>
+ <span class="no">6</span>
+ <p class="th-line jp-line" lang="th">อาจเป็นเพราะว่าเราบังเอิญอยู่ด้วยกัน</p>
  <p class="zh-line">也许是因为，我们恰好待在一起。</p>
  <div class="words lyric-words"><button type="button" class="w" data-say="อาจ" aria-pressed="false" aria-label="朗读 อาจ"><span class="w-th" lang="th">อาจ</span><span class="w-zh">也许；可能</span><span class="w-cy">阿t</span><span class="w-rom">àat</span></button><button type="button" class="w" data-say="เป็น" aria-pressed="false" aria-label="朗读 เป็น"><span class="w-th" lang="th">เป็น</span><span class="w-zh">是；成为</span><span class="w-cy">奔</span><span class="w-rom">pen</span></button><button type="button" class="w" data-say="เพราะ" aria-pressed="false" aria-label="朗读 เพราะ"><span class="w-th" lang="th">เพราะ</span><span class="w-zh">因为</span><span class="w-cy">坡</span><span class="w-rom">phráw</span></button><button type="button" class="w" data-say="ว่า" aria-pressed="false" aria-label="朗读 ว่า"><span class="w-th" lang="th">ว่า</span><span class="w-zh">引出所说的内容</span><span class="w-cy">哇</span><span class="w-rom">wâa</span></button><button type="button" class="w" data-say="เรา" aria-pressed="false" aria-label="朗读 เรา"><span class="w-th" lang="th">เรา</span><span class="w-zh">我们</span><span class="w-cy">劳</span><span class="w-rom">rao</span></button><button type="button" class="w" data-say="บังเอิญ" aria-pressed="false" aria-label="朗读 บังเอิญ"><span class="w-th" lang="th">บังเอิญ</span><span class="w-zh">偶然；碰巧</span><span class="w-cy">邦·恩（长元音）</span><span class="w-rom">bang-əən</span></button><button type="button" class="w" data-say="อยู่" aria-pressed="false" aria-label="朗读 อยู่"><span class="w-th" lang="th">อยู่</span><span class="w-zh">在；待着；留下</span><span class="w-cy">雨</span><span class="w-rom">yùu</span></button><button type="button" class="w" data-say="ด้วย" aria-pressed="false" aria-label="朗读 ด้วย"><span class="w-th" lang="th">ด้วย</span><span class="w-zh">和；一同</span><span class="w-cy">对</span><span class="w-rom">dûai</span></button><button type="button" class="w" data-say="กัน" aria-pressed="false" aria-label="朗读 กัน"><span class="w-th" lang="th">กัน</span><span class="w-zh">一起；相互</span><span class="w-cy">甘</span><span class="w-rom">kan</span></button></div>
  <p class="note">💡 复用上一句的推测框架，把相遇换成相处。อยู่ด้วยกัน 是“待在一起”；卡片将 ด้วย“和、一同”与 กัน“一起”分开，理解时连起来看。</p>
- <div class="lyric-controls"><button type="button" data-say="อาจเป็นเพราะว่าเราบังเอิญอยู่ด้วยกัน" aria-pressed="false" aria-label="慢读第 6 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 6 句已练顺">这句顺了</button></div>
- <details class="line-note"><summary>第 6 句笔记</summary><label for="line-6-note">我的发现</label><textarea id="line-6-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
+ <details class="line-note"><summary>慢读与笔记</summary>
+ <div class="lyric-controls"><button type="button" data-say="อาจเป็นเพราะว่าเราบังเอิญอยู่ด้วยกัน" aria-pressed="false" aria-label="慢读第 6 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 6 句已练顺">这句顺了</button></div><label for="line-6-note">我的发现</label><textarea id="line-6-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
 </article>
 <article class="ln song-lyric-line song-sync-cue" id="line-7" data-line-id="near-07">
- <h4 class="line-head"><span class="line-number">第 7 句</span>从未经历过的感觉</h4>
- <p class="jp-line" lang="th">เพราะเธอยังไม่เคย ได้รู้มันเป็นยังไง</p>
- <p class="rom-line" lang="th-Latn">phráw thəə yang mâi khəəi dâi rúu man pen yang-ngai</p>
+ <span class="no">7</span>
+ <p class="th-line jp-line" lang="th">เพราะเธอยังไม่เคย ได้รู้มันเป็นยังไง</p>
  <p class="zh-line">因为你还从未知道过，这究竟是什么感觉。</p>
  <div class="words lyric-words"><button type="button" class="w" data-say="เพราะ" aria-pressed="false" aria-label="朗读 เพราะ"><span class="w-th" lang="th">เพราะ</span><span class="w-zh">因为</span><span class="w-cy">坡</span><span class="w-rom">phráw</span></button><button type="button" class="w" data-say="เธอ" aria-pressed="false" aria-label="朗读 เธอ"><span class="w-th" lang="th">เธอ</span><span class="w-zh">你</span><span class="w-cy">特（长元音）</span><span class="w-rom">thəə</span></button><button type="button" class="w" data-say="ยัง" aria-pressed="false" aria-label="朗读 ยัง"><span class="w-th" lang="th">ยัง</span><span class="w-zh">仍然；还</span><span class="w-cy">扬</span><span class="w-rom">yang</span></button><button type="button" class="w" data-say="ไม่" aria-pressed="false" aria-label="朗读 ไม่"><span class="w-th" lang="th">ไม่</span><span class="w-zh">不；没有</span><span class="w-cy">迈</span><span class="w-rom">mâi</span></button><button type="button" class="w" data-say="เคย" aria-pressed="false" aria-label="朗读 เคย"><span class="w-th" lang="th">เคย</span><span class="w-zh">曾经</span><span class="w-cy">科伊（长元音）</span><span class="w-rom">khəəi</span></button><button type="button" class="w" data-say="ได้" aria-pressed="false" aria-label="朗读 ได้"><span class="w-th" lang="th">ได้</span><span class="w-zh">得以；已经</span><span class="w-cy">代</span><span class="w-rom">dâi</span></button><button type="button" class="w" data-say="รู้" aria-pressed="false" aria-label="朗读 รู้"><span class="w-th" lang="th">รู้</span><span class="w-zh">知道；了解</span><span class="w-cy">儒（长元音）</span><span class="w-rom">rúu</span></button><button type="button" class="w" data-say="มัน" aria-pressed="false" aria-label="朗读 มัน"><span class="w-th" lang="th">มัน</span><span class="w-zh">它；这件事</span><span class="w-cy">曼</span><span class="w-rom">man</span></button><button type="button" class="w" data-say="เป็น" aria-pressed="false" aria-label="朗读 เป็น"><span class="w-th" lang="th">เป็น</span><span class="w-zh">是；成为</span><span class="w-cy">奔</span><span class="w-rom">pen</span></button><button type="button" class="w" data-say="ยังไง" aria-pressed="false" aria-label="朗读 ยังไง"><span class="w-th" lang="th">ยังไง</span><span class="w-zh">怎样（口语）</span><span class="w-cy">扬·艾（鼻音起首）</span><span class="w-rom">yang-ngai</span></button></div>
  <p class="note">💡 ยังไม่เคย… 表示“还从未…”。ได้รู้ 接在经历标记后，表示得以知道；มันเป็นยังไง 是“它是什么样、是什么感觉”的口语问法。</p>
- <div class="lyric-controls"><button type="button" data-say="เพราะเธอยังไม่เคย ได้รู้มันเป็นยังไง" aria-pressed="false" aria-label="慢读第 7 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 7 句已练顺">这句顺了</button></div>
- <details class="line-note"><summary>第 7 句笔记</summary><label for="line-7-note">我的发现</label><textarea id="line-7-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
+ <details class="line-note"><summary>慢读与笔记</summary>
+ <div class="lyric-controls"><button type="button" data-say="เพราะเธอยังไม่เคย ได้รู้มันเป็นยังไง" aria-pressed="false" aria-label="慢读第 7 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 7 句已练顺">这句顺了</button></div><label for="line-7-note">我的发现</label><textarea id="line-7-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
 </article>
 <article class="ln song-lyric-line song-sync-cue" id="line-8" data-line-id="near-08">
- <h4 class="line-head"><span class="line-number">第 8 句</span>说话的人也拿不准</h4>
- <p class="jp-line" lang="th">และฉันไม่เคยเข้าใจ ถ้ามันต้องอยู่อย่างนั้น</p>
- <p class="rom-line" lang="th-Latn">láe chǎn mâi khəəi khâo-jai thâa man tông yùu yàang nán</p>
+ <span class="no">8</span>
+ <p class="th-line jp-line" lang="th">และฉันไม่เคยเข้าใจ ถ้ามันต้องอยู่อย่างนั้น</p>
  <p class="zh-line">而我也从未明白，如果一直那样下去会怎样。</p>
  <div class="words lyric-words"><button type="button" class="w" data-say="และ" aria-pressed="false" aria-label="朗读 และ"><span class="w-th" lang="th">และ</span><span class="w-zh">和；而且</span><span class="w-cy">莱</span><span class="w-rom">láe</span></button><button type="button" class="w" data-say="ฉัน" aria-pressed="false" aria-label="朗读 ฉัน"><span class="w-th" lang="th">ฉัน</span><span class="w-zh">我</span><span class="w-cy">产</span><span class="w-rom">chǎn</span></button><button type="button" class="w" data-say="ไม่" aria-pressed="false" aria-label="朗读 ไม่"><span class="w-th" lang="th">ไม่</span><span class="w-zh">不；没有</span><span class="w-cy">迈</span><span class="w-rom">mâi</span></button><button type="button" class="w" data-say="เคย" aria-pressed="false" aria-label="朗读 เคย"><span class="w-th" lang="th">เคย</span><span class="w-zh">曾经</span><span class="w-cy">科伊（长元音）</span><span class="w-rom">khəəi</span></button><button type="button" class="w" data-say="เข้าใจ" aria-pressed="false" aria-label="朗读 เข้าใจ"><span class="w-th" lang="th">เข้าใจ</span><span class="w-zh">理解；明白</span><span class="w-cy">靠·哉</span><span class="w-rom">khâo-jai</span></button><button type="button" class="w" data-say="ถ้า" aria-pressed="false" aria-label="朗读 ถ้า"><span class="w-th" lang="th">ถ้า</span><span class="w-zh">如果</span><span class="w-cy">踏</span><span class="w-rom">thâa</span></button><button type="button" class="w" data-say="มัน" aria-pressed="false" aria-label="朗读 มัน"><span class="w-th" lang="th">มัน</span><span class="w-zh">它；这件事</span><span class="w-cy">曼</span><span class="w-rom">man</span></button><button type="button" class="w" data-say="ต้อง" aria-pressed="false" aria-label="朗读 ต้อง"><span class="w-th" lang="th">ต้อง</span><span class="w-zh">必须；得</span><span class="w-cy">冬</span><span class="w-rom">tông</span></button><button type="button" class="w" data-say="อยู่" aria-pressed="false" aria-label="朗读 อยู่"><span class="w-th" lang="th">อยู่</span><span class="w-zh">在；待着；留下</span><span class="w-cy">雨</span><span class="w-rom">yùu</span></button><button type="button" class="w" data-say="อย่าง" aria-pressed="false" aria-label="朗读 อย่าง"><span class="w-th" lang="th">อย่าง</span><span class="w-zh">样子；方式</span><span class="w-cy">样</span><span class="w-rom">yàang</span></button><button type="button" class="w" data-say="นั้น" aria-pressed="false" aria-label="朗读 นั้น"><span class="w-th" lang="th">นั้น</span><span class="w-zh">那个；那样的</span><span class="w-cy">难</span><span class="w-rom">nán</span></button></div>
  <p class="note">💡 ไม่เคยเข้าใจ 是“从未明白”。ถ้า 引出条件，ต้องอยู่ 表示得维持某种状态；อย่างนั้น 是“那样”。条件的后果留给上下文理解。</p>
- <div class="lyric-controls"><button type="button" data-say="และฉันไม่เคยเข้าใจ ถ้ามันต้องอยู่อย่างนั้น" aria-pressed="false" aria-label="慢读第 8 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 8 句已练顺">这句顺了</button></div>
- <details class="line-note"><summary>第 8 句笔记</summary><label for="line-8-note">我的发现</label><textarea id="line-8-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
+ <details class="line-note"><summary>慢读与笔记</summary>
+ <div class="lyric-controls"><button type="button" data-say="และฉันไม่เคยเข้าใจ ถ้ามันต้องอยู่อย่างนั้น" aria-pressed="false" aria-label="慢读第 8 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 8 句已练顺">这句顺了</button></div><label for="line-8-note">我的发现</label><textarea id="line-8-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
 </article>
 <article class="ln song-lyric-line song-sync-cue" id="line-9" data-line-id="near-09">
- <h4 class="line-head"><span class="line-number">第 9 句</span>把开口交谈当作条件</h4>
- <p class="jp-line" lang="th">ถ้าเราไม่คุยกันสักครั้ง วันนี้ก็คงไม่มีใครเข้าใจ</p>
- <p class="rom-line" lang="th-Latn">thâa rao mâi khui kan sàk khráng wan níi kɔ̂ɔ khong mâi mii khrai khâo-jai</p>
+ <span class="no">9</span>
+ <p class="th-line jp-line" lang="th">ถ้าเราไม่คุยกันสักครั้ง วันนี้ก็คงไม่มีใครเข้าใจ</p>
  <p class="zh-line">如果我们连一次都没聊过，今天大概也不会有人理解。</p>
  <div class="words lyric-words"><button type="button" class="w" data-say="ถ้า" aria-pressed="false" aria-label="朗读 ถ้า"><span class="w-th" lang="th">ถ้า</span><span class="w-zh">如果</span><span class="w-cy">踏</span><span class="w-rom">thâa</span></button><button type="button" class="w" data-say="เรา" aria-pressed="false" aria-label="朗读 เรา"><span class="w-th" lang="th">เรา</span><span class="w-zh">我们</span><span class="w-cy">劳</span><span class="w-rom">rao</span></button><button type="button" class="w" data-say="ไม่" aria-pressed="false" aria-label="朗读 ไม่"><span class="w-th" lang="th">ไม่</span><span class="w-zh">不；没有</span><span class="w-cy">迈</span><span class="w-rom">mâi</span></button><button type="button" class="w" data-say="คุย" aria-pressed="false" aria-label="朗读 คุย"><span class="w-th" lang="th">คุย</span><span class="w-zh">聊天；交谈</span><span class="w-cy">奎</span><span class="w-rom">khui</span></button><button type="button" class="w" data-say="กัน" aria-pressed="false" aria-label="朗读 กัน"><span class="w-th" lang="th">กัน</span><span class="w-zh">一起；相互</span><span class="w-cy">甘</span><span class="w-rom">kan</span></button><button type="button" class="w" data-say="สัก" aria-pressed="false" aria-label="朗读 สัก"><span class="w-th" lang="th">สัก</span><span class="w-zh">某个；哪怕一个</span><span class="w-cy">萨k</span><span class="w-rom">sàk</span></button><button type="button" class="w" data-say="ครั้ง" aria-pressed="false" aria-label="朗读 ครั้ง"><span class="w-th" lang="th">ครั้ง</span><span class="w-zh">次；回</span><span class="w-cy">克朗</span><span class="w-rom">khráng</span></button><button type="button" class="w" data-say="วัน" aria-pressed="false" aria-label="朗读 วัน"><span class="w-th" lang="th">วัน</span><span class="w-zh">天；日</span><span class="w-cy">万</span><span class="w-rom">wan</span></button><button type="button" class="w" data-say="นี้" aria-pressed="false" aria-label="朗读 นี้"><span class="w-th" lang="th">นี้</span><span class="w-zh">这个</span><span class="w-cy">尼</span><span class="w-rom">níi</span></button><button type="button" class="w" data-say="ก็" aria-pressed="false" aria-label="朗读 ก็"><span class="w-th" lang="th">ก็</span><span class="w-zh">就；也</span><span class="w-cy">高（长元音）</span><span class="w-rom">kɔ̂ɔ</span></button><button type="button" class="w" data-say="คง" aria-pressed="false" aria-label="朗读 คง"><span class="w-th" lang="th">คง</span><span class="w-zh">大概；想必</span><span class="w-cy">孔</span><span class="w-rom">khong</span></button><button type="button" class="w" data-say="ไม่" aria-pressed="false" aria-label="朗读 ไม่"><span class="w-th" lang="th">ไม่</span><span class="w-zh">不；没有</span><span class="w-cy">迈</span><span class="w-rom">mâi</span></button><button type="button" class="w" data-say="มี" aria-pressed="false" aria-label="朗读 มี"><span class="w-th" lang="th">มี</span><span class="w-zh">有</span><span class="w-cy">咪</span><span class="w-rom">mii</span></button><button type="button" class="w" data-say="ใคร" aria-pressed="false" aria-label="朗读 ใคร"><span class="w-th" lang="th">ใคร</span><span class="w-zh">谁；任何人</span><span class="w-cy">克赖</span><span class="w-rom">khrai</span></button><button type="button" class="w" data-say="เข้าใจ" aria-pressed="false" aria-label="朗读 เข้าใจ"><span class="w-th" lang="th">เข้าใจ</span><span class="w-zh">理解；明白</span><span class="w-cy">靠·哉</span><span class="w-rom">khâo-jai</span></button></div>
  <p class="note">💡 ถ้า… ก็คง… 是“如果…，大概就…”。สักครั้ง 强调哪怕一次；ไม่มีใคร 是“没有任何人”，这里的 ใคร 不表示提问。</p>
- <div class="lyric-controls"><button type="button" data-say="ถ้าเราไม่คุยกันสักครั้ง วันนี้ก็คงไม่มีใครเข้าใจ" aria-pressed="false" aria-label="慢读第 9 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 9 句已练顺">这句顺了</button></div>
- <details class="line-note"><summary>第 9 句笔记</summary><label for="line-9-note">我的发现</label><textarea id="line-9-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
+ <details class="line-note"><summary>慢读与笔记</summary>
+ <div class="lyric-controls"><button type="button" data-say="ถ้าเราไม่คุยกันสักครั้ง วันนี้ก็คงไม่มีใครเข้าใจ" aria-pressed="false" aria-label="慢读第 9 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 9 句已练顺">这句顺了</button></div><label for="line-9-note">我的发现</label><textarea id="line-9-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
 </article>
 <article class="ln song-lyric-line song-sync-cue" id="line-10" data-line-id="near-10">
- <h4 class="line-head"><span class="line-number">第 10 句</span>把那一天的困惑连在一起</h4>
- <p class="jp-line" lang="th">วันนั้นเธอยังไม่เคย ฉันก็ยังไม่เคย ไม่รู้มันเป็นยังไง</p>
- <p class="rom-line" lang="th-Latn">wan nán thəə yang mâi khəəi chǎn kɔ̂ɔ yang mâi khəəi mâi rúu man pen yang-ngai</p>
+ <span class="no">10</span>
+ <p class="th-line jp-line" lang="th">วันนั้นเธอยังไม่เคย ฉันก็ยังไม่เคย ไม่รู้มันเป็นยังไง</p>
  <p class="zh-line">那一天，你还未经历过，我也还未经历过；我们都不知道这是什么感觉。</p>
  <div class="words lyric-words"><button type="button" class="w" data-say="วัน" aria-pressed="false" aria-label="朗读 วัน"><span class="w-th" lang="th">วัน</span><span class="w-zh">天；日</span><span class="w-cy">万</span><span class="w-rom">wan</span></button><button type="button" class="w" data-say="นั้น" aria-pressed="false" aria-label="朗读 นั้น"><span class="w-th" lang="th">นั้น</span><span class="w-zh">那个；那样的</span><span class="w-cy">难</span><span class="w-rom">nán</span></button><button type="button" class="w" data-say="เธอ" aria-pressed="false" aria-label="朗读 เธอ"><span class="w-th" lang="th">เธอ</span><span class="w-zh">你</span><span class="w-cy">特（长元音）</span><span class="w-rom">thəə</span></button><button type="button" class="w" data-say="ยัง" aria-pressed="false" aria-label="朗读 ยัง"><span class="w-th" lang="th">ยัง</span><span class="w-zh">仍然；还</span><span class="w-cy">扬</span><span class="w-rom">yang</span></button><button type="button" class="w" data-say="ไม่" aria-pressed="false" aria-label="朗读 ไม่"><span class="w-th" lang="th">ไม่</span><span class="w-zh">不；没有</span><span class="w-cy">迈</span><span class="w-rom">mâi</span></button><button type="button" class="w" data-say="เคย" aria-pressed="false" aria-label="朗读 เคย"><span class="w-th" lang="th">เคย</span><span class="w-zh">曾经</span><span class="w-cy">科伊（长元音）</span><span class="w-rom">khəəi</span></button><button type="button" class="w" data-say="ฉัน" aria-pressed="false" aria-label="朗读 ฉัน"><span class="w-th" lang="th">ฉัน</span><span class="w-zh">我</span><span class="w-cy">产</span><span class="w-rom">chǎn</span></button><button type="button" class="w" data-say="ก็" aria-pressed="false" aria-label="朗读 ก็"><span class="w-th" lang="th">ก็</span><span class="w-zh">就；也</span><span class="w-cy">高（长元音）</span><span class="w-rom">kɔ̂ɔ</span></button><button type="button" class="w" data-say="ยัง" aria-pressed="false" aria-label="朗读 ยัง"><span class="w-th" lang="th">ยัง</span><span class="w-zh">仍然；还</span><span class="w-cy">扬</span><span class="w-rom">yang</span></button><button type="button" class="w" data-say="ไม่" aria-pressed="false" aria-label="朗读 ไม่"><span class="w-th" lang="th">ไม่</span><span class="w-zh">不；没有</span><span class="w-cy">迈</span><span class="w-rom">mâi</span></button><button type="button" class="w" data-say="เคย" aria-pressed="false" aria-label="朗读 เคย"><span class="w-th" lang="th">เคย</span><span class="w-zh">曾经</span><span class="w-cy">科伊（长元音）</span><span class="w-rom">khəəi</span></button><button type="button" class="w" data-say="ไม่" aria-pressed="false" aria-label="朗读 ไม่"><span class="w-th" lang="th">ไม่</span><span class="w-zh">不；没有</span><span class="w-cy">迈</span><span class="w-rom">mâi</span></button><button type="button" class="w" data-say="รู้" aria-pressed="false" aria-label="朗读 รู้"><span class="w-th" lang="th">รู้</span><span class="w-zh">知道；了解</span><span class="w-cy">儒（长元音）</span><span class="w-rom">rúu</span></button><button type="button" class="w" data-say="มัน" aria-pressed="false" aria-label="朗读 มัน"><span class="w-th" lang="th">มัน</span><span class="w-zh">它；这件事</span><span class="w-cy">曼</span><span class="w-rom">man</span></button><button type="button" class="w" data-say="เป็น" aria-pressed="false" aria-label="朗读 เป็น"><span class="w-th" lang="th">เป็น</span><span class="w-zh">是；成为</span><span class="w-cy">奔</span><span class="w-rom">pen</span></button><button type="button" class="w" data-say="ยังไง" aria-pressed="false" aria-label="朗读 ยังไง"><span class="w-th" lang="th">ยังไง</span><span class="w-zh">怎样（口语）</span><span class="w-cy">扬·艾（鼻音起首）</span><span class="w-rom">yang-ngai</span></button></div>
  <p class="note">💡 วันนั้น 是“那一天”。两个人的“没经历过”并列，ก็ 在 ฉันก็… 中表示“我也…”。最后的 ไม่รู้มันเป็นยังไง 把困惑收拢在同一句。</p>
- <div class="lyric-controls"><button type="button" data-say="วันนั้นเธอยังไม่เคย ฉันก็ยังไม่เคย ไม่รู้มันเป็นยังไง" aria-pressed="false" aria-label="慢读第 10 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 10 句已练顺">这句顺了</button></div>
- <details class="line-note"><summary>第 10 句笔记</summary><label for="line-10-note">我的发现</label><textarea id="line-10-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
+ <details class="line-note"><summary>慢读与笔记</summary>
+ <div class="lyric-controls"><button type="button" data-say="วันนั้นเธอยังไม่เคย ฉันก็ยังไม่เคย ไม่รู้มันเป็นยังไง" aria-pressed="false" aria-label="慢读第 10 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 10 句已练顺">这句顺了</button></div><label for="line-10-note">我的发现</label><textarea id="line-10-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
 </article>
 <article class="ln song-lyric-line song-sync-cue" id="line-11" data-line-id="near-11">
- <h4 class="line-head"><span class="line-number">第 11 句</span>质问自己为何停下</h4>
- <p class="jp-line" lang="th">จะหยุดตัวเองทำไม</p>
- <p class="rom-line" lang="th-Latn">jà yùt tua-eeng tham-mai</p>
+ <span class="no">11</span>
+ <p class="th-line jp-line" lang="th">จะหยุดตัวเองทำไม</p>
  <p class="zh-line">为什么要让自己停下来？</p>
  <div class="words lyric-words"><button type="button" class="w" data-say="จะ" aria-pressed="false" aria-label="朗读 จะ"><span class="w-th" lang="th">จะ</span><span class="w-zh">会；将；要</span><span class="w-cy">假</span><span class="w-rom">jà</span></button><button type="button" class="w" data-say="หยุด" aria-pressed="false" aria-label="朗读 หยุด"><span class="w-th" lang="th">หยุด</span><span class="w-zh">停止；停下</span><span class="w-cy">玉t</span><span class="w-rom">yùt</span></button><button type="button" class="w" data-say="ตัวเอง" aria-pressed="false" aria-label="朗读 ตัวเอง"><span class="w-th" lang="th">ตัวเอง</span><span class="w-zh">自己</span><span class="w-cy">多·英</span><span class="w-rom">tua-eeng</span></button><button type="button" class="w" data-say="ทำไม" aria-pressed="false" aria-label="朗读 ทำไม"><span class="w-th" lang="th">ทำไม</span><span class="w-zh">为什么</span><span class="w-cy">探姆·迈</span><span class="w-rom">tham-mai</span></button></div>
  <p class="note">💡 จะ 在这里带出“要…、何必…”的语气。ตัวเอง 是反身代词“自己”；ทำไม 问原因，不等同于问对象的 เพื่อใคร。</p>
- <div class="lyric-controls"><button type="button" data-say="จะหยุดตัวเองทำไม" aria-pressed="false" aria-label="慢读第 11 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 11 句已练顺">这句顺了</button></div>
- <details class="line-note"><summary>第 11 句笔记</summary><label for="line-11-note">我的发现</label><textarea id="line-11-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
+ <details class="line-note"><summary>慢读与笔记</summary>
+ <div class="lyric-controls"><button type="button" data-say="จะหยุดตัวเองทำไม" aria-pressed="false" aria-label="慢读第 11 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 11 句已练顺">这句顺了</button></div><label for="line-11-note">我的发现</label><textarea id="line-11-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
 </article></section>
 <section class="song-section" id="section-3" aria-labelledby="section-3-title"><h3 class="sec" id="section-3-title">过门 · 再次靠近</h3><article class="ln song-lyric-line song-sync-cue" id="line-12" data-line-id="near-12">
- <h4 class="line-head"><span class="line-number">第 12 句</span>靠近时的身体反应</h4>
- <p class="jp-line" lang="th">เมื่อเราใกล้จนอยากจะหยุดหายใจ</p>
- <p class="rom-line" lang="th-Latn">mûea rao klâi jon yàak jà yùt hǎai-jai</p>
+ <span class="no">12</span>
+ <p class="th-line jp-line" lang="th">เมื่อเราใกล้จนอยากจะหยุดหายใจ</p>
  <p class="zh-line">当我们靠近，近得想要屏住呼吸。</p>
  <div class="words lyric-words"><button type="button" class="w" data-say="เมื่อ" aria-pressed="false" aria-label="朗读 เมื่อ"><span class="w-th" lang="th">เมื่อ</span><span class="w-zh">当…时</span><span class="w-cy">缪（长元音）</span><span class="w-rom">mûea</span></button><button type="button" class="w" data-say="เรา" aria-pressed="false" aria-label="朗读 เรา"><span class="w-th" lang="th">เรา</span><span class="w-zh">我们</span><span class="w-cy">劳</span><span class="w-rom">rao</span></button><button type="button" class="w" data-say="ใกล้" aria-pressed="false" aria-label="朗读 ใกล้"><span class="w-th" lang="th">ใกล้</span><span class="w-zh">近；靠近</span><span class="w-cy">格莱</span><span class="w-rom">klâi</span></button><button type="button" class="w" data-say="จน" aria-pressed="false" aria-label="朗读 จน"><span class="w-th" lang="th">จน</span><span class="w-zh">直到；到…的程度</span><span class="w-cy">忠</span><span class="w-rom">jon</span></button><button type="button" class="w" data-say="อยาก" aria-pressed="false" aria-label="朗读 อยาก"><span class="w-th" lang="th">อยาก</span><span class="w-zh">想要</span><span class="w-cy">亚k</span><span class="w-rom">yàak</span></button><button type="button" class="w" data-say="จะ" aria-pressed="false" aria-label="朗读 จะ"><span class="w-th" lang="th">จะ</span><span class="w-zh">会；将；要</span><span class="w-cy">假</span><span class="w-rom">jà</span></button><button type="button" class="w" data-say="หยุด" aria-pressed="false" aria-label="朗读 หยุด"><span class="w-th" lang="th">หยุด</span><span class="w-zh">停止；停下</span><span class="w-cy">玉t</span><span class="w-rom">yùt</span></button><button type="button" class="w" data-say="หายใจ" aria-pressed="false" aria-label="朗读 หายใจ"><span class="w-th" lang="th">หายใจ</span><span class="w-zh">呼吸</span><span class="w-cy">海·哉</span><span class="w-rom">hǎai-jai</span></button></div>
  <p class="note">💡 เมื่อ 引出“当…时”，จน 引出程度或结果。หยุดหายใจ 字面是“停止呼吸”，这里是表达亲近感的夸张说法。</p>
- <div class="lyric-controls"><button type="button" data-say="เมื่อเราใกล้จนอยากจะหยุดหายใจ" aria-pressed="false" aria-label="慢读第 12 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 12 句已练顺">这句顺了</button></div>
- <details class="line-note"><summary>第 12 句笔记</summary><label for="line-12-note">我的发现</label><textarea id="line-12-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
+ <details class="line-note"><summary>慢读与笔记</summary>
+ <div class="lyric-controls"><button type="button" data-say="เมื่อเราใกล้จนอยากจะหยุดหายใจ" aria-pressed="false" aria-label="慢读第 12 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 12 句已练顺">这句顺了</button></div><label for="line-12-note">我的发现</label><textarea id="line-12-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
 </article>
 <article class="ln song-lyric-line song-sync-cue" id="line-13" data-line-id="near-13">
- <h4 class="line-head"><span class="line-number">第 13 句</span>注意力只剩两个人</h4>
- <p class="jp-line" lang="th">มันใกล้จนมีแต่เธอกับฉันวันนี้เท่านั้น</p>
- <p class="rom-line" lang="th-Latn">man klâi jon mii tàe thəə kàp chǎn wan níi thâo-nán</p>
+ <span class="no">13</span>
+ <p class="th-line jp-line" lang="th">มันใกล้จนมีแต่เธอกับฉันวันนี้เท่านั้น</p>
  <p class="zh-line">近得今天只剩下你和我，仅此而已。</p>
  <div class="words lyric-words"><button type="button" class="w" data-say="มัน" aria-pressed="false" aria-label="朗读 มัน"><span class="w-th" lang="th">มัน</span><span class="w-zh">它；这件事</span><span class="w-cy">曼</span><span class="w-rom">man</span></button><button type="button" class="w" data-say="ใกล้" aria-pressed="false" aria-label="朗读 ใกล้"><span class="w-th" lang="th">ใกล้</span><span class="w-zh">近；靠近</span><span class="w-cy">格莱</span><span class="w-rom">klâi</span></button><button type="button" class="w" data-say="จน" aria-pressed="false" aria-label="朗读 จน"><span class="w-th" lang="th">จน</span><span class="w-zh">直到；到…的程度</span><span class="w-cy">忠</span><span class="w-rom">jon</span></button><button type="button" class="w" data-say="มี" aria-pressed="false" aria-label="朗读 มี"><span class="w-th" lang="th">มี</span><span class="w-zh">有</span><span class="w-cy">咪</span><span class="w-rom">mii</span></button><button type="button" class="w" data-say="แต่" aria-pressed="false" aria-label="朗读 แต่"><span class="w-th" lang="th">แต่</span><span class="w-zh">只；仅（此处）</span><span class="w-cy">带</span><span class="w-rom">tàe</span></button><button type="button" class="w" data-say="เธอ" aria-pressed="false" aria-label="朗读 เธอ"><span class="w-th" lang="th">เธอ</span><span class="w-zh">你</span><span class="w-cy">特（长元音）</span><span class="w-rom">thəə</span></button><button type="button" class="w" data-say="กับ" aria-pressed="false" aria-label="朗读 กับ"><span class="w-th" lang="th">กับ</span><span class="w-zh">和；与</span><span class="w-cy">嘎p</span><span class="w-rom">kàp</span></button><button type="button" class="w" data-say="ฉัน" aria-pressed="false" aria-label="朗读 ฉัน"><span class="w-th" lang="th">ฉัน</span><span class="w-zh">我</span><span class="w-cy">产</span><span class="w-rom">chǎn</span></button><button type="button" class="w" data-say="วัน" aria-pressed="false" aria-label="朗读 วัน"><span class="w-th" lang="th">วัน</span><span class="w-zh">天；日</span><span class="w-cy">万</span><span class="w-rom">wan</span></button><button type="button" class="w" data-say="นี้" aria-pressed="false" aria-label="朗读 นี้"><span class="w-th" lang="th">นี้</span><span class="w-zh">这个</span><span class="w-cy">尼</span><span class="w-rom">níi</span></button><button type="button" class="w" data-say="เท่านั้น" aria-pressed="false" aria-label="朗读 เท่านั้น"><span class="w-th" lang="th">เท่านั้น</span><span class="w-zh">仅此；而已</span><span class="w-cy">套·难</span><span class="w-rom">thâo-nán</span></button></div>
  <p class="note">💡 มีแต่… 是“只有…”，此处的 แต่ 不是转折。วันนี้ 由 วัน“天”和 นี้“这个”组成；เท่านั้น 在句尾再次限定范围。</p>
- <div class="lyric-controls"><button type="button" data-say="มันใกล้จนมีแต่เธอกับฉันวันนี้เท่านั้น" aria-pressed="false" aria-label="慢读第 13 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 13 句已练顺">这句顺了</button></div>
- <details class="line-note"><summary>第 13 句笔记</summary><label for="line-13-note">我的发现</label><textarea id="line-13-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
+ <details class="line-note"><summary>慢读与笔记</summary>
+ <div class="lyric-controls"><button type="button" data-say="มันใกล้จนมีแต่เธอกับฉันวันนี้เท่านั้น" aria-pressed="false" aria-label="慢读第 13 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 13 句已练顺">这句顺了</button></div><label for="line-13-note">我的发现</label><textarea id="line-13-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
 </article></section>
 <section class="sec-chorus" id="section-4" aria-labelledby="section-4-title"><h3 class="sec" id="section-4-title">副歌 ② · 为何停下</h3><article class="ln song-lyric-line song-sync-cue" id="line-14" data-line-id="near-14">
- <h4 class="line-head"><span class="line-number">第 14 句</span>第一次推测，偶然碰面</h4>
- <p class="jp-line" lang="th">อาจเป็นเพราะว่าเธอบังเอิญได้เจอฉัน</p>
- <p class="rom-line" lang="th-Latn">àat pen phráw wâa thəə bang-əən dâi jəə chǎn</p>
+ <span class="no">14</span>
+ <p class="th-line jp-line" lang="th">อาจเป็นเพราะว่าเธอบังเอิญได้เจอฉัน</p>
  <p class="zh-line">也许是因为，你碰巧遇见了我。</p>
  <div class="words lyric-words"><button type="button" class="w" data-say="อาจ" aria-pressed="false" aria-label="朗读 อาจ"><span class="w-th" lang="th">อาจ</span><span class="w-zh">也许；可能</span><span class="w-cy">阿t</span><span class="w-rom">àat</span></button><button type="button" class="w" data-say="เป็น" aria-pressed="false" aria-label="朗读 เป็น"><span class="w-th" lang="th">เป็น</span><span class="w-zh">是；成为</span><span class="w-cy">奔</span><span class="w-rom">pen</span></button><button type="button" class="w" data-say="เพราะ" aria-pressed="false" aria-label="朗读 เพราะ"><span class="w-th" lang="th">เพราะ</span><span class="w-zh">因为</span><span class="w-cy">坡</span><span class="w-rom">phráw</span></button><button type="button" class="w" data-say="ว่า" aria-pressed="false" aria-label="朗读 ว่า"><span class="w-th" lang="th">ว่า</span><span class="w-zh">引出所说的内容</span><span class="w-cy">哇</span><span class="w-rom">wâa</span></button><button type="button" class="w" data-say="เธอ" aria-pressed="false" aria-label="朗读 เธอ"><span class="w-th" lang="th">เธอ</span><span class="w-zh">你</span><span class="w-cy">特（长元音）</span><span class="w-rom">thəə</span></button><button type="button" class="w" data-say="บังเอิญ" aria-pressed="false" aria-label="朗读 บังเอิญ"><span class="w-th" lang="th">บังเอิญ</span><span class="w-zh">偶然；碰巧</span><span class="w-cy">邦·恩（长元音）</span><span class="w-rom">bang-əən</span></button><button type="button" class="w" data-say="ได้" aria-pressed="false" aria-label="朗读 ได้"><span class="w-th" lang="th">ได้</span><span class="w-zh">得以；已经</span><span class="w-cy">代</span><span class="w-rom">dâi</span></button><button type="button" class="w" data-say="เจอ" aria-pressed="false" aria-label="朗读 เจอ"><span class="w-th" lang="th">เจอ</span><span class="w-zh">遇见</span><span class="w-cy">哲（长元音）</span><span class="w-rom">jəə</span></button><button type="button" class="w" data-say="ฉัน" aria-pressed="false" aria-label="朗读 ฉัน"><span class="w-th" lang="th">ฉัน</span><span class="w-zh">我</span><span class="w-cy">产</span><span class="w-rom">chǎn</span></button></div>
  <p class="note">💡 อาจเป็นเพราะว่า… 是“也许是因为…”。บังเอิญ 表示偶然，ได้ 放在 เจอ 前，凸显已经发生的相遇。</p>
- <div class="lyric-controls"><button type="button" data-say="อาจเป็นเพราะว่าเธอบังเอิญได้เจอฉัน" aria-pressed="false" aria-label="慢读第 14 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 14 句已练顺">这句顺了</button></div>
- <details class="line-note"><summary>第 14 句笔记</summary><label for="line-14-note">我的发现</label><textarea id="line-14-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
+ <details class="line-note"><summary>慢读与笔记</summary>
+ <div class="lyric-controls"><button type="button" data-say="อาจเป็นเพราะว่าเธอบังเอิญได้เจอฉัน" aria-pressed="false" aria-label="慢读第 14 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 14 句已练顺">这句顺了</button></div><label for="line-14-note">我的发现</label><textarea id="line-14-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
 </article>
 <article class="ln song-lyric-line song-sync-cue" id="line-15" data-line-id="near-15">
- <h4 class="line-head"><span class="line-number">第 15 句</span>第二次推测，恰好相处</h4>
- <p class="jp-line" lang="th">อาจเป็นเพราะว่าเราบังเอิญอยู่ด้วยกัน</p>
- <p class="rom-line" lang="th-Latn">àat pen phráw wâa rao bang-əən yùu dûai kan</p>
+ <span class="no">15</span>
+ <p class="th-line jp-line" lang="th">อาจเป็นเพราะว่าเราบังเอิญอยู่ด้วยกัน</p>
  <p class="zh-line">也许是因为，我们恰好待在一起。</p>
  <div class="words lyric-words"><button type="button" class="w" data-say="อาจ" aria-pressed="false" aria-label="朗读 อาจ"><span class="w-th" lang="th">อาจ</span><span class="w-zh">也许；可能</span><span class="w-cy">阿t</span><span class="w-rom">àat</span></button><button type="button" class="w" data-say="เป็น" aria-pressed="false" aria-label="朗读 เป็น"><span class="w-th" lang="th">เป็น</span><span class="w-zh">是；成为</span><span class="w-cy">奔</span><span class="w-rom">pen</span></button><button type="button" class="w" data-say="เพราะ" aria-pressed="false" aria-label="朗读 เพราะ"><span class="w-th" lang="th">เพราะ</span><span class="w-zh">因为</span><span class="w-cy">坡</span><span class="w-rom">phráw</span></button><button type="button" class="w" data-say="ว่า" aria-pressed="false" aria-label="朗读 ว่า"><span class="w-th" lang="th">ว่า</span><span class="w-zh">引出所说的内容</span><span class="w-cy">哇</span><span class="w-rom">wâa</span></button><button type="button" class="w" data-say="เรา" aria-pressed="false" aria-label="朗读 เรา"><span class="w-th" lang="th">เรา</span><span class="w-zh">我们</span><span class="w-cy">劳</span><span class="w-rom">rao</span></button><button type="button" class="w" data-say="บังเอิญ" aria-pressed="false" aria-label="朗读 บังเอิญ"><span class="w-th" lang="th">บังเอิญ</span><span class="w-zh">偶然；碰巧</span><span class="w-cy">邦·恩（长元音）</span><span class="w-rom">bang-əən</span></button><button type="button" class="w" data-say="อยู่" aria-pressed="false" aria-label="朗读 อยู่"><span class="w-th" lang="th">อยู่</span><span class="w-zh">在；待着；留下</span><span class="w-cy">雨</span><span class="w-rom">yùu</span></button><button type="button" class="w" data-say="ด้วย" aria-pressed="false" aria-label="朗读 ด้วย"><span class="w-th" lang="th">ด้วย</span><span class="w-zh">和；一同</span><span class="w-cy">对</span><span class="w-rom">dûai</span></button><button type="button" class="w" data-say="กัน" aria-pressed="false" aria-label="朗读 กัน"><span class="w-th" lang="th">กัน</span><span class="w-zh">一起；相互</span><span class="w-cy">甘</span><span class="w-rom">kan</span></button></div>
  <p class="note">💡 复用上一句的推测框架，把相遇换成相处。อยู่ด้วยกัน 是“待在一起”；卡片将 ด้วย“和、一同”与 กัน“一起”分开，理解时连起来看。</p>
- <div class="lyric-controls"><button type="button" data-say="อาจเป็นเพราะว่าเราบังเอิญอยู่ด้วยกัน" aria-pressed="false" aria-label="慢读第 15 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 15 句已练顺">这句顺了</button></div>
- <details class="line-note"><summary>第 15 句笔记</summary><label for="line-15-note">我的发现</label><textarea id="line-15-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
+ <details class="line-note"><summary>慢读与笔记</summary>
+ <div class="lyric-controls"><button type="button" data-say="อาจเป็นเพราะว่าเราบังเอิญอยู่ด้วยกัน" aria-pressed="false" aria-label="慢读第 15 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 15 句已练顺">这句顺了</button></div><label for="line-15-note">我的发现</label><textarea id="line-15-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
 </article>
 <article class="ln song-lyric-line song-sync-cue" id="line-16" data-line-id="near-16">
- <h4 class="line-head"><span class="line-number">第 16 句</span>从未经历过的感觉</h4>
- <p class="jp-line" lang="th">เพราะเธอยังไม่เคย ได้รู้มันเป็นยังไง</p>
- <p class="rom-line" lang="th-Latn">phráw thəə yang mâi khəəi dâi rúu man pen yang-ngai</p>
+ <span class="no">16</span>
+ <p class="th-line jp-line" lang="th">เพราะเธอยังไม่เคย ได้รู้มันเป็นยังไง</p>
  <p class="zh-line">因为你还从未知道过，这究竟是什么感觉。</p>
  <div class="words lyric-words"><button type="button" class="w" data-say="เพราะ" aria-pressed="false" aria-label="朗读 เพราะ"><span class="w-th" lang="th">เพราะ</span><span class="w-zh">因为</span><span class="w-cy">坡</span><span class="w-rom">phráw</span></button><button type="button" class="w" data-say="เธอ" aria-pressed="false" aria-label="朗读 เธอ"><span class="w-th" lang="th">เธอ</span><span class="w-zh">你</span><span class="w-cy">特（长元音）</span><span class="w-rom">thəə</span></button><button type="button" class="w" data-say="ยัง" aria-pressed="false" aria-label="朗读 ยัง"><span class="w-th" lang="th">ยัง</span><span class="w-zh">仍然；还</span><span class="w-cy">扬</span><span class="w-rom">yang</span></button><button type="button" class="w" data-say="ไม่" aria-pressed="false" aria-label="朗读 ไม่"><span class="w-th" lang="th">ไม่</span><span class="w-zh">不；没有</span><span class="w-cy">迈</span><span class="w-rom">mâi</span></button><button type="button" class="w" data-say="เคย" aria-pressed="false" aria-label="朗读 เคย"><span class="w-th" lang="th">เคย</span><span class="w-zh">曾经</span><span class="w-cy">科伊（长元音）</span><span class="w-rom">khəəi</span></button><button type="button" class="w" data-say="ได้" aria-pressed="false" aria-label="朗读 ได้"><span class="w-th" lang="th">ได้</span><span class="w-zh">得以；已经</span><span class="w-cy">代</span><span class="w-rom">dâi</span></button><button type="button" class="w" data-say="รู้" aria-pressed="false" aria-label="朗读 รู้"><span class="w-th" lang="th">รู้</span><span class="w-zh">知道；了解</span><span class="w-cy">儒（长元音）</span><span class="w-rom">rúu</span></button><button type="button" class="w" data-say="มัน" aria-pressed="false" aria-label="朗读 มัน"><span class="w-th" lang="th">มัน</span><span class="w-zh">它；这件事</span><span class="w-cy">曼</span><span class="w-rom">man</span></button><button type="button" class="w" data-say="เป็น" aria-pressed="false" aria-label="朗读 เป็น"><span class="w-th" lang="th">เป็น</span><span class="w-zh">是；成为</span><span class="w-cy">奔</span><span class="w-rom">pen</span></button><button type="button" class="w" data-say="ยังไง" aria-pressed="false" aria-label="朗读 ยังไง"><span class="w-th" lang="th">ยังไง</span><span class="w-zh">怎样（口语）</span><span class="w-cy">扬·艾（鼻音起首）</span><span class="w-rom">yang-ngai</span></button></div>
  <p class="note">💡 ยังไม่เคย… 表示“还从未…”。ได้รู้ 接在经历标记后，表示得以知道；มันเป็นยังไง 是“它是什么样、是什么感觉”的口语问法。</p>
- <div class="lyric-controls"><button type="button" data-say="เพราะเธอยังไม่เคย ได้รู้มันเป็นยังไง" aria-pressed="false" aria-label="慢读第 16 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 16 句已练顺">这句顺了</button></div>
- <details class="line-note"><summary>第 16 句笔记</summary><label for="line-16-note">我的发现</label><textarea id="line-16-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
+ <details class="line-note"><summary>慢读与笔记</summary>
+ <div class="lyric-controls"><button type="button" data-say="เพราะเธอยังไม่เคย ได้รู้มันเป็นยังไง" aria-pressed="false" aria-label="慢读第 16 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 16 句已练顺">这句顺了</button></div><label for="line-16-note">我的发现</label><textarea id="line-16-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
 </article>
 <article class="ln song-lyric-line song-sync-cue" id="line-17" data-line-id="near-17">
- <h4 class="line-head"><span class="line-number">第 17 句</span>说话的人也拿不准</h4>
- <p class="jp-line" lang="th">และฉันไม่เคยเข้าใจ ถ้ามันต้องอยู่อย่างนั้น</p>
- <p class="rom-line" lang="th-Latn">láe chǎn mâi khəəi khâo-jai thâa man tông yùu yàang nán</p>
+ <span class="no">17</span>
+ <p class="th-line jp-line" lang="th">และฉันไม่เคยเข้าใจ ถ้ามันต้องอยู่อย่างนั้น</p>
  <p class="zh-line">而我也从未明白，如果一直那样下去会怎样。</p>
  <div class="words lyric-words"><button type="button" class="w" data-say="และ" aria-pressed="false" aria-label="朗读 และ"><span class="w-th" lang="th">และ</span><span class="w-zh">和；而且</span><span class="w-cy">莱</span><span class="w-rom">láe</span></button><button type="button" class="w" data-say="ฉัน" aria-pressed="false" aria-label="朗读 ฉัน"><span class="w-th" lang="th">ฉัน</span><span class="w-zh">我</span><span class="w-cy">产</span><span class="w-rom">chǎn</span></button><button type="button" class="w" data-say="ไม่" aria-pressed="false" aria-label="朗读 ไม่"><span class="w-th" lang="th">ไม่</span><span class="w-zh">不；没有</span><span class="w-cy">迈</span><span class="w-rom">mâi</span></button><button type="button" class="w" data-say="เคย" aria-pressed="false" aria-label="朗读 เคย"><span class="w-th" lang="th">เคย</span><span class="w-zh">曾经</span><span class="w-cy">科伊（长元音）</span><span class="w-rom">khəəi</span></button><button type="button" class="w" data-say="เข้าใจ" aria-pressed="false" aria-label="朗读 เข้าใจ"><span class="w-th" lang="th">เข้าใจ</span><span class="w-zh">理解；明白</span><span class="w-cy">靠·哉</span><span class="w-rom">khâo-jai</span></button><button type="button" class="w" data-say="ถ้า" aria-pressed="false" aria-label="朗读 ถ้า"><span class="w-th" lang="th">ถ้า</span><span class="w-zh">如果</span><span class="w-cy">踏</span><span class="w-rom">thâa</span></button><button type="button" class="w" data-say="มัน" aria-pressed="false" aria-label="朗读 มัน"><span class="w-th" lang="th">มัน</span><span class="w-zh">它；这件事</span><span class="w-cy">曼</span><span class="w-rom">man</span></button><button type="button" class="w" data-say="ต้อง" aria-pressed="false" aria-label="朗读 ต้อง"><span class="w-th" lang="th">ต้อง</span><span class="w-zh">必须；得</span><span class="w-cy">冬</span><span class="w-rom">tông</span></button><button type="button" class="w" data-say="อยู่" aria-pressed="false" aria-label="朗读 อยู่"><span class="w-th" lang="th">อยู่</span><span class="w-zh">在；待着；留下</span><span class="w-cy">雨</span><span class="w-rom">yùu</span></button><button type="button" class="w" data-say="อย่าง" aria-pressed="false" aria-label="朗读 อย่าง"><span class="w-th" lang="th">อย่าง</span><span class="w-zh">样子；方式</span><span class="w-cy">样</span><span class="w-rom">yàang</span></button><button type="button" class="w" data-say="นั้น" aria-pressed="false" aria-label="朗读 นั้น"><span class="w-th" lang="th">นั้น</span><span class="w-zh">那个；那样的</span><span class="w-cy">难</span><span class="w-rom">nán</span></button></div>
  <p class="note">💡 ไม่เคยเข้าใจ 是“从未明白”。ถ้า 引出条件，ต้องอยู่ 表示得维持某种状态；อย่างนั้น 是“那样”。条件的后果留给上下文理解。</p>
- <div class="lyric-controls"><button type="button" data-say="และฉันไม่เคยเข้าใจ ถ้ามันต้องอยู่อย่างนั้น" aria-pressed="false" aria-label="慢读第 17 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 17 句已练顺">这句顺了</button></div>
- <details class="line-note"><summary>第 17 句笔记</summary><label for="line-17-note">我的发现</label><textarea id="line-17-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
+ <details class="line-note"><summary>慢读与笔记</summary>
+ <div class="lyric-controls"><button type="button" data-say="และฉันไม่เคยเข้าใจ ถ้ามันต้องอยู่อย่างนั้น" aria-pressed="false" aria-label="慢读第 17 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 17 句已练顺">这句顺了</button></div><label for="line-17-note">我的发现</label><textarea id="line-17-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
 </article>
 <article class="ln song-lyric-line song-sync-cue" id="line-18" data-line-id="near-18">
- <h4 class="line-head"><span class="line-number">第 18 句</span>把开口交谈当作条件</h4>
- <p class="jp-line" lang="th">ถ้าเราไม่คุยกันสักครั้ง วันนี้ก็คงไม่มีใครเข้าใจ</p>
- <p class="rom-line" lang="th-Latn">thâa rao mâi khui kan sàk khráng wan níi kɔ̂ɔ khong mâi mii khrai khâo-jai</p>
+ <span class="no">18</span>
+ <p class="th-line jp-line" lang="th">ถ้าเราไม่คุยกันสักครั้ง วันนี้ก็คงไม่มีใครเข้าใจ</p>
  <p class="zh-line">如果我们连一次都没聊过，今天大概也不会有人理解。</p>
  <div class="words lyric-words"><button type="button" class="w" data-say="ถ้า" aria-pressed="false" aria-label="朗读 ถ้า"><span class="w-th" lang="th">ถ้า</span><span class="w-zh">如果</span><span class="w-cy">踏</span><span class="w-rom">thâa</span></button><button type="button" class="w" data-say="เรา" aria-pressed="false" aria-label="朗读 เรา"><span class="w-th" lang="th">เรา</span><span class="w-zh">我们</span><span class="w-cy">劳</span><span class="w-rom">rao</span></button><button type="button" class="w" data-say="ไม่" aria-pressed="false" aria-label="朗读 ไม่"><span class="w-th" lang="th">ไม่</span><span class="w-zh">不；没有</span><span class="w-cy">迈</span><span class="w-rom">mâi</span></button><button type="button" class="w" data-say="คุย" aria-pressed="false" aria-label="朗读 คุย"><span class="w-th" lang="th">คุย</span><span class="w-zh">聊天；交谈</span><span class="w-cy">奎</span><span class="w-rom">khui</span></button><button type="button" class="w" data-say="กัน" aria-pressed="false" aria-label="朗读 กัน"><span class="w-th" lang="th">กัน</span><span class="w-zh">一起；相互</span><span class="w-cy">甘</span><span class="w-rom">kan</span></button><button type="button" class="w" data-say="สัก" aria-pressed="false" aria-label="朗读 สัก"><span class="w-th" lang="th">สัก</span><span class="w-zh">某个；哪怕一个</span><span class="w-cy">萨k</span><span class="w-rom">sàk</span></button><button type="button" class="w" data-say="ครั้ง" aria-pressed="false" aria-label="朗读 ครั้ง"><span class="w-th" lang="th">ครั้ง</span><span class="w-zh">次；回</span><span class="w-cy">克朗</span><span class="w-rom">khráng</span></button><button type="button" class="w" data-say="วัน" aria-pressed="false" aria-label="朗读 วัน"><span class="w-th" lang="th">วัน</span><span class="w-zh">天；日</span><span class="w-cy">万</span><span class="w-rom">wan</span></button><button type="button" class="w" data-say="นี้" aria-pressed="false" aria-label="朗读 นี้"><span class="w-th" lang="th">นี้</span><span class="w-zh">这个</span><span class="w-cy">尼</span><span class="w-rom">níi</span></button><button type="button" class="w" data-say="ก็" aria-pressed="false" aria-label="朗读 ก็"><span class="w-th" lang="th">ก็</span><span class="w-zh">就；也</span><span class="w-cy">高（长元音）</span><span class="w-rom">kɔ̂ɔ</span></button><button type="button" class="w" data-say="คง" aria-pressed="false" aria-label="朗读 คง"><span class="w-th" lang="th">คง</span><span class="w-zh">大概；想必</span><span class="w-cy">孔</span><span class="w-rom">khong</span></button><button type="button" class="w" data-say="ไม่" aria-pressed="false" aria-label="朗读 ไม่"><span class="w-th" lang="th">ไม่</span><span class="w-zh">不；没有</span><span class="w-cy">迈</span><span class="w-rom">mâi</span></button><button type="button" class="w" data-say="มี" aria-pressed="false" aria-label="朗读 มี"><span class="w-th" lang="th">มี</span><span class="w-zh">有</span><span class="w-cy">咪</span><span class="w-rom">mii</span></button><button type="button" class="w" data-say="ใคร" aria-pressed="false" aria-label="朗读 ใคร"><span class="w-th" lang="th">ใคร</span><span class="w-zh">谁；任何人</span><span class="w-cy">克赖</span><span class="w-rom">khrai</span></button><button type="button" class="w" data-say="เข้าใจ" aria-pressed="false" aria-label="朗读 เข้าใจ"><span class="w-th" lang="th">เข้าใจ</span><span class="w-zh">理解；明白</span><span class="w-cy">靠·哉</span><span class="w-rom">khâo-jai</span></button></div>
  <p class="note">💡 ถ้า… ก็คง… 是“如果…，大概就…”。สักครั้ง 强调哪怕一次；ไม่มีใคร 是“没有任何人”，这里的 ใคร 不表示提问。</p>
- <div class="lyric-controls"><button type="button" data-say="ถ้าเราไม่คุยกันสักครั้ง วันนี้ก็คงไม่มีใครเข้าใจ" aria-pressed="false" aria-label="慢读第 18 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 18 句已练顺">这句顺了</button></div>
- <details class="line-note"><summary>第 18 句笔记</summary><label for="line-18-note">我的发现</label><textarea id="line-18-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
+ <details class="line-note"><summary>慢读与笔记</summary>
+ <div class="lyric-controls"><button type="button" data-say="ถ้าเราไม่คุยกันสักครั้ง วันนี้ก็คงไม่มีใครเข้าใจ" aria-pressed="false" aria-label="慢读第 18 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 18 句已练顺">这句顺了</button></div><label for="line-18-note">我的发现</label><textarea id="line-18-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
 </article>
 <article class="ln song-lyric-line song-sync-cue" id="line-19" data-line-id="near-19">
- <h4 class="line-head"><span class="line-number">第 19 句</span>把那一天的困惑连在一起</h4>
- <p class="jp-line" lang="th">วันนั้นเธอยังไม่เคย ฉันก็ยังไม่เคย ไม่รู้มันเป็นยังไง</p>
- <p class="rom-line" lang="th-Latn">wan nán thəə yang mâi khəəi chǎn kɔ̂ɔ yang mâi khəəi mâi rúu man pen yang-ngai</p>
+ <span class="no">19</span>
+ <p class="th-line jp-line" lang="th">วันนั้นเธอยังไม่เคย ฉันก็ยังไม่เคย ไม่รู้มันเป็นยังไง</p>
  <p class="zh-line">那一天，你还未经历过，我也还未经历过；我们都不知道这是什么感觉。</p>
  <div class="words lyric-words"><button type="button" class="w" data-say="วัน" aria-pressed="false" aria-label="朗读 วัน"><span class="w-th" lang="th">วัน</span><span class="w-zh">天；日</span><span class="w-cy">万</span><span class="w-rom">wan</span></button><button type="button" class="w" data-say="นั้น" aria-pressed="false" aria-label="朗读 นั้น"><span class="w-th" lang="th">นั้น</span><span class="w-zh">那个；那样的</span><span class="w-cy">难</span><span class="w-rom">nán</span></button><button type="button" class="w" data-say="เธอ" aria-pressed="false" aria-label="朗读 เธอ"><span class="w-th" lang="th">เธอ</span><span class="w-zh">你</span><span class="w-cy">特（长元音）</span><span class="w-rom">thəə</span></button><button type="button" class="w" data-say="ยัง" aria-pressed="false" aria-label="朗读 ยัง"><span class="w-th" lang="th">ยัง</span><span class="w-zh">仍然；还</span><span class="w-cy">扬</span><span class="w-rom">yang</span></button><button type="button" class="w" data-say="ไม่" aria-pressed="false" aria-label="朗读 ไม่"><span class="w-th" lang="th">ไม่</span><span class="w-zh">不；没有</span><span class="w-cy">迈</span><span class="w-rom">mâi</span></button><button type="button" class="w" data-say="เคย" aria-pressed="false" aria-label="朗读 เคย"><span class="w-th" lang="th">เคย</span><span class="w-zh">曾经</span><span class="w-cy">科伊（长元音）</span><span class="w-rom">khəəi</span></button><button type="button" class="w" data-say="ฉัน" aria-pressed="false" aria-label="朗读 ฉัน"><span class="w-th" lang="th">ฉัน</span><span class="w-zh">我</span><span class="w-cy">产</span><span class="w-rom">chǎn</span></button><button type="button" class="w" data-say="ก็" aria-pressed="false" aria-label="朗读 ก็"><span class="w-th" lang="th">ก็</span><span class="w-zh">就；也</span><span class="w-cy">高（长元音）</span><span class="w-rom">kɔ̂ɔ</span></button><button type="button" class="w" data-say="ยัง" aria-pressed="false" aria-label="朗读 ยัง"><span class="w-th" lang="th">ยัง</span><span class="w-zh">仍然；还</span><span class="w-cy">扬</span><span class="w-rom">yang</span></button><button type="button" class="w" data-say="ไม่" aria-pressed="false" aria-label="朗读 ไม่"><span class="w-th" lang="th">ไม่</span><span class="w-zh">不；没有</span><span class="w-cy">迈</span><span class="w-rom">mâi</span></button><button type="button" class="w" data-say="เคย" aria-pressed="false" aria-label="朗读 เคย"><span class="w-th" lang="th">เคย</span><span class="w-zh">曾经</span><span class="w-cy">科伊（长元音）</span><span class="w-rom">khəəi</span></button><button type="button" class="w" data-say="ไม่" aria-pressed="false" aria-label="朗读 ไม่"><span class="w-th" lang="th">ไม่</span><span class="w-zh">不；没有</span><span class="w-cy">迈</span><span class="w-rom">mâi</span></button><button type="button" class="w" data-say="รู้" aria-pressed="false" aria-label="朗读 รู้"><span class="w-th" lang="th">รู้</span><span class="w-zh">知道；了解</span><span class="w-cy">儒（长元音）</span><span class="w-rom">rúu</span></button><button type="button" class="w" data-say="มัน" aria-pressed="false" aria-label="朗读 มัน"><span class="w-th" lang="th">มัน</span><span class="w-zh">它；这件事</span><span class="w-cy">曼</span><span class="w-rom">man</span></button><button type="button" class="w" data-say="เป็น" aria-pressed="false" aria-label="朗读 เป็น"><span class="w-th" lang="th">เป็น</span><span class="w-zh">是；成为</span><span class="w-cy">奔</span><span class="w-rom">pen</span></button><button type="button" class="w" data-say="ยังไง" aria-pressed="false" aria-label="朗读 ยังไง"><span class="w-th" lang="th">ยังไง</span><span class="w-zh">怎样（口语）</span><span class="w-cy">扬·艾（鼻音起首）</span><span class="w-rom">yang-ngai</span></button></div>
  <p class="note">💡 วันนั้น 是“那一天”。两个人的“没经历过”并列，ก็ 在 ฉันก็… 中表示“我也…”。最后的 ไม่รู้มันเป็นยังไง 把困惑收拢在同一句。</p>
- <div class="lyric-controls"><button type="button" data-say="วันนั้นเธอยังไม่เคย ฉันก็ยังไม่เคย ไม่รู้มันเป็นยังไง" aria-pressed="false" aria-label="慢读第 19 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 19 句已练顺">这句顺了</button></div>
- <details class="line-note"><summary>第 19 句笔记</summary><label for="line-19-note">我的发现</label><textarea id="line-19-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
+ <details class="line-note"><summary>慢读与笔记</summary>
+ <div class="lyric-controls"><button type="button" data-say="วันนั้นเธอยังไม่เคย ฉันก็ยังไม่เคย ไม่รู้มันเป็นยังไง" aria-pressed="false" aria-label="慢读第 19 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 19 句已练顺">这句顺了</button></div><label for="line-19-note">我的发现</label><textarea id="line-19-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
 </article>
 <article class="ln song-lyric-line song-sync-cue" id="line-20" data-line-id="near-20">
- <h4 class="line-head"><span class="line-number">第 20 句</span>从问对象转到问原因</h4>
- <p class="jp-line" lang="th">จะหยุดตัวเองเพื่อใคร เพื่อใคร หยุดตัวเองทำไม</p>
- <p class="rom-line" lang="th-Latn">jà yùt tua-eeng phûea khrai phûea khrai yùt tua-eeng tham-mai</p>
+ <span class="no">20</span>
+ <p class="th-line jp-line" lang="th">จะหยุดตัวเองเพื่อใคร เพื่อใคร หยุดตัวเองทำไม</p>
  <p class="zh-line">要为了谁让自己停下来？为了谁？为什么要停下自己？</p>
  <div class="words lyric-words"><button type="button" class="w" data-say="จะ" aria-pressed="false" aria-label="朗读 จะ"><span class="w-th" lang="th">จะ</span><span class="w-zh">会；将；要</span><span class="w-cy">假</span><span class="w-rom">jà</span></button><button type="button" class="w" data-say="หยุด" aria-pressed="false" aria-label="朗读 หยุด"><span class="w-th" lang="th">หยุด</span><span class="w-zh">停止；停下</span><span class="w-cy">玉t</span><span class="w-rom">yùt</span></button><button type="button" class="w" data-say="ตัวเอง" aria-pressed="false" aria-label="朗读 ตัวเอง"><span class="w-th" lang="th">ตัวเอง</span><span class="w-zh">自己</span><span class="w-cy">多·英</span><span class="w-rom">tua-eeng</span></button><button type="button" class="w" data-say="เพื่อ" aria-pressed="false" aria-label="朗读 เพื่อ"><span class="w-th" lang="th">เพื่อ</span><span class="w-zh">为了</span><span class="w-cy">颇（长元音）</span><span class="w-rom">phûea</span></button><button type="button" class="w" data-say="ใคร" aria-pressed="false" aria-label="朗读 ใคร"><span class="w-th" lang="th">ใคร</span><span class="w-zh">谁；任何人</span><span class="w-cy">克赖</span><span class="w-rom">khrai</span></button><button type="button" class="w" data-say="เพื่อ" aria-pressed="false" aria-label="朗读 เพื่อ"><span class="w-th" lang="th">เพื่อ</span><span class="w-zh">为了</span><span class="w-cy">颇（长元音）</span><span class="w-rom">phûea</span></button><button type="button" class="w" data-say="ใคร" aria-pressed="false" aria-label="朗读 ใคร"><span class="w-th" lang="th">ใคร</span><span class="w-zh">谁；任何人</span><span class="w-cy">克赖</span><span class="w-rom">khrai</span></button><button type="button" class="w" data-say="หยุด" aria-pressed="false" aria-label="朗读 หยุด"><span class="w-th" lang="th">หยุด</span><span class="w-zh">停止；停下</span><span class="w-cy">玉t</span><span class="w-rom">yùt</span></button><button type="button" class="w" data-say="ตัวเอง" aria-pressed="false" aria-label="朗读 ตัวเอง"><span class="w-th" lang="th">ตัวเอง</span><span class="w-zh">自己</span><span class="w-cy">多·英</span><span class="w-rom">tua-eeng</span></button><button type="button" class="w" data-say="ทำไม" aria-pressed="false" aria-label="朗读 ทำไม"><span class="w-th" lang="th">ทำไม</span><span class="w-zh">为什么</span><span class="w-cy">探姆·迈</span><span class="w-rom">tham-mai</span></button></div>
  <p class="note">💡 同一句先两次问 เพื่อใคร“为了谁”，再改问 ทำไม“为什么”。按原稿保留重复与停顿，不补入其他回应歌词。</p>
- <div class="lyric-controls"><button type="button" data-say="จะหยุดตัวเองเพื่อใคร เพื่อใคร หยุดตัวเองทำไม" aria-pressed="false" aria-label="慢读第 20 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 20 句已练顺">这句顺了</button></div>
- <details class="line-note"><summary>第 20 句笔记</summary><label for="line-20-note">我的发现</label><textarea id="line-20-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
+ <details class="line-note"><summary>慢读与笔记</summary>
+ <div class="lyric-controls"><button type="button" data-say="จะหยุดตัวเองเพื่อใคร เพื่อใคร หยุดตัวเองทำไม" aria-pressed="false" aria-label="慢读第 20 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 20 句已练顺">这句顺了</button></div><label for="line-20-note">我的发现</label><textarea id="line-20-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
 </article></section>
 <section class="song-section" id="section-5" aria-labelledby="section-5-title"><h3 class="sec" id="section-5-title">桥段 · 留还是走</h3><article class="ln song-lyric-line song-sync-cue" id="line-21" data-line-id="near-21">
- <h4 class="line-head"><span class="line-number">第 21 句</span>把选择唱成两条路</h4>
- <p class="jp-line" lang="th">ทางเดินมีสองทาง เราคงต้องตัดสินใจ</p>
- <p class="rom-line" lang="th-Latn">thaang-dəən mii sǒɔng thaang rao khong tông tàt-sǐn-jai</p>
+ <span class="no">21</span>
+ <p class="th-line jp-line" lang="th">ทางเดินมีสองทาง เราคงต้องตัดสินใจ</p>
  <p class="zh-line">路有两条，我们大概得做出决定。</p>
  <div class="words lyric-words"><button type="button" class="w" data-say="ทางเดิน" aria-pressed="false" aria-label="朗读 ทางเดิน"><span class="w-th" lang="th">ทางเดิน</span><span class="w-zh">道路；通道</span><span class="w-cy">汤·登</span><span class="w-rom">thaang-dəən</span></button><button type="button" class="w" data-say="มี" aria-pressed="false" aria-label="朗读 มี"><span class="w-th" lang="th">มี</span><span class="w-zh">有</span><span class="w-cy">咪</span><span class="w-rom">mii</span></button><button type="button" class="w" data-say="สอง" aria-pressed="false" aria-label="朗读 สอง"><span class="w-th" lang="th">สอง</span><span class="w-zh">二；两</span><span class="w-cy">松</span><span class="w-rom">sǒɔng</span></button><button type="button" class="w" data-say="ทาง" aria-pressed="false" aria-label="朗读 ทาง"><span class="w-th" lang="th">ทาง</span><span class="w-zh">路；方向</span><span class="w-cy">汤</span><span class="w-rom">thaang</span></button><button type="button" class="w" data-say="เรา" aria-pressed="false" aria-label="朗读 เรา"><span class="w-th" lang="th">เรา</span><span class="w-zh">我们</span><span class="w-cy">劳</span><span class="w-rom">rao</span></button><button type="button" class="w" data-say="คง" aria-pressed="false" aria-label="朗读 คง"><span class="w-th" lang="th">คง</span><span class="w-zh">大概；想必</span><span class="w-cy">孔</span><span class="w-rom">khong</span></button><button type="button" class="w" data-say="ต้อง" aria-pressed="false" aria-label="朗读 ต้อง"><span class="w-th" lang="th">ต้อง</span><span class="w-zh">必须；得</span><span class="w-cy">冬</span><span class="w-rom">tông</span></button><button type="button" class="w" data-say="ตัดสินใจ" aria-pressed="false" aria-label="朗读 ตัดสินใจ"><span class="w-th" lang="th">ตัดสินใจ</span><span class="w-zh">决定；下定决心</span><span class="w-cy">达t·信·哉</span><span class="w-rom">tàt-sǐn-jai</span></button></div>
  <p class="note">💡 ทางเดิน 是“道路”，数量表达 สองทาง 是“两条路”，第二个 ทาง 也承担道路计数的作用。คงต้อง… 表示“想必得…、大概必须…”。</p>
- <div class="lyric-controls"><button type="button" data-say="ทางเดินมีสองทาง เราคงต้องตัดสินใจ" aria-pressed="false" aria-label="慢读第 21 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 21 句已练顺">这句顺了</button></div>
- <details class="line-note"><summary>第 21 句笔记</summary><label for="line-21-note">我的发现</label><textarea id="line-21-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
+ <details class="line-note"><summary>慢读与笔记</summary>
+ <div class="lyric-controls"><button type="button" data-say="ทางเดินมีสองทาง เราคงต้องตัดสินใจ" aria-pressed="false" aria-label="慢读第 21 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 21 句已练顺">这句顺了</button></div><label for="line-21-note">我的发现</label><textarea id="line-21-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
 </article>
 <article class="ln song-lyric-line song-sync-cue" id="line-22" data-line-id="near-22">
- <h4 class="line-head"><span class="line-number">第 22 句</span>摆出留与走两个选项</h4>
- <p class="jp-line" lang="th">เราจะไปทางไหนกันดี จะอยู่หรือไป</p>
- <p class="rom-line" lang="th-Latn">rao jà pai thaang nǎi kan dii jà yùu rʉ̌ʉ pai</p>
+ <span class="no">22</span>
+ <p class="th-line jp-line" lang="th">เราจะไปทางไหนกันดี จะอยู่หรือไป</p>
  <p class="zh-line">我们往哪边走才好？要留下，还是离开？</p>
  <div class="words lyric-words"><button type="button" class="w" data-say="เรา" aria-pressed="false" aria-label="朗读 เรา"><span class="w-th" lang="th">เรา</span><span class="w-zh">我们</span><span class="w-cy">劳</span><span class="w-rom">rao</span></button><button type="button" class="w" data-say="จะ" aria-pressed="false" aria-label="朗读 จะ"><span class="w-th" lang="th">จะ</span><span class="w-zh">会；将；要</span><span class="w-cy">假</span><span class="w-rom">jà</span></button><button type="button" class="w" data-say="ไป" aria-pressed="false" aria-label="朗读 ไป"><span class="w-th" lang="th">ไป</span><span class="w-zh">去；离开</span><span class="w-cy">百</span><span class="w-rom">pai</span></button><button type="button" class="w" data-say="ทาง" aria-pressed="false" aria-label="朗读 ทาง"><span class="w-th" lang="th">ทาง</span><span class="w-zh">路；方向</span><span class="w-cy">汤</span><span class="w-rom">thaang</span></button><button type="button" class="w" data-say="ไหน" aria-pressed="false" aria-label="朗读 ไหน"><span class="w-th" lang="th">ไหน</span><span class="w-zh">哪；哪里</span><span class="w-cy">奶</span><span class="w-rom">nǎi</span></button><button type="button" class="w" data-say="กัน" aria-pressed="false" aria-label="朗读 กัน"><span class="w-th" lang="th">กัน</span><span class="w-zh">一起；相互</span><span class="w-cy">甘</span><span class="w-rom">kan</span></button><button type="button" class="w" data-say="ดี" aria-pressed="false" aria-label="朗读 ดี"><span class="w-th" lang="th">ดี</span><span class="w-zh">好；用来征询意见</span><span class="w-cy">迪</span><span class="w-rom">dii</span></button><button type="button" class="w" data-say="จะ" aria-pressed="false" aria-label="朗读 จะ"><span class="w-th" lang="th">จะ</span><span class="w-zh">会；将；要</span><span class="w-cy">假</span><span class="w-rom">jà</span></button><button type="button" class="w" data-say="อยู่" aria-pressed="false" aria-label="朗读 อยู่"><span class="w-th" lang="th">อยู่</span><span class="w-zh">在；待着；留下</span><span class="w-cy">雨</span><span class="w-rom">yùu</span></button><button type="button" class="w" data-say="หรือ" aria-pressed="false" aria-label="朗读 หรือ"><span class="w-th" lang="th">หรือ</span><span class="w-zh">或者；还是</span><span class="w-cy">如（长元音）</span><span class="w-rom">rʉ̌ʉ</span></button><button type="button" class="w" data-say="ไป" aria-pressed="false" aria-label="朗读 ไป"><span class="w-th" lang="th">ไป</span><span class="w-zh">去；离开</span><span class="w-cy">百</span><span class="w-rom">pai</span></button></div>
  <p class="note">💡 เราจะไปทางไหนกันดี 用 ไหน 问方向，กัน 把问题交给两个人，ดี 放在问句末尾表示“怎样才好”。หรือ 连接“留下”和“离开”两个选项。</p>
- <div class="lyric-controls"><button type="button" data-say="เราจะไปทางไหนกันดี จะอยู่หรือไป" aria-pressed="false" aria-label="慢读第 22 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 22 句已练顺">这句顺了</button></div>
- <details class="line-note"><summary>第 22 句笔记</summary><label for="line-22-note">我的发现</label><textarea id="line-22-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
+ <details class="line-note"><summary>慢读与笔记</summary>
+ <div class="lyric-controls"><button type="button" data-say="เราจะไปทางไหนกันดี จะอยู่หรือไป" aria-pressed="false" aria-label="慢读第 22 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 22 句已练顺">这句顺了</button></div><label for="line-22-note">我的发现</label><textarea id="line-22-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
 </article></section>
 <section class="sec-chorus" id="section-6" aria-labelledby="section-6-title"><h3 class="sec" id="section-6-title">副歌 ③ · 再次试探</h3><article class="ln song-lyric-line song-sync-cue" id="line-23" data-line-id="near-23">
- <h4 class="line-head"><span class="line-number">第 23 句</span>第一次推测，偶然碰面</h4>
- <p class="jp-line" lang="th">อาจเป็นเพราะว่าเธอบังเอิญได้เจอฉัน</p>
- <p class="rom-line" lang="th-Latn">àat pen phráw wâa thəə bang-əən dâi jəə chǎn</p>
+ <span class="no">23</span>
+ <p class="th-line jp-line" lang="th">อาจเป็นเพราะว่าเธอบังเอิญได้เจอฉัน</p>
  <p class="zh-line">也许是因为，你碰巧遇见了我。</p>
  <div class="words lyric-words"><button type="button" class="w" data-say="อาจ" aria-pressed="false" aria-label="朗读 อาจ"><span class="w-th" lang="th">อาจ</span><span class="w-zh">也许；可能</span><span class="w-cy">阿t</span><span class="w-rom">àat</span></button><button type="button" class="w" data-say="เป็น" aria-pressed="false" aria-label="朗读 เป็น"><span class="w-th" lang="th">เป็น</span><span class="w-zh">是；成为</span><span class="w-cy">奔</span><span class="w-rom">pen</span></button><button type="button" class="w" data-say="เพราะ" aria-pressed="false" aria-label="朗读 เพราะ"><span class="w-th" lang="th">เพราะ</span><span class="w-zh">因为</span><span class="w-cy">坡</span><span class="w-rom">phráw</span></button><button type="button" class="w" data-say="ว่า" aria-pressed="false" aria-label="朗读 ว่า"><span class="w-th" lang="th">ว่า</span><span class="w-zh">引出所说的内容</span><span class="w-cy">哇</span><span class="w-rom">wâa</span></button><button type="button" class="w" data-say="เธอ" aria-pressed="false" aria-label="朗读 เธอ"><span class="w-th" lang="th">เธอ</span><span class="w-zh">你</span><span class="w-cy">特（长元音）</span><span class="w-rom">thəə</span></button><button type="button" class="w" data-say="บังเอิญ" aria-pressed="false" aria-label="朗读 บังเอิญ"><span class="w-th" lang="th">บังเอิญ</span><span class="w-zh">偶然；碰巧</span><span class="w-cy">邦·恩（长元音）</span><span class="w-rom">bang-əən</span></button><button type="button" class="w" data-say="ได้" aria-pressed="false" aria-label="朗读 ได้"><span class="w-th" lang="th">ได้</span><span class="w-zh">得以；已经</span><span class="w-cy">代</span><span class="w-rom">dâi</span></button><button type="button" class="w" data-say="เจอ" aria-pressed="false" aria-label="朗读 เจอ"><span class="w-th" lang="th">เจอ</span><span class="w-zh">遇见</span><span class="w-cy">哲（长元音）</span><span class="w-rom">jəə</span></button><button type="button" class="w" data-say="ฉัน" aria-pressed="false" aria-label="朗读 ฉัน"><span class="w-th" lang="th">ฉัน</span><span class="w-zh">我</span><span class="w-cy">产</span><span class="w-rom">chǎn</span></button></div>
  <p class="note">💡 อาจเป็นเพราะว่า… 是“也许是因为…”。บังเอิญ 表示偶然，ได้ 放在 เจอ 前，凸显已经发生的相遇。</p>
- <div class="lyric-controls"><button type="button" data-say="อาจเป็นเพราะว่าเธอบังเอิญได้เจอฉัน" aria-pressed="false" aria-label="慢读第 23 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 23 句已练顺">这句顺了</button></div>
- <details class="line-note"><summary>第 23 句笔记</summary><label for="line-23-note">我的发现</label><textarea id="line-23-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
+ <details class="line-note"><summary>慢读与笔记</summary>
+ <div class="lyric-controls"><button type="button" data-say="อาจเป็นเพราะว่าเธอบังเอิญได้เจอฉัน" aria-pressed="false" aria-label="慢读第 23 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 23 句已练顺">这句顺了</button></div><label for="line-23-note">我的发现</label><textarea id="line-23-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
 </article>
 <article class="ln song-lyric-line song-sync-cue" id="line-24" data-line-id="near-24">
- <h4 class="line-head"><span class="line-number">第 24 句</span>第二次推测，恰好相处</h4>
- <p class="jp-line" lang="th">อาจเป็นเพราะว่าเราบังเอิญอยู่ด้วยกัน</p>
- <p class="rom-line" lang="th-Latn">àat pen phráw wâa rao bang-əən yùu dûai kan</p>
+ <span class="no">24</span>
+ <p class="th-line jp-line" lang="th">อาจเป็นเพราะว่าเราบังเอิญอยู่ด้วยกัน</p>
  <p class="zh-line">也许是因为，我们恰好待在一起。</p>
  <div class="words lyric-words"><button type="button" class="w" data-say="อาจ" aria-pressed="false" aria-label="朗读 อาจ"><span class="w-th" lang="th">อาจ</span><span class="w-zh">也许；可能</span><span class="w-cy">阿t</span><span class="w-rom">àat</span></button><button type="button" class="w" data-say="เป็น" aria-pressed="false" aria-label="朗读 เป็น"><span class="w-th" lang="th">เป็น</span><span class="w-zh">是；成为</span><span class="w-cy">奔</span><span class="w-rom">pen</span></button><button type="button" class="w" data-say="เพราะ" aria-pressed="false" aria-label="朗读 เพราะ"><span class="w-th" lang="th">เพราะ</span><span class="w-zh">因为</span><span class="w-cy">坡</span><span class="w-rom">phráw</span></button><button type="button" class="w" data-say="ว่า" aria-pressed="false" aria-label="朗读 ว่า"><span class="w-th" lang="th">ว่า</span><span class="w-zh">引出所说的内容</span><span class="w-cy">哇</span><span class="w-rom">wâa</span></button><button type="button" class="w" data-say="เรา" aria-pressed="false" aria-label="朗读 เรา"><span class="w-th" lang="th">เรา</span><span class="w-zh">我们</span><span class="w-cy">劳</span><span class="w-rom">rao</span></button><button type="button" class="w" data-say="บังเอิญ" aria-pressed="false" aria-label="朗读 บังเอิญ"><span class="w-th" lang="th">บังเอิญ</span><span class="w-zh">偶然；碰巧</span><span class="w-cy">邦·恩（长元音）</span><span class="w-rom">bang-əən</span></button><button type="button" class="w" data-say="อยู่" aria-pressed="false" aria-label="朗读 อยู่"><span class="w-th" lang="th">อยู่</span><span class="w-zh">在；待着；留下</span><span class="w-cy">雨</span><span class="w-rom">yùu</span></button><button type="button" class="w" data-say="ด้วย" aria-pressed="false" aria-label="朗读 ด้วย"><span class="w-th" lang="th">ด้วย</span><span class="w-zh">和；一同</span><span class="w-cy">对</span><span class="w-rom">dûai</span></button><button type="button" class="w" data-say="กัน" aria-pressed="false" aria-label="朗读 กัน"><span class="w-th" lang="th">กัน</span><span class="w-zh">一起；相互</span><span class="w-cy">甘</span><span class="w-rom">kan</span></button></div>
  <p class="note">💡 复用上一句的推测框架，把相遇换成相处。อยู่ด้วยกัน 是“待在一起”；卡片将 ด้วย“和、一同”与 กัน“一起”分开，理解时连起来看。</p>
- <div class="lyric-controls"><button type="button" data-say="อาจเป็นเพราะว่าเราบังเอิญอยู่ด้วยกัน" aria-pressed="false" aria-label="慢读第 24 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 24 句已练顺">这句顺了</button></div>
- <details class="line-note"><summary>第 24 句笔记</summary><label for="line-24-note">我的发现</label><textarea id="line-24-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
+ <details class="line-note"><summary>慢读与笔记</summary>
+ <div class="lyric-controls"><button type="button" data-say="อาจเป็นเพราะว่าเราบังเอิญอยู่ด้วยกัน" aria-pressed="false" aria-label="慢读第 24 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 24 句已练顺">这句顺了</button></div><label for="line-24-note">我的发现</label><textarea id="line-24-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
 </article>
 <article class="ln song-lyric-line song-sync-cue" id="line-25" data-line-id="near-25">
- <h4 class="line-head"><span class="line-number">第 25 句</span>从未经历过的感觉</h4>
- <p class="jp-line" lang="th">เพราะเธอยังไม่เคย ได้รู้มันเป็นยังไง</p>
- <p class="rom-line" lang="th-Latn">phráw thəə yang mâi khəəi dâi rúu man pen yang-ngai</p>
+ <span class="no">25</span>
+ <p class="th-line jp-line" lang="th">เพราะเธอยังไม่เคย ได้รู้มันเป็นยังไง</p>
  <p class="zh-line">因为你还从未知道过，这究竟是什么感觉。</p>
  <div class="words lyric-words"><button type="button" class="w" data-say="เพราะ" aria-pressed="false" aria-label="朗读 เพราะ"><span class="w-th" lang="th">เพราะ</span><span class="w-zh">因为</span><span class="w-cy">坡</span><span class="w-rom">phráw</span></button><button type="button" class="w" data-say="เธอ" aria-pressed="false" aria-label="朗读 เธอ"><span class="w-th" lang="th">เธอ</span><span class="w-zh">你</span><span class="w-cy">特（长元音）</span><span class="w-rom">thəə</span></button><button type="button" class="w" data-say="ยัง" aria-pressed="false" aria-label="朗读 ยัง"><span class="w-th" lang="th">ยัง</span><span class="w-zh">仍然；还</span><span class="w-cy">扬</span><span class="w-rom">yang</span></button><button type="button" class="w" data-say="ไม่" aria-pressed="false" aria-label="朗读 ไม่"><span class="w-th" lang="th">ไม่</span><span class="w-zh">不；没有</span><span class="w-cy">迈</span><span class="w-rom">mâi</span></button><button type="button" class="w" data-say="เคย" aria-pressed="false" aria-label="朗读 เคย"><span class="w-th" lang="th">เคย</span><span class="w-zh">曾经</span><span class="w-cy">科伊（长元音）</span><span class="w-rom">khəəi</span></button><button type="button" class="w" data-say="ได้" aria-pressed="false" aria-label="朗读 ได้"><span class="w-th" lang="th">ได้</span><span class="w-zh">得以；已经</span><span class="w-cy">代</span><span class="w-rom">dâi</span></button><button type="button" class="w" data-say="รู้" aria-pressed="false" aria-label="朗读 รู้"><span class="w-th" lang="th">รู้</span><span class="w-zh">知道；了解</span><span class="w-cy">儒（长元音）</span><span class="w-rom">rúu</span></button><button type="button" class="w" data-say="มัน" aria-pressed="false" aria-label="朗读 มัน"><span class="w-th" lang="th">มัน</span><span class="w-zh">它；这件事</span><span class="w-cy">曼</span><span class="w-rom">man</span></button><button type="button" class="w" data-say="เป็น" aria-pressed="false" aria-label="朗读 เป็น"><span class="w-th" lang="th">เป็น</span><span class="w-zh">是；成为</span><span class="w-cy">奔</span><span class="w-rom">pen</span></button><button type="button" class="w" data-say="ยังไง" aria-pressed="false" aria-label="朗读 ยังไง"><span class="w-th" lang="th">ยังไง</span><span class="w-zh">怎样（口语）</span><span class="w-cy">扬·艾（鼻音起首）</span><span class="w-rom">yang-ngai</span></button></div>
  <p class="note">💡 ยังไม่เคย… 表示“还从未…”。ได้รู้ 接在经历标记后，表示得以知道；มันเป็นยังไง 是“它是什么样、是什么感觉”的口语问法。</p>
- <div class="lyric-controls"><button type="button" data-say="เพราะเธอยังไม่เคย ได้รู้มันเป็นยังไง" aria-pressed="false" aria-label="慢读第 25 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 25 句已练顺">这句顺了</button></div>
- <details class="line-note"><summary>第 25 句笔记</summary><label for="line-25-note">我的发现</label><textarea id="line-25-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
+ <details class="line-note"><summary>慢读与笔记</summary>
+ <div class="lyric-controls"><button type="button" data-say="เพราะเธอยังไม่เคย ได้รู้มันเป็นยังไง" aria-pressed="false" aria-label="慢读第 25 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 25 句已练顺">这句顺了</button></div><label for="line-25-note">我的发现</label><textarea id="line-25-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
 </article>
 <article class="ln song-lyric-line song-sync-cue" id="line-26" data-line-id="near-26">
- <h4 class="line-head"><span class="line-number">第 26 句</span>说话的人也拿不准</h4>
- <p class="jp-line" lang="th">และฉันไม่เคยเข้าใจ ถ้ามันต้องอยู่อย่างนั้น</p>
- <p class="rom-line" lang="th-Latn">láe chǎn mâi khəəi khâo-jai thâa man tông yùu yàang nán</p>
+ <span class="no">26</span>
+ <p class="th-line jp-line" lang="th">และฉันไม่เคยเข้าใจ ถ้ามันต้องอยู่อย่างนั้น</p>
  <p class="zh-line">而我也从未明白，如果一直那样下去会怎样。</p>
  <div class="words lyric-words"><button type="button" class="w" data-say="และ" aria-pressed="false" aria-label="朗读 และ"><span class="w-th" lang="th">และ</span><span class="w-zh">和；而且</span><span class="w-cy">莱</span><span class="w-rom">láe</span></button><button type="button" class="w" data-say="ฉัน" aria-pressed="false" aria-label="朗读 ฉัน"><span class="w-th" lang="th">ฉัน</span><span class="w-zh">我</span><span class="w-cy">产</span><span class="w-rom">chǎn</span></button><button type="button" class="w" data-say="ไม่" aria-pressed="false" aria-label="朗读 ไม่"><span class="w-th" lang="th">ไม่</span><span class="w-zh">不；没有</span><span class="w-cy">迈</span><span class="w-rom">mâi</span></button><button type="button" class="w" data-say="เคย" aria-pressed="false" aria-label="朗读 เคย"><span class="w-th" lang="th">เคย</span><span class="w-zh">曾经</span><span class="w-cy">科伊（长元音）</span><span class="w-rom">khəəi</span></button><button type="button" class="w" data-say="เข้าใจ" aria-pressed="false" aria-label="朗读 เข้าใจ"><span class="w-th" lang="th">เข้าใจ</span><span class="w-zh">理解；明白</span><span class="w-cy">靠·哉</span><span class="w-rom">khâo-jai</span></button><button type="button" class="w" data-say="ถ้า" aria-pressed="false" aria-label="朗读 ถ้า"><span class="w-th" lang="th">ถ้า</span><span class="w-zh">如果</span><span class="w-cy">踏</span><span class="w-rom">thâa</span></button><button type="button" class="w" data-say="มัน" aria-pressed="false" aria-label="朗读 มัน"><span class="w-th" lang="th">มัน</span><span class="w-zh">它；这件事</span><span class="w-cy">曼</span><span class="w-rom">man</span></button><button type="button" class="w" data-say="ต้อง" aria-pressed="false" aria-label="朗读 ต้อง"><span class="w-th" lang="th">ต้อง</span><span class="w-zh">必须；得</span><span class="w-cy">冬</span><span class="w-rom">tông</span></button><button type="button" class="w" data-say="อยู่" aria-pressed="false" aria-label="朗读 อยู่"><span class="w-th" lang="th">อยู่</span><span class="w-zh">在；待着；留下</span><span class="w-cy">雨</span><span class="w-rom">yùu</span></button><button type="button" class="w" data-say="อย่าง" aria-pressed="false" aria-label="朗读 อย่าง"><span class="w-th" lang="th">อย่าง</span><span class="w-zh">样子；方式</span><span class="w-cy">样</span><span class="w-rom">yàang</span></button><button type="button" class="w" data-say="นั้น" aria-pressed="false" aria-label="朗读 นั้น"><span class="w-th" lang="th">นั้น</span><span class="w-zh">那个；那样的</span><span class="w-cy">难</span><span class="w-rom">nán</span></button></div>
  <p class="note">💡 ไม่เคยเข้าใจ 是“从未明白”。ถ้า 引出条件，ต้องอยู่ 表示得维持某种状态；อย่างนั้น 是“那样”。条件的后果留给上下文理解。</p>
- <div class="lyric-controls"><button type="button" data-say="และฉันไม่เคยเข้าใจ ถ้ามันต้องอยู่อย่างนั้น" aria-pressed="false" aria-label="慢读第 26 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 26 句已练顺">这句顺了</button></div>
- <details class="line-note"><summary>第 26 句笔记</summary><label for="line-26-note">我的发现</label><textarea id="line-26-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
+ <details class="line-note"><summary>慢读与笔记</summary>
+ <div class="lyric-controls"><button type="button" data-say="และฉันไม่เคยเข้าใจ ถ้ามันต้องอยู่อย่างนั้น" aria-pressed="false" aria-label="慢读第 26 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 26 句已练顺">这句顺了</button></div><label for="line-26-note">我的发现</label><textarea id="line-26-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
 </article>
 <article class="ln song-lyric-line song-sync-cue" id="line-27" data-line-id="near-27">
- <h4 class="line-head"><span class="line-number">第 27 句</span>把开口交谈当作条件</h4>
- <p class="jp-line" lang="th">ถ้าเราไม่คุยกันสักครั้ง วันนี้ก็คงไม่มีใครเข้าใจ</p>
- <p class="rom-line" lang="th-Latn">thâa rao mâi khui kan sàk khráng wan níi kɔ̂ɔ khong mâi mii khrai khâo-jai</p>
+ <span class="no">27</span>
+ <p class="th-line jp-line" lang="th">ถ้าเราไม่คุยกันสักครั้ง วันนี้ก็คงไม่มีใครเข้าใจ</p>
  <p class="zh-line">如果我们连一次都没聊过，今天大概也不会有人理解。</p>
  <div class="words lyric-words"><button type="button" class="w" data-say="ถ้า" aria-pressed="false" aria-label="朗读 ถ้า"><span class="w-th" lang="th">ถ้า</span><span class="w-zh">如果</span><span class="w-cy">踏</span><span class="w-rom">thâa</span></button><button type="button" class="w" data-say="เรา" aria-pressed="false" aria-label="朗读 เรา"><span class="w-th" lang="th">เรา</span><span class="w-zh">我们</span><span class="w-cy">劳</span><span class="w-rom">rao</span></button><button type="button" class="w" data-say="ไม่" aria-pressed="false" aria-label="朗读 ไม่"><span class="w-th" lang="th">ไม่</span><span class="w-zh">不；没有</span><span class="w-cy">迈</span><span class="w-rom">mâi</span></button><button type="button" class="w" data-say="คุย" aria-pressed="false" aria-label="朗读 คุย"><span class="w-th" lang="th">คุย</span><span class="w-zh">聊天；交谈</span><span class="w-cy">奎</span><span class="w-rom">khui</span></button><button type="button" class="w" data-say="กัน" aria-pressed="false" aria-label="朗读 กัน"><span class="w-th" lang="th">กัน</span><span class="w-zh">一起；相互</span><span class="w-cy">甘</span><span class="w-rom">kan</span></button><button type="button" class="w" data-say="สัก" aria-pressed="false" aria-label="朗读 สัก"><span class="w-th" lang="th">สัก</span><span class="w-zh">某个；哪怕一个</span><span class="w-cy">萨k</span><span class="w-rom">sàk</span></button><button type="button" class="w" data-say="ครั้ง" aria-pressed="false" aria-label="朗读 ครั้ง"><span class="w-th" lang="th">ครั้ง</span><span class="w-zh">次；回</span><span class="w-cy">克朗</span><span class="w-rom">khráng</span></button><button type="button" class="w" data-say="วัน" aria-pressed="false" aria-label="朗读 วัน"><span class="w-th" lang="th">วัน</span><span class="w-zh">天；日</span><span class="w-cy">万</span><span class="w-rom">wan</span></button><button type="button" class="w" data-say="นี้" aria-pressed="false" aria-label="朗读 นี้"><span class="w-th" lang="th">นี้</span><span class="w-zh">这个</span><span class="w-cy">尼</span><span class="w-rom">níi</span></button><button type="button" class="w" data-say="ก็" aria-pressed="false" aria-label="朗读 ก็"><span class="w-th" lang="th">ก็</span><span class="w-zh">就；也</span><span class="w-cy">高（长元音）</span><span class="w-rom">kɔ̂ɔ</span></button><button type="button" class="w" data-say="คง" aria-pressed="false" aria-label="朗读 คง"><span class="w-th" lang="th">คง</span><span class="w-zh">大概；想必</span><span class="w-cy">孔</span><span class="w-rom">khong</span></button><button type="button" class="w" data-say="ไม่" aria-pressed="false" aria-label="朗读 ไม่"><span class="w-th" lang="th">ไม่</span><span class="w-zh">不；没有</span><span class="w-cy">迈</span><span class="w-rom">mâi</span></button><button type="button" class="w" data-say="มี" aria-pressed="false" aria-label="朗读 มี"><span class="w-th" lang="th">มี</span><span class="w-zh">有</span><span class="w-cy">咪</span><span class="w-rom">mii</span></button><button type="button" class="w" data-say="ใคร" aria-pressed="false" aria-label="朗读 ใคร"><span class="w-th" lang="th">ใคร</span><span class="w-zh">谁；任何人</span><span class="w-cy">克赖</span><span class="w-rom">khrai</span></button><button type="button" class="w" data-say="เข้าใจ" aria-pressed="false" aria-label="朗读 เข้าใจ"><span class="w-th" lang="th">เข้าใจ</span><span class="w-zh">理解；明白</span><span class="w-cy">靠·哉</span><span class="w-rom">khâo-jai</span></button></div>
  <p class="note">💡 ถ้า… ก็คง… 是“如果…，大概就…”。สักครั้ง 强调哪怕一次；ไม่มีใคร 是“没有任何人”，这里的 ใคร 不表示提问。</p>
- <div class="lyric-controls"><button type="button" data-say="ถ้าเราไม่คุยกันสักครั้ง วันนี้ก็คงไม่มีใครเข้าใจ" aria-pressed="false" aria-label="慢读第 27 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 27 句已练顺">这句顺了</button></div>
- <details class="line-note"><summary>第 27 句笔记</summary><label for="line-27-note">我的发现</label><textarea id="line-27-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
+ <details class="line-note"><summary>慢读与笔记</summary>
+ <div class="lyric-controls"><button type="button" data-say="ถ้าเราไม่คุยกันสักครั้ง วันนี้ก็คงไม่มีใครเข้าใจ" aria-pressed="false" aria-label="慢读第 27 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 27 句已练顺">这句顺了</button></div><label for="line-27-note">我的发现</label><textarea id="line-27-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
 </article>
 <article class="ln song-lyric-line song-sync-cue" id="line-28" data-line-id="near-28">
- <h4 class="line-head"><span class="line-number">第 28 句</span>把那一天的困惑连在一起</h4>
- <p class="jp-line" lang="th">วันนั้นเธอยังไม่เคย ฉันก็ยังไม่เคย ไม่รู้มันเป็นยังไง</p>
- <p class="rom-line" lang="th-Latn">wan nán thəə yang mâi khəəi chǎn kɔ̂ɔ yang mâi khəəi mâi rúu man pen yang-ngai</p>
+ <span class="no">28</span>
+ <p class="th-line jp-line" lang="th">วันนั้นเธอยังไม่เคย ฉันก็ยังไม่เคย ไม่รู้มันเป็นยังไง</p>
  <p class="zh-line">那一天，你还未经历过，我也还未经历过；我们都不知道这是什么感觉。</p>
  <div class="words lyric-words"><button type="button" class="w" data-say="วัน" aria-pressed="false" aria-label="朗读 วัน"><span class="w-th" lang="th">วัน</span><span class="w-zh">天；日</span><span class="w-cy">万</span><span class="w-rom">wan</span></button><button type="button" class="w" data-say="นั้น" aria-pressed="false" aria-label="朗读 นั้น"><span class="w-th" lang="th">นั้น</span><span class="w-zh">那个；那样的</span><span class="w-cy">难</span><span class="w-rom">nán</span></button><button type="button" class="w" data-say="เธอ" aria-pressed="false" aria-label="朗读 เธอ"><span class="w-th" lang="th">เธอ</span><span class="w-zh">你</span><span class="w-cy">特（长元音）</span><span class="w-rom">thəə</span></button><button type="button" class="w" data-say="ยัง" aria-pressed="false" aria-label="朗读 ยัง"><span class="w-th" lang="th">ยัง</span><span class="w-zh">仍然；还</span><span class="w-cy">扬</span><span class="w-rom">yang</span></button><button type="button" class="w" data-say="ไม่" aria-pressed="false" aria-label="朗读 ไม่"><span class="w-th" lang="th">ไม่</span><span class="w-zh">不；没有</span><span class="w-cy">迈</span><span class="w-rom">mâi</span></button><button type="button" class="w" data-say="เคย" aria-pressed="false" aria-label="朗读 เคย"><span class="w-th" lang="th">เคย</span><span class="w-zh">曾经</span><span class="w-cy">科伊（长元音）</span><span class="w-rom">khəəi</span></button><button type="button" class="w" data-say="ฉัน" aria-pressed="false" aria-label="朗读 ฉัน"><span class="w-th" lang="th">ฉัน</span><span class="w-zh">我</span><span class="w-cy">产</span><span class="w-rom">chǎn</span></button><button type="button" class="w" data-say="ก็" aria-pressed="false" aria-label="朗读 ก็"><span class="w-th" lang="th">ก็</span><span class="w-zh">就；也</span><span class="w-cy">高（长元音）</span><span class="w-rom">kɔ̂ɔ</span></button><button type="button" class="w" data-say="ยัง" aria-pressed="false" aria-label="朗读 ยัง"><span class="w-th" lang="th">ยัง</span><span class="w-zh">仍然；还</span><span class="w-cy">扬</span><span class="w-rom">yang</span></button><button type="button" class="w" data-say="ไม่" aria-pressed="false" aria-label="朗读 ไม่"><span class="w-th" lang="th">ไม่</span><span class="w-zh">不；没有</span><span class="w-cy">迈</span><span class="w-rom">mâi</span></button><button type="button" class="w" data-say="เคย" aria-pressed="false" aria-label="朗读 เคย"><span class="w-th" lang="th">เคย</span><span class="w-zh">曾经</span><span class="w-cy">科伊（长元音）</span><span class="w-rom">khəəi</span></button><button type="button" class="w" data-say="ไม่" aria-pressed="false" aria-label="朗读 ไม่"><span class="w-th" lang="th">ไม่</span><span class="w-zh">不；没有</span><span class="w-cy">迈</span><span class="w-rom">mâi</span></button><button type="button" class="w" data-say="รู้" aria-pressed="false" aria-label="朗读 รู้"><span class="w-th" lang="th">รู้</span><span class="w-zh">知道；了解</span><span class="w-cy">儒（长元音）</span><span class="w-rom">rúu</span></button><button type="button" class="w" data-say="มัน" aria-pressed="false" aria-label="朗读 มัน"><span class="w-th" lang="th">มัน</span><span class="w-zh">它；这件事</span><span class="w-cy">曼</span><span class="w-rom">man</span></button><button type="button" class="w" data-say="เป็น" aria-pressed="false" aria-label="朗读 เป็น"><span class="w-th" lang="th">เป็น</span><span class="w-zh">是；成为</span><span class="w-cy">奔</span><span class="w-rom">pen</span></button><button type="button" class="w" data-say="ยังไง" aria-pressed="false" aria-label="朗读 ยังไง"><span class="w-th" lang="th">ยังไง</span><span class="w-zh">怎样（口语）</span><span class="w-cy">扬·艾（鼻音起首）</span><span class="w-rom">yang-ngai</span></button></div>
  <p class="note">💡 วันนั้น 是“那一天”。两个人的“没经历过”并列，ก็ 在 ฉันก็… 中表示“我也…”。最后的 ไม่รู้มันเป็นยังไง 把困惑收拢在同一句。</p>
- <div class="lyric-controls"><button type="button" data-say="วันนั้นเธอยังไม่เคย ฉันก็ยังไม่เคย ไม่รู้มันเป็นยังไง" aria-pressed="false" aria-label="慢读第 28 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 28 句已练顺">这句顺了</button></div>
- <details class="line-note"><summary>第 28 句笔记</summary><label for="line-28-note">我的发现</label><textarea id="line-28-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
+ <details class="line-note"><summary>慢读与笔记</summary>
+ <div class="lyric-controls"><button type="button" data-say="วันนั้นเธอยังไม่เคย ฉันก็ยังไม่เคย ไม่รู้มันเป็นยังไง" aria-pressed="false" aria-label="慢读第 28 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 28 句已练顺">这句顺了</button></div><label for="line-28-note">我的发现</label><textarea id="line-28-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
 </article></section>
 <section class="song-section" id="section-7" aria-labelledby="section-7-title"><h3 class="sec" id="section-7-title">尾声 · 是否同行</h3><article class="ln song-lyric-line song-sync-cue" id="line-29" data-line-id="near-29">
- <h4 class="line-head"><span class="line-number">第 29 句</span>问是否继续同行</h4>
- <p class="jp-line" lang="th">จะเดินกันต่อไปไหม เพื่อใคร</p>
- <p class="rom-line" lang="th-Latn">jà dəən kan tɔ̀ɔ pai mǎi phûea khrai</p>
+ <span class="no">29</span>
+ <p class="th-line jp-line" lang="th">จะเดินกันต่อไปไหม เพื่อใคร</p>
  <p class="zh-line">我们还要继续一起走下去吗？为了谁？</p>
  <div class="words lyric-words"><button type="button" class="w" data-say="จะ" aria-pressed="false" aria-label="朗读 จะ"><span class="w-th" lang="th">จะ</span><span class="w-zh">会；将；要</span><span class="w-cy">假</span><span class="w-rom">jà</span></button><button type="button" class="w" data-say="เดิน" aria-pressed="false" aria-label="朗读 เดิน"><span class="w-th" lang="th">เดิน</span><span class="w-zh">走；行走</span><span class="w-cy">登（长元音）</span><span class="w-rom">dəən</span></button><button type="button" class="w" data-say="กัน" aria-pressed="false" aria-label="朗读 กัน"><span class="w-th" lang="th">กัน</span><span class="w-zh">一起；相互</span><span class="w-cy">甘</span><span class="w-rom">kan</span></button><button type="button" class="w" data-say="ต่อ" aria-pressed="false" aria-label="朗读 ต่อ"><span class="w-th" lang="th">ต่อ</span><span class="w-zh">接着；继续</span><span class="w-cy">多（长元音）</span><span class="w-rom">tɔ̀ɔ</span></button><button type="button" class="w" data-say="ไป" aria-pressed="false" aria-label="朗读 ไป"><span class="w-th" lang="th">ไป</span><span class="w-zh">去；离开</span><span class="w-cy">百</span><span class="w-rom">pai</span></button><button type="button" class="w" data-say="ไหม" aria-pressed="false" aria-label="朗读 ไหม"><span class="w-th" lang="th">ไหม</span><span class="w-zh">吗</span><span class="w-cy">买</span><span class="w-rom">mǎi</span></button><button type="button" class="w" data-say="เพื่อ" aria-pressed="false" aria-label="朗读 เพื่อ"><span class="w-th" lang="th">เพื่อ</span><span class="w-zh">为了</span><span class="w-cy">颇（长元音）</span><span class="w-rom">phûea</span></button><button type="button" class="w" data-say="ใคร" aria-pressed="false" aria-label="朗读 ใคร"><span class="w-th" lang="th">ใคร</span><span class="w-zh">谁；任何人</span><span class="w-cy">克赖</span><span class="w-rom">khrai</span></button></div>
  <p class="note">💡 เดินกัน 是“一起走”，ต่อไป 表示继续下去，ไหม 将前半句变成是非问。后面的 เพื่อใคร 单独追问这份选择是为了谁。</p>
- <div class="lyric-controls"><button type="button" data-say="จะเดินกันต่อไปไหม เพื่อใคร" aria-pressed="false" aria-label="慢读第 29 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 29 句已练顺">这句顺了</button></div>
- <details class="line-note"><summary>第 29 句笔记</summary><label for="line-29-note">我的发现</label><textarea id="line-29-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
+ <details class="line-note"><summary>慢读与笔记</summary>
+ <div class="lyric-controls"><button type="button" data-say="จะเดินกันต่อไปไหม เพื่อใคร" aria-pressed="false" aria-label="慢读第 29 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 29 句已练顺">这句顺了</button></div><label for="line-29-note">我的发现</label><textarea id="line-29-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
 </article>
 <article class="ln song-lyric-line song-sync-cue" id="line-30" data-line-id="near-30">
- <h4 class="line-head"><span class="line-number">第 30 句</span>用目的之问收尾</h4>
- <p class="jp-line" lang="th">หยุดตัวเองเพื่อใคร</p>
- <p class="rom-line" lang="th-Latn">yùt tua-eeng phûea khrai</p>
+ <span class="no">30</span>
+ <p class="th-line jp-line" lang="th">หยุดตัวเองเพื่อใคร</p>
  <p class="zh-line">要为了谁让自己停下来？</p>
  <div class="words lyric-words"><button type="button" class="w" data-say="หยุด" aria-pressed="false" aria-label="朗读 หยุด"><span class="w-th" lang="th">หยุด</span><span class="w-zh">停止；停下</span><span class="w-cy">玉t</span><span class="w-rom">yùt</span></button><button type="button" class="w" data-say="ตัวเอง" aria-pressed="false" aria-label="朗读 ตัวเอง"><span class="w-th" lang="th">ตัวเอง</span><span class="w-zh">自己</span><span class="w-cy">多·英</span><span class="w-rom">tua-eeng</span></button><button type="button" class="w" data-say="เพื่อ" aria-pressed="false" aria-label="朗读 เพื่อ"><span class="w-th" lang="th">เพื่อ</span><span class="w-zh">为了</span><span class="w-cy">颇（长元音）</span><span class="w-rom">phûea</span></button><button type="button" class="w" data-say="ใคร" aria-pressed="false" aria-label="朗读 ใคร"><span class="w-th" lang="th">ใคร</span><span class="w-zh">谁；任何人</span><span class="w-cy">克赖</span><span class="w-rom">khrai</span></button></div>
  <p class="note">💡 末句是 หยุดตัวเองเพื่อใคร，按原稿以“为了谁”收尾；不要套用前段以 ทำไม“为什么”结尾的句子。</p>
- <div class="lyric-controls"><button type="button" data-say="หยุดตัวเองเพื่อใคร" aria-pressed="false" aria-label="慢读第 30 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 30 句已练顺">这句顺了</button></div>
- <details class="line-note"><summary>第 30 句笔记</summary><label for="line-30-note">我的发现</label><textarea id="line-30-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
+ <details class="line-note"><summary>慢读与笔记</summary>
+ <div class="lyric-controls"><button type="button" data-say="หยุดตัวเองเพื่อใคร" aria-pressed="false" aria-label="慢读第 30 句">🔊 慢读</button><button type="button" data-line-done aria-pressed="false" aria-label="标记第 30 句已练顺">这句顺了</button></div><label for="line-30-note">我的发现</label><textarea id="line-30-note" data-line-note rows="2" maxlength="500" placeholder="记下分拍、难词，或这句带给你的感觉……"></textarea></details>
 </article></section></div>
     <noscript><p class="note">歌词、译文与词卡可直接阅读；开启 JavaScript 后可点读、标记练顺与保存本机笔记。</p></noscript>
   </section>
@@ -940,7 +1047,6 @@ for (const button of answerButtons) {
  update();
 })();
 </script>
-<p class="original-source-foot">原唱与教学慢读可分开练习。歌词句首参考<a href="https://music.163.com/#/song?id=404584664" target="_blank" rel="noopener noreferrer">同曲公开时间轴</a>；循环句尾保留延音空间，可微调对齐。</p>
 <audio id="original-track" preload="none"></audio><input id="local-original-file" type="file" accept="audio/*,.mp3,.m4a,.wav" hidden>
 <aside class="song-dock" aria-label="原唱播放器">
   <div class="dock-heading"><span class="dock-label" id="dock-label">原唱跟唱</span><p id="dock-line" lang="th">ใกล้ · Near</p><button type="button" class="dock-locate" data-track-action="locate" aria-label="定位当前歌词">定位歌词 ↑</button></div>
@@ -993,7 +1099,7 @@ for (const button of answerButtons) {
 })(typeof window==='object'?window:this);
 
 </script>
-<script src="song-publication-core.js?v=3"></script>
+<script src="song-publication-core.js?v=5"></script>
 <script id="song-original-player">
 (function(){
  'use strict';
@@ -1013,7 +1119,8 @@ for (const button of answerButtons) {
  const loopButton=document.getElementById('song-loop');
  const preferencesKey=config.preferencesKey;
  const localFile=document.getElementById('local-original-file');
- let localUrl='',pendingAt=0,versionNote='';
+ let localUrl='',pendingAt=0,versionNote='',publishedManifest=null,publishedRepository=false,publishedLiveRepository=false;
+ const repositoryEdition=document.documentElement.dataset.songEdition==='standalone'||location.protocol==='file:';
  let loopLast=-1,loopBoundaryTimer=0;
  let saved={};try{saved=JSON.parse(localStorage.getItem(preferencesKey)||'{}')||{};}catch(_){}
  let cueBounds={},publishedBounds={};
@@ -1037,7 +1144,7 @@ for (const button of answerButtons) {
  const findLine=time=>SongCueTiming.latest(lines.length,time,startOf,endOf);
 
  function message(text){status.textContent=text;}
- function save(){try{localStorage.setItem(preferencesKey,JSON.stringify({offset,rate:Number(rate.value),follow:follow.checked,cueBounds}));}catch(_){}}
+ function save(){try{localStorage.setItem(preferencesKey,JSON.stringify({offset,rate:Number(rate.value),follow:follow.checked,cueBounds,publicationRevision:publishedManifest?.revision||saved.publicationRevision||null}));}catch(_){}if(publishedManifest)refreshPublicationState();}
  function refreshOffset(){document.getElementById('song-offset').textContent=(offset>0?'+':'')+offset.toFixed(1)+' 秒';}
  function reveal(index,scroll){
   if(index<0||!lines[index])return;
@@ -1194,7 +1301,7 @@ for (const button of answerButtons) {
  rate.addEventListener('change',()=>{audio.playbackRate=Number(rate.value);scheduleLoopBoundary();save();message('播放速度 '+rate.value+'×，保持原调。');});
  follow.addEventListener('change',()=>{suspendFollowUntil=0;save();if(follow.checked)reveal(active,true);});
  const holdFollow=()=>{suspendFollowUntil=performance.now()+6500;};
- window.addEventListener('wheel',holdFollow,{passive:true});window.addEventListener('touchmove',holdFollow,{passive:true});
+ window.addEventListener('wheel',holdFollow,{passive:true});window.addEventListener('touchmove',holdFollow,{passive:true});window.addEventListener('song-study:top',holdFollow);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!audio.paused){cancelAnimationFrame(frame);tick();}});
   const boundaryEditors=[];
  const trackLimit=()=>Number.isFinite(audio.duration)?audio.duration:config.duration;
@@ -1254,7 +1361,7 @@ for (const button of answerButtons) {
   const description=document.createElement('p');description.textContent='整首歌统一早晚才用整体偏移；某一句切断，请在那句旁打开「校准这句」。';adjustment.appendChild(description);
   const transfer=document.createElement('div');transfer.className='cue-transfer';
   transfer.appendChild(button('导出逐句校准','导出逐句校准',()=>{
-   const payload={version:1,song:preferencesKey,count:lines.length,offset,cueBounds};
+   const payload={version:1,song:preferencesKey,count:lines.length,offset,cueBounds:Object.fromEntries(lines.map((_,i)=>[i,{start:rawBounds(i).start,end:rawBounds(i).end}]))};
    const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));const link=document.createElement('a');link.href=url;link.download=preferencesKey+'-timing.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   }));
   const input=document.createElement('input');input.type='file';input.accept='.json,application/json';input.hidden=true;transfer.appendChild(input);
@@ -1276,22 +1383,44 @@ for (const button of answerButtons) {
  refreshBoundaryEditors();
 
  const pubCore=SongPublication;
- let publishedManifest=null,selectedOriginalFile=null,publisherWindow=null,publisherNonce=null;
+ let selectedOriginalFile=null,publisherWindow=null,publisherNonce=null;
  const publicationPanel=document.createElement('details');publicationPanel.className='publication-panel';
- publicationPanel.innerHTML='<summary>线上原唱与发布</summary><p class="publication-state">正在检查线上原唱…</p><div class="publication-actions"><button type="button" class="use-published">使用线上原唱与校准</button><button type="button" class="publish-current" data-admin-upload>管理员发布当前版本 ↗</button></div><p data-admin-upload>本机选择仅用于试听。管理员发布后，所有访客都能使用；可在发布页开关自动同步 GitHub。</p>';
+ publicationPanel.innerHTML='<summary>版本与校准</summary><p class="publication-state">正在检查线上原唱…</p><div class="publication-actions"><button type="button" class="use-published">使用已发布校准</button><button type="button" class="restore-draft" hidden>恢复本机草稿</button><button type="button" class="publish-current" data-admin-upload>管理员发布当前版本 ↗</button></div><p data-admin-upload>本机选择仅用于试听。管理员发布后，所有访客都能使用；可在发布页开关自动同步 GitHub。</p>';
  document.querySelector('.timing-adjust').after(publicationPanel);
  const publicationState=publicationPanel.querySelector('.publication-state'),usePublished=publicationPanel.querySelector('.use-published');usePublished.disabled=true;
- function applyPublication(manifest,resetLocal=false){
-  if(!pubCore.validManifest(manifest))throw new Error('线上原唱数据无效。');
-  pause();publishedManifest=manifest;publishedBounds=Object.fromEntries(manifest.cues.map((cue,index)=>[index,{start:cue.start,end:cue.end}]));
-  if(resetLocal){cueBounds={};offset=0;save();refreshOffset();}
-  if(localUrl){URL.revokeObjectURL(localUrl);localUrl=null;}
-  selectedOriginalFile=null;config.duration=manifest.audio.duration;audio.src=pubCore.publicUrl(manifest.audio.key);metadataPromise=null;activeKey='';loopIndex=-1;loopLast=-1;
-  document.querySelector('.track-length').textContent='线上原唱 · '+format(manifest.audio.duration);
-  publicationState.textContent='线上版本 · '+new Date(manifest.publishedAt).toLocaleString('zh-CN');usePublished.disabled=false;
-  refreshBoundaryEditors();updateLoop();paint();updateTransport();message('已载入线上原唱；点击播放开始。');
+ let previousDraft=null;
+ const draftKey=preferencesKey+'DraftV1',restoreDraft=publicationPanel.querySelector('.restore-draft');
+ try{previousDraft=JSON.parse(localStorage.getItem(draftKey)||'null');}catch(_){}
+ restoreDraft.hidden=!previousDraft;
+ function preserveDraft(){
+  if(!Object.keys(cueBounds).length&&!offset)return;
+  const draft={offset,cueBounds:Object.fromEntries(lines.map((_,i)=>[i,{start:rawBounds(i).start,end:rawBounds(i).end}])),publicationRevision:publishedManifest?.revision||saved.publicationRevision||null};
+  try{localStorage.setItem(draftKey,JSON.stringify(draft));previousDraft=draft;restoreDraft.hidden=false;}catch(_){throw new Error('无法备份本机草稿，请先导出校准后再切换版本。');}
  }
- usePublished.addEventListener('click',()=>{if(publishedManifest)applyPublication(publishedManifest,true);});
+ function refreshPublicationState(){
+  publicationState.textContent=(publishedRepository?'独立站版本 · ':'站点发布版本 · ')+new Date(publishedManifest.publishedAt).toLocaleString('zh-CN')+(Object.keys(cueBounds).length||offset?' · 当前使用本机调整':' · 使用已发布校准');
+ }
+ function applyPublication(manifest,resetLocal=false,repository=false,liveRepository=false){
+  if(!pubCore.validManifest(manifest))throw new Error('已发布原唱数据无效。');
+  if(resetLocal)preserveDraft();
+  pause();publishedManifest=manifest;publishedRepository=repository;publishedLiveRepository=liveRepository;publishedBounds=Object.fromEntries(manifest.cues.map((cue,index)=>[index,{start:cue.start,end:cue.end}]));
+  if(resetLocal){cueBounds={};offset=0;refreshOffset();}
+  saved.publicationRevision=manifest.revision;save();
+  if(localUrl){URL.revokeObjectURL(localUrl);localUrl=null;}
+  selectedOriginalFile=null;config.duration=manifest.audio.duration;audio.src=pubCore.audioUrl(manifest,repository,location.href,liveRepository);metadataPromise=null;activeKey='';loopIndex=-1;loopLast=-1;
+  document.querySelector('.track-length').textContent='原唱 · '+format(manifest.audio.duration);
+  document.querySelector('.song-listening').dataset.publicationRevision=manifest.revision;
+  refreshPublicationState();usePublished.disabled=false;
+  refreshBoundaryEditors();updateLoop();paint();updateTransport();message('已载入已发布原唱与校准；点击播放开始。');
+ }
+ usePublished.addEventListener('click',()=>{if(publishedManifest)try{applyPublication(publishedManifest,true,publishedRepository,publishedLiveRepository);}catch(error){message(error.message);}});
+ restoreDraft.addEventListener('click',()=>{
+  try{
+   const draft=previousDraft;if(!draft||!Number.isFinite(draft.offset)||Math.abs(draft.offset)>30||!draft.cueBounds||typeof draft.cueBounds!=='object')throw new Error('本机草稿无效。');
+   const next={};for(const [key,cue] of Object.entries(draft.cueBounds)){const i=Number(key);if(!/^\d+$/.test(key)||i>=lines.length||!SongCueTiming.valid(cue?.start+draft.offset,cue?.end+draft.offset,trackLimit()))throw new Error('本机草稿的时间超出当前音频。');next[i]={start:cue.start,end:cue.end};}
+   pause();cueBounds=next;offset=draft.offset;save();refreshOffset();refreshBoundaryEditors();activeKey='';paint();scheduleLoopBoundary();publicationState.textContent='当前使用本机草稿；可切换回已发布校准。';message('已恢复本机草稿。');
+  }catch(error){message(error.message);}
+ });
  publicationPanel.querySelector('.publish-current').addEventListener('click',async()=>{
   try{await AdminUploads.require();}catch(error){message(error.message);return;}
   pause();publisherNonce=crypto.randomUUID();
@@ -1309,16 +1438,17 @@ for (const button of answerButtons) {
   if(event.data.type==='song-publication:published'&&pubCore.validManifest(event.data.publication))applyPublication(event.data.publication,true);
  });
  async function loadPublication(){
-  if(location.protocol==='file:'){publicationState.textContent='离线版：联网打开学习站可发布原唱。';return;}
   try{
-   const response=await fetch(pubCore.publicUrl('near/current.json')+'?read='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(8000)});
-   if(response.status===404){publicationState.textContent='原唱尚未发布，可以先练习词卡。';return;}
-   if(!response.ok)throw new Error('暂时无法读取线上原唱');
-   const manifest=await response.json();if(!pubCore.validManifest(manifest))throw new Error('线上原唱数据无效');
-   publishedManifest=manifest;usePublished.disabled=false;
-   if(!selectedOriginalFile&&!audio.getAttribute('src'))applyPublication(manifest);
-   else publicationState.textContent='已发现线上原唱；当前仍使用本机试听。';
-  }catch(_){publicationState.textContent='线上原唱暂时未连接，请稍后重试。';}
+   let manifest,liveRepository=false;
+   if(repositoryEdition){
+    const bundled=()=>{const node=document.getElementById('near-bundled-publication'),value=node?JSON.parse(node.textContent):null;if(!pubCore.validManifest(value))throw new Error('独立站尚未同步原唱版本。');return value;};
+    if(location.protocol==='file:')manifest=bundled();
+    else try{manifest=await pubCore.readManifest(pubCore.repositoryUrl('near-publication.json')+'?read='+Date.now());liveRepository=true;}catch(_){try{manifest=await pubCore.readManifest(new URL('near-publication.json',location.href).href);}catch(_){manifest=bundled();}}
+   }else manifest=await pubCore.readManifest(pubCore.publicUrl('near/current.json')+'?read='+Date.now());
+   usePublished.disabled=false;
+   if(!selectedOriginalFile&&!audio.getAttribute('src'))applyPublication(manifest,pubCore.needsPublishedTiming(saved,manifest,repositoryEdition),repositoryEdition,liveRepository);
+   else{publishedManifest=manifest;publishedRepository=repositoryEdition;publishedLiveRepository=liveRepository;publicationState.textContent='已有已发布版本；当前仍使用本机试听。';}
+  }catch(_){publicationState.textContent='暂时无法读取已发布版本，请联网后刷新重试。';message('已发布原唱暂未载入，请联网后刷新重试。');}
  }
  loadPublication();
 
@@ -1341,6 +1471,7 @@ for (const button of answerButtons) {
 })();
 
 </script>
+<script src="song-study.js?v=20261210b"></script>
 <script>if("serviceWorker" in navigator && location.protocol.startsWith("http")){addEventListener("load",function(){navigator.serviceWorker.register("sw.js")})}</script>
 </body>
 </html>

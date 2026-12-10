@@ -1,0 +1,39 @@
+/* Shared reading rhythm; each song keeps its own palette and background. */
+.song-study-page :is(.paper,.sheet){width:min(940px,96vw);max-width:940px;margin:auto;padding:48px 52px 56px;transform:none;overflow:visible}
+.song-study-page .hdr{margin:0 0 24px;text-align:left}
+.song-study-page .hdr h1{font:700 clamp(34px,5vw,48px)/1.8 var(--song-thai-font,'Mali'),'Microsoft YaHei',sans-serif;letter-spacing:normal;margin:0 0 4px}
+.song-study-page .hdr .sub{font:14px/1.9 'Microsoft YaHei',sans-serif;color:var(--listen-mute);margin:0}
+.song-study-page .source-links{font-size:12px;display:flex;gap:16px;flex-wrap:wrap;margin:12px 0 0}
+.song-study-page .song-listening{margin:24px 0 36px}
+.song-study-page :is(#lyrics-study,#lyric-study){border:0;padding:0}
+.song-study-page .lyrics-heading{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px;margin:0 0 20px}
+.song-study-page .lyrics-heading h2{font:700 22px/1.7 'Microsoft YaHei',sans-serif;margin:0;color:var(--listen-ink)}
+.song-study-page #lyric-progress{font:12px/1.8 'Microsoft YaHei',sans-serif;color:var(--listen-mute)}
+.song-study-page :is(.song-section,.lyric-group,.sec-chorus){padding:0;margin:28px 0 0;transform:none;min-width:0}
+.song-study-page :is(.sec,.lyric-section-title){font:700 17px/1.8 'Microsoft YaHei',sans-serif;letter-spacing:normal;color:var(--listen-gold);margin:0 0 10px}
+.song-study-page .sec-chorus{border:0;border-top:1px dashed var(--listen-edge);border-bottom:1px dashed var(--listen-edge);background:var(--listen-wash);border-radius:4px;padding:20px 22px;margin-left:-22px;margin-right:-22px;box-shadow:none}
+.song-study-page .ln{position:relative;min-width:0;padding:14px 0 24px;margin:0 0 12px;border:0;border-bottom:1px dashed var(--listen-edge);background:none;box-shadow:none;border-radius:0}
+.song-study-page .ln:last-child{border-bottom:0;margin-bottom:0}
+.song-study-page .no{display:block;position:static;margin:5px 0 0;font:italic 13px/1.6 Georgia,serif;color:var(--listen-gold)}
+.song-study-page .th-line{display:block;font:700 25px/2.1 var(--song-thai-font,'Mali'),'Microsoft YaHei',sans-serif;letter-spacing:normal;color:var(--listen-ink);margin:6px 0 4px;overflow-wrap:anywhere}
+.song-study-page .zh-line{font:14px/1.9 'Microsoft YaHei',sans-serif;color:var(--listen-mute);margin:0 0 12px}
+.song-study-page .words.lyric-words{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:10px 0}
+.song-study-page .words.lyric-words>.w{min-width:74px;max-width:190px;padding:6px 12px 7px;border-radius:9px;box-shadow:0 2px 4px #0001}
+.song-study-page .ln>.note{font:12px/1.9 'Microsoft YaHei',sans-serif;color:var(--listen-mute);padding:0;margin:12px 0 0;border:0;background:none;border-radius:0}
+.song-study-page .line-note{margin:10px 0 0}
+.song-study-page .line-note summary{font:12px/1.9 'Microsoft YaHei',sans-serif;color:var(--listen-mute);cursor:pointer}
+.song-study-page .line-note .lyric-controls{margin:12px 0;display:flex;gap:8px;flex-wrap:wrap}
+.song-study-page .line-note .lyric-controls button{font:12px/1.8 'Microsoft YaHei',sans-serif;padding:5px 12px;border:1px solid var(--listen-edge);border-radius:6px;background:var(--listen-wash);color:var(--listen-ink);cursor:pointer}
+.song-study-page .line-note label{display:block;font:12px/1.8 'Microsoft YaHei',sans-serif;color:var(--listen-mute);margin:8px 0 4px}
+.song-study-page .line-note textarea{box-sizing:border-box;display:block;width:100%;max-width:100%;padding:9px 11px;font:14px/1.8 'Microsoft YaHei',sans-serif;resize:vertical;border:1px solid var(--listen-edge);border-radius:6px;background:var(--listen-panel);color:var(--listen-ink)}
+.song-study-page .song-sync-cue.is-current{border-radius:6px;padding-left:12px;padding-right:12px;box-shadow:inset 3px 0 0 var(--listen-gold)}
+.song-study-page .song-sync-cue.is-current .th-line{color:var(--listen-gold)}
+.song-study-page .song-credits{margin:32px 0 0;border-top:1px solid var(--listen-edge);padding-top:16px;font:12px/1.9 'Microsoft YaHei',sans-serif;color:var(--listen-mute)}
+.song-study-page .song-credits summary{cursor:pointer}
+.song-study-page .song-credits .credits{margin:14px 0}
+.song-study-page .song-credits .sources{padding-top:4px}
+.song-study-page .footer{padding:20px 0 0;margin-top:28px;border-top:1px solid var(--listen-edge);background:none}
+.song-to-top{position:fixed;z-index:95;right:max(18px,env(safe-area-inset-right));bottom:calc(var(--song-dock-height,180px) + 26px + env(safe-area-inset-bottom));display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--listen-edge,#748d82);border-radius:50%;background:var(--listen-panel,#173d34);color:var(--listen-gold,#f0ca78);box-shadow:0 3px 14px #0003;cursor:pointer;touch-action:manipulation}
+.song-to-top[hidden]{display:none!important}.song-to-top svg{width:20px;height:20px}.song-to-top:hover{filter:brightness(1.12)}.song-to-top:focus-visible{outline:3px solid var(--listen-gold,#f0ca78);outline-offset:4px}
+@media(max-width:680px){.song-study-page :is(.paper,.sheet){width:100%;padding:32px 22px 40px}.song-study-page .hdr h1{font-size:34px}.song-study-page .hdr .sub{font-size:12px}.song-study-page .th-line{font-size:22px;line-height:2}.song-study-page .zh-line{font-size:13px}.song-study-page .no{position:static;display:inline-block;margin-top:6px}.song-study-page .ln{padding-top:12px}.song-study-page .sec-chorus{padding:16px 12px;margin-left:-12px;margin-right:-12px}.song-study-page .song-sync-cue.is-current{padding-left:7px;padding-right:7px}.song-study-page .song-listening{margin-top:20px}.song-to-top{right:16px}}
+@media print{.song-study-page{--paper:#fff;--listen-ink:#222;--listen-mute:#555;--listen-gold:#725020;--listen-edge:#bbb}.song-to-top{display:none!important}.song-study-page :is(.paper,.sheet){width:100%;padding:10px 22px;box-shadow:none;background:#fff;color:#222}.song-study-page .ln{break-inside:avoid}.song-study-page .sec-chorus{background:none}.song-study-page .no{position:static}.song-study-page .line-note{display:none!important}}
