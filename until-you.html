@@ -80,14 +80,53 @@ body{padding-bottom:190px!important}.song-listening{position:relative;margin:30p
 @media print{.cue-timing-editor{display:none!important}}
 </style>
 <link rel="stylesheet" href="song-study.css?v=20261210b">
+<style id="until-you-cover-style">
+.song-study-page .hero{position:relative;display:grid;grid-template-columns:1.3fr 1fr;min-height:490px;margin:-48px -52px 32px;border-bottom:1px solid var(--line);overflow:hidden;border-radius:5px 5px 0 0}
+.song-study-page .hero-copy{padding:44px 22px 40px 48px;position:relative;z-index:1;min-width:0}
+.song-study-page .hero h1{font:500 clamp(30px,4vw,48px)/1.7 'Mali','Microsoft YaHei',sans-serif;margin:23px 0 5px}
+.song-study-page .english{font:400 clamp(62px,9.5vw,116px)/.83 Georgia,'Palatino Linotype',serif;letter-spacing:-5px;margin:12px 0 23px}
+.song-study-page .english em{color:var(--gold);font-style:italic;padding-left:64px}
+.song-study-page .artist{font-size:12px;letter-spacing:2px;font-weight:700}
+.song-study-page .album{color:var(--muted);font-size:12px;margin:4px 0 0}
+.song-study-page .hero-note{max-width:355px;margin-top:22px;color:var(--muted);font:17px/1.9 'KaiTi','Microsoft YaHei',serif}
+.song-study-page .hero .source-links{font-size:12px;margin-top:18px;color:var(--accent)}
+.song-study-page .cover{position:relative;display:grid;place-items:center;min-width:0;padding:28px;isolation:isolate;overflow:hidden;background:linear-gradient(145deg,#274b53,#0d252e);color:#efd8a8}
+.song-study-page .cover::before{content:'';position:absolute;inset:23px;border:1px solid #e0c68e55;z-index:-1}
+.song-study-page .cover::after{content:'';position:absolute;width:320px;height:320px;border:1px solid #e0c68e30;border-radius:50%;right:-180px;bottom:-130px;z-index:-1}
+.song-study-page .cover svg{width:100%;max-width:330px;height:auto}
+.song-study-page .cover-caption{position:absolute;bottom:36px;left:0;right:0;text-align:center;font:11px Georgia,serif;letter-spacing:4px}
+@media(max-width:850px) and (min-width:681px){.song-study-page .hero-copy{padding-left:32px}.song-study-page .english{font-size:86px}.song-study-page .hero{min-height:450px}.song-study-page .cover-caption{font-size:9px;letter-spacing:2px}}
+@media(max-width:680px){.song-study-page .hero{display:block;min-height:0;margin:-32px -22px 28px}.song-study-page .hero-copy{padding:30px 24px 26px}.song-study-page .hero h1{font-size:36px;margin-top:18px}.song-study-page .english{font-size:88px;margin:20px 0}.song-study-page .hero-note{font-size:16px}.song-study-page .cover{min-height:210px;padding:15px}.song-study-page .cover svg{width:210px;height:195px}.song-study-page .cover-caption{bottom:20px;font-size:9px}.song-study-page .cover::before{inset:14px}}
+@media print{.song-study-page .hero{display:block;min-height:0;margin:0 0 20px;border-radius:0}.song-study-page .hero-copy{padding:0}.song-study-page .hero h1{font-size:29px}.song-study-page .english{font-size:58px;line-height:1.1}.song-study-page .english br{display:none}.song-study-page .english em{padding-left:15px}.song-study-page .cover,.song-study-page .hero .source-links{display:none!important}}
+</style>
 </head>
 <body class="song-study-page">
 <div class="topline"><a class="back" href="index.html">← 回首页</a></div>
 <main class="sheet">
-  <header class="hdr">
-    <h1 lang="th">เธอทำให้รู้</h1>
-    <p class="sub">Until You · CHEAR NATHAPHON<br>PAYBACK THE SERIES · 原声带</p>
-    <div class="source-links"><a href="https://www.youtube.com/watch?v=q1Zh68YOiys" target="_blank" rel="noopener noreferrer">官方音源 ↗</a><a href="https://mcn.solutiononeholding.com/OLS/?p=OabuWCOw" target="_blank" rel="noopener noreferrer">音乐平台入口 ↗</a></div>
+  <header class="hero">
+    <div class="hero-copy">
+      <h1 lang="th">เธอทำให้รู้</h1>
+      <p class="english" lang="en">Until<br><em>You.</em></p>
+      <div class="artist">CHEAR NATHAPHON</div>
+      <p class="album">PAYBACK THE SERIES · 原声带 · 2026</p>
+      <p class="hero-note">从听懂一个歌名开始，<br>把相遇后的那一点光，慢慢唱清楚。</p>
+      <div class="source-links"><a href="https://www.youtube.com/watch?v=q1Zh68YOiys" target="_blank" rel="noopener noreferrer">官方音源 ↗</a><a href="https://mcn.solutiononeholding.com/OLS/?p=OabuWCOw" target="_blank" rel="noopener noreferrer">音乐平台入口 ↗</a></div>
+    </div>
+    <div class="cover" aria-hidden="true">
+      <svg viewBox="0 0 330 350" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="165" cy="146" r="107" stroke="#E4C790" stroke-opacity=".35"/>
+        <circle cx="165" cy="146" r="91" stroke="#E4C790" stroke-opacity=".2"/>
+        <path d="M165 30V16M165 276V262M49 146H35M295 146H281M83 64L73 54M257 238L247 228M247 64L257 54M73 238L83 228" stroke="#E4C790" stroke-opacity=".6"/>
+        <path d="M114 223V135C114 106 137 83 165 83C193 83 216 106 216 135V223" stroke="#E4C790" stroke-width="2"/>
+        <path d="M126 223V135C126 113 144 95 165 95C187 95 204 113 204 135V223" stroke="#E4C790" stroke-opacity=".45"/>
+        <path d="M165 96V223M126 147H204M126 177H204M101 223H229M90 232H240" stroke="#E4C790" stroke-opacity=".65"/>
+        <path d="M142 215L157 160L170 169L196 114" stroke="#F2DCAC" stroke-width="2"/>
+        <circle cx="165" cy="146" r="13" fill="#E4C790" fill-opacity=".12" stroke="#E4C790"/>
+        <path d="M116 251L104 278M139 251L133 291M165 251V303M191 251L197 291M214 251L226 278" stroke="#E4C790" stroke-opacity=".35"/>
+        <path d="M165 48L168 58L178 61L168 64L165 74L162 64L152 61L162 58Z" fill="#E4C790"/>
+      </svg>
+      <span class="cover-caption">A LITTLE LIGHT, A NEW BEGINNING</span>
+    </div>
   </header>
 <section class="song-listening" aria-labelledby="listening-title" id="listening-room">
   <div class="listening-head"><div><p class="listening-eyebrow">เธอทำให้รู้ · ORIGINAL TRACK</p><h2 id="listening-title">跟着原唱，练好这一句</h2></div><span class="track-length">原唱 · 03:18</span></div>
