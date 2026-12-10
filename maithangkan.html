@@ -1914,10 +1914,36 @@ const SECTIONS = [
   return parts.reduce((total,part)=>total*60+Number(part),0);
  };
  const format=value=>{const centiseconds=Math.round(Math.max(0,value)*100);return String(Math.floor(centiseconds/6000)).padStart(2,'0')+':'+String(Math.floor(centiseconds%6000/100)).padStart(2,'0')+'.'+String(centiseconds%100).padStart(2,'0');};
- const valid=(start,end,limit)=>Number.isFinite(start)&&Number.isFinite(end)&&start>=0&&end-start>=.15&&end<=limit+.001;
+ const valid=(start,end,limit)=>Number.isFinite(start)&&Number.isFinite(end)&&start>=0&&end-start>=.15-.000001&&end<=limit+.001;
  const latest=(count,time,startOf,endOf)=>{let result=-1,latestStart=-Infinity;for(let i=0;i<count;i++){const start=startOf(i);if(time>=start&&time<endOf(i)&&start>=latestStart){latestStart=start;result=i;}}return result;};
  const rangeEnd=(first,last,endOf)=>{let end=-Infinity;for(let i=first;i<=last;i++)end=Math.max(end,endOf(i));return end;};
- const api={parse,format,valid,latest,rangeEnd};
+ const timelineIssue=(cues,limit)=>{
+  if(!Array.isArray(cues)||!cues.length)return '没有可用的歌词时间。';
+  for(let i=0;i<cues.length;i++){
+   if(!valid(cues[i]?.start,cues[i]?.end,limit))return '第 '+(i+1)+' 句起止无效，需在音频内保留至少 0.15 秒。';
+   if(i&&cues[i].start<cues[i-1].end-.000001)return '第 '+i+'、'+(i+1)+' 句时间重叠，请先校准相邻边界。';
+  }
+  return '';
+ };
+ const linkedBounds=(cues,index,start,end,limit)=>{
+  if(!Number.isInteger(index)||index<0||index>=cues.length)throw new Error('无效的歌词序号。');
+  const round=value=>Math.round(value*1000)/1000;
+  start=round(start);end=round(end);
+  if(!valid(start,end,limit))throw new Error('终点需晚于起点至少 0.15 秒，且起止必须位于音频内。');
+  const changes=[{index,start,end}];
+  if(index>0){
+   const previousStart=round(cues[index-1].start);
+   if(!valid(previousStart,start,limit))throw new Error('起点太早：上一句（第 '+index+' 句）需保留至少 0.15 秒。');
+   changes.unshift({index:index-1,start:previousStart,end:start});
+  }
+  if(index+1<cues.length){
+   const nextEnd=round(cues[index+1].end);
+   if(!valid(end,nextEnd,limit))throw new Error('终点太晚：下一句（第 '+(index+2)+' 句）需保留至少 0.15 秒；可先调整下一句终点。');
+   changes.push({index:index+1,start:end,end:nextEnd});
+  }
+  return changes;
+ };
+ const api={parse,format,valid,latest,rangeEnd,timelineIssue,linkedBounds};
  if(typeof module==='object'&&module.exports)module.exports=api;else root.SongCueTiming=api;
 })(typeof window==='object'?window:this);
 
@@ -1945,7 +1971,7 @@ const SECTIONS = [
  let loopLast=-1,loopBoundaryTimer=0;
  let saved={};try{saved=JSON.parse(localStorage.getItem(preferencesKey)||'{}')||{};}catch(_){}
  let cueBounds={};
- if(saved.cueBounds&&typeof saved.cueBounds==='object')for(const [key,value] of Object.entries(saved.cueBounds)){if(/^\d+$/.test(key)&&Number(key)<rows.length&&value&&Number.isFinite(value.start)&&Number.isFinite(value.end)&&value.end-value.start>=.15)cueBounds[key]={start:value.start,end:value.end};}
+ if(saved.cueBounds&&typeof saved.cueBounds==='object')for(const [key,value] of Object.entries(saved.cueBounds)){if(/^\d+$/.test(key)&&Number(key)<rows.length&&value&&Number.isFinite(value.start)&&Number.isFinite(value.end)&&value.end-value.start>=.15-.000001)cueBounds[key]={start:value.start,end:value.end};}
  let offset=typeof saved.offset==='number'&&Number.isFinite(saved.offset)?Math.max(-30,Math.min(30,saved.offset)):0;
  if(['0.65','0.75','0.85','1','1.15'].includes(String(saved.rate)))rate.value=String(saved.rate);
  if(typeof saved.follow==='boolean')follow.checked=saved.follow;
@@ -1958,9 +1984,10 @@ const SECTIONS = [
   return {...timeline[i],row,th:originals.join(' '),zh:[...row.querySelectorAll(config.translationSelector)].map(node=>node.textContent.trim()).join('')};
  });
  const format=time=>{const total=Math.max(0,Math.floor(Number(time)||0));return String(Math.floor(total/60)).padStart(2,'0')+':'+String(total%60).padStart(2,'0');};
- const rawBounds=index=>cueBounds[index]||lines[index];
+ const referenceBounds=index=>lines[index];
+ const rawBounds=index=>cueBounds[index]||referenceBounds(index);
  const startOf=index=>Math.max(0,rawBounds(index).start+offset);
- const endOf=index=>Math.min(Number.isFinite(audio.duration)?audio.duration:config.duration,Math.max(startOf(index)+.15,rawBounds(index).end+offset));
+ const endOf=index=>Math.min(Number.isFinite(audio.duration)?audio.duration:config.duration,Math.max(Math.round((startOf(index)+.15)*1000)/1000,rawBounds(index).end+offset));
  const findLine=time=>SongCueTiming.latest(lines.length,time,startOf,endOf);
 
  function message(text){status.textContent=text;}
@@ -2128,14 +2155,23 @@ const SECTIONS = [
  function refreshBoundaryEditors(){
   rows.forEach((row,i)=>{
    const editor=boundaryEditors[i];
-   if(editor){editor.start.value=SongCueTiming.format(startOf(i));editor.end.value=SongCueTiming.format(endOf(i));editor.length.textContent=(endOf(i)-startOf(i)).toFixed(2)+' 秒';}
+   if(editor){editor.start.value=SongCueTiming.format(startOf(i));editor.end.value=SongCueTiming.format(endOf(i));editor.length.textContent=(endOf(i)-startOf(i)).toFixed(2)+' 秒';editor.hint.textContent=(i>0&&startOf(i)<endOf(i-1)-.000001||i+1<lines.length&&endOf(i)>startOf(i+1)+.000001)?'相邻句存在重叠，保存时会对齐共用边界。':'起点联动上一句终点，终点联动下一句起点。';editor.start.title='最早 '+SongCueTiming.format(i?startOf(i-1)+.15:0);editor.end.title='最晚 '+SongCueTiming.format(i+1<lines.length?endOf(i+1)-.15:trackLimit());}
    const stamp=row.querySelector('.line-song-tools time');if(stamp&&audio.getAttribute('src'))stamp.textContent=format(startOf(i));
   });
  }
  function storeBounds(index,start,end){
-  if(!SongCueTiming.valid(start,end,trackLimit())){message('请设置有效的起止时间：终点至少晚于起点 0.15 秒，并位于音频时长内。');return false;}
-  cueBounds[index]={start:Math.round((start-offset)*1000)/1000,end:Math.round((end-offset)*1000)/1000};
-  save();refreshBoundaryEditors();activeKey='';paint();scheduleLoopBoundary();message('已保存第 '+(index+1)+' 句起点和终点。');return true;
+  try{
+   const cues=lines.map((_,i)=>({start:startOf(i),end:endOf(i)}));
+   const changes=SongCueTiming.linkedBounds(cues,index,start,end,trackLimit());
+   const next={...cueBounds};
+   for(const cue of changes)next[cue.index]={start:Math.round((cue.start-offset)*1000)/1000,end:Math.round((cue.end-offset)*1000)/1000};
+   cueBounds=next;save();refreshBoundaryEditors();activeKey='';paint();scheduleLoopBoundary();
+   message('已保存第 '+(index+1)+' 句，并对齐相邻句的共用边界。');return true;
+  }catch(error){message(error.message);return false;}
+ }
+ function restoreBounds(index){
+  const original=referenceBounds(index),start=Math.max(0,original.start+offset),end=Math.min(trackLimit(),Math.max(start+.15,original.end+offset));
+  if(storeBounds(index,start,end))message('已恢复第 '+(index+1)+' 句参考时间，并对齐相邻边界。');
  }
  function button(text,label,handler){const node=document.createElement('button');node.type='button';node.textContent=text;if(label)node.setAttribute('aria-label',label);node.addEventListener('click',handler);return node;}
  function extendLoop(index){
@@ -2147,7 +2183,7 @@ const SECTIONS = [
   const details=document.createElement('details');details.className='cue-timing-editor';
   const summary=document.createElement('summary');summary.textContent='校准这句';details.appendChild(summary);
   const panel=document.createElement('div');panel.className='cue-timing-panel';
-  const hint=document.createElement('p');hint.textContent='开头漏字就提前起点；没唱完就延后终点。';panel.appendChild(hint);
+  const hint=document.createElement('p');hint.textContent='起点联动上一句终点，终点联动下一句起点。';panel.appendChild(hint);
   const labelRow=document.createElement('div');labelRow.className='cue-time-inputs';
   const start=document.createElement('input'),end=document.createElement('input');
   for(const [input,label] of [[start,'起点'],[end,'终点']]){
@@ -2163,9 +2199,9 @@ const SECTIONS = [
   tapActions.append(button('当前播放 → 起点','用当前播放设置第 '+(index+1)+' 句起点',()=>{if(!audio.readyState){message('先播放原唱，在起唱处再点这里。');return;}storeBounds(index,audio.currentTime,endOf(index));}),button('当前播放 → 终点','用当前播放设置第 '+(index+1)+' 句终点',()=>{if(!audio.readyState){message('先播放原唱，在唱完时再点这里。');return;}storeBounds(index,startOf(index),audio.currentTime);}));
   panel.appendChild(tapActions);
   const actions=document.createElement('div');actions.className='cue-time-actions';
-  actions.append(button('保存起止','保存第 '+(index+1)+' 句起止',()=>storeBounds(index,SongCueTiming.parse(start.value),SongCueTiming.parse(end.value))),button('试听循环','试听循环第 '+(index+1)+' 句',()=>{if(storeBounds(index,SongCueTiming.parse(start.value),SongCueTiming.parse(end.value)))choose(index,true);}),button('连下一句循环','从第 '+(index+1)+' 句连下一句循环',()=>extendLoop(index)),button('恢复这句','恢复第 '+(index+1)+' 句原始时间',()=>{delete cueBounds[index];save();refreshBoundaryEditors();activeKey='';paint();scheduleLoopBoundary();message('已恢复第 '+(index+1)+' 句的参考时间。');}));
+  actions.append(button('保存起止','保存第 '+(index+1)+' 句起止',()=>storeBounds(index,SongCueTiming.parse(start.value),SongCueTiming.parse(end.value))),button('试听循环','试听循环第 '+(index+1)+' 句',()=>{if(storeBounds(index,SongCueTiming.parse(start.value),SongCueTiming.parse(end.value)))choose(index,true);}),button('连下一句循环','从第 '+(index+1)+' 句连下一句循环',()=>extendLoop(index)),button('恢复这句','恢复第 '+(index+1)+' 句原始时间',()=>restoreBounds(index)));
   panel.appendChild(actions);details.appendChild(panel);row.querySelector('.line-song-tools').appendChild(details);
-  boundaryEditors[index]={start,end,length};
+  boundaryEditors[index]={start,end,length,hint};
  });
  const adjustment=document.querySelector('.timing-adjust');
  if(adjustment){
@@ -2184,8 +2220,10 @@ const SECTIONS = [
     const next={};for(const [key,value] of Object.entries(imported.cueBounds||{})){
      const index=Number(key);if(!Number.isInteger(index)||index<0||index>=lines.length||!value||!SongCueTiming.valid(value.start+imported.offset,value.end+imported.offset,trackLimit()))throw new Error('invalid-boundary');next[index]={start:value.start,end:value.end};
     }
-    pause();cueBounds=next;offset=imported.offset;save();refreshOffset();refreshBoundaryEditors();activeKey='';paint();message('逐句校准已导入并保存在本机。');
-   }catch(_){message('这个校准文件不适用于当前歌曲，或起止时间无效。');}input.value='';
+    const candidate=lines.map((_,i)=>{const cue=next[i]||referenceBounds(i),start=Math.max(0,cue.start+imported.offset);return {start,end:Math.min(trackLimit(),Math.max(start+.15,cue.end+imported.offset))};});
+    const issue=SongCueTiming.timelineIssue(candidate,trackLimit());if(issue)throw new Error(issue);
+    pause();cueBounds=next;offset=imported.offset;save();refreshOffset();refreshBoundaryEditors();activeKey='';paint();scheduleLoopBoundary();message('逐句校准已导入，相邻时间无重叠。');
+   }catch(error){message(['wrong-track','invalid-boundary'].includes(error.message)?'这个校准文件不适用于当前歌曲，或起止时间无效。':error.message);}input.value='';
   });
   adjustment.appendChild(transfer);
  }

@@ -7,7 +7,12 @@
  const uuid=value=>typeof value==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(value);
  const mimeFor=extension=>({mp3:'audio/mpeg',m4a:'audio/mp4',wav:'audio/wav'})[extension];
  function validCues(cues,duration){
-  return Array.isArray(cues)&&cues.length===COUNT&&Number.isFinite(duration)&&duration>0&&duration<=1800&&cues.every(cue=>cue&&Number.isFinite(cue.start)&&Number.isFinite(cue.end)&&cue.start>=0&&cue.end-cue.start>=.15&&cue.end<=duration+.001);
+  return Array.isArray(cues)&&cues.length===COUNT&&Number.isFinite(duration)&&duration>0&&duration<=1800&&cues.every(cue=>cue&&Number.isFinite(cue.start)&&Number.isFinite(cue.end)&&cue.start>=0&&cue.end-cue.start>=.15-.000001&&cue.end<=duration+.001);
+ }
+ function timelineIssue(cues,duration){
+  if(!validCues(cues,duration))return '歌词起止无效，需在音频内保留每句至少 0.15 秒。';
+  for(let i=1;i<cues.length;i++)if(cues[i].start<cues[i-1].end-.000001)return '第 '+i+'、'+(i+1)+' 句时间重叠，请先校准相邻边界。';
+  return '';
  }
  function calibrationCues(data,duration){
   if(!data||data.version!==1||data.song!=='nearListeningV1'||data.count!==COUNT||!Number.isFinite(data.offset)||Math.abs(data.offset)>30)throw new Error('请选择 Near 的逐句校准文件。');
@@ -16,6 +21,7 @@
   for(const [key,cue] of Object.entries(overrides))if(!/^\d+$/.test(key)||Number(key)>=COUNT||!cue||!Number.isFinite(cue.start)||!Number.isFinite(cue.end))throw new Error('校准数据包含无效的句子。');
   const cues=DEFAULT_CUES.map((base,i)=>{const cue=overrides[i]||base;return {start:Math.max(0,cue.start+data.offset),end:cue.end+data.offset};});
   if(!validCues(cues,duration))throw new Error('校准时间超出所选音频，或句子终点早于起点。');
+  const issue=timelineIssue(cues,duration);if(issue)throw new Error(issue);
   return cues;
  }
  function validManifest(value){
@@ -27,6 +33,6 @@
   if(typeof key!=='string'||!/^near\/(?:current\.json|releases\/[0-9a-f-]+\.json|audio\/[0-9a-f]{64}\.(?:mp3|m4a|wav))$/.test(key))throw new Error('无效的歌曲资源路径。');
   return STORAGE_ROOT+key;
  }
- const api={CLOUD_ORIGIN,STORAGE_ROOT,MAX_BYTES,COUNT,DEFAULT_CUES,uuid,mimeFor,validCues,calibrationCues,validManifest,publicUrl};
+ const api={CLOUD_ORIGIN,STORAGE_ROOT,MAX_BYTES,COUNT,DEFAULT_CUES,uuid,mimeFor,validCues,timelineIssue,calibrationCues,validManifest,publicUrl};
  if(typeof module==='object'&&module.exports)module.exports=api;else root.SongPublication=api;
 })(typeof window==='object'?window:this);

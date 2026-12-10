@@ -14,7 +14,7 @@ const CORE = [
   "./maithangkan.html",
   "./maithangkan-audio.js",
   "./near.html",
-  "./song-publication-core.js?v=2",
+  "./song-publication-core.js?v=3",
   "./admin-uploads.js?v=20261209a",
   "./until-you.html",
   "./theme.css?v=20261120",
