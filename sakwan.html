@@ -354,9 +354,9 @@ body{padding-bottom:190px!important}.song-listening{position:relative;margin:30p
 @media print{body{padding-bottom:0!important}.song-listening,.song-dock,.line-song-tools{display:none!important}#main .ln{border:0;box-shadow:none!important;background:transparent!important;padding:0;margin-left:0;margin-right:0}#main .ln.is-current .th-line{color:#222!important}}
 
 </style>
-<style id="cue-boundary-editor-style">.reading-guide{margin:22px 0 12px;border:1px solid var(--listen-edge);border-radius:7px;background:var(--listen-wash);color:var(--listen-ink);font-family:'Microsoft YaHei',sans-serif}.reading-guide>summary{padding:12px 15px;font-size:13px;cursor:pointer;list-style:disclosure-closed}.reading-guide[open]>summary{list-style:disclosure-open}.reading-guide .legend{margin:8px 12px 12px!important}.reading-guide .guide-body{padding:0 15px 14px}.reading-guide .cap{position:static;background:none;padding:0;margin:0 0 10px}.reading-guide:not([open])>.guide-body{display:none}.cue-timing-editor{position:relative;display:inline-block;font:12px/1.8 'Microsoft YaHei',sans-serif;max-width:100%;flex-basis:100%}.cue-timing-editor>summary{cursor:pointer;display:list-item;color:var(--listen-mute);padding:3px 0}.cue-timing-panel{margin-top:7px;padding:13px;border:1px solid var(--listen-edge);background:var(--listen-panel);color:var(--listen-ink);border-radius:7px;max-width:100%}.cue-timing-panel>p{font-size:12px;margin:0 0 10px;color:var(--listen-mute)}.cue-time-inputs{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.cue-time-inputs label{display:flex;align-items:center;gap:6px;color:var(--listen-ink);font-size:12px}.cue-time-inputs input{width:108px;max-width:100%;padding:6px 8px;background:var(--listen-bg);color:var(--listen-ink);border:1px solid var(--listen-edge);border-radius:4px;font:14px/1.5 'Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums}.cue-length{color:var(--listen-gold);font-size:11px}.cue-time-actions,.cue-transfer{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.cue-time-actions button,.cue-transfer button{font:12px/1.7 'Microsoft YaHei',sans-serif;min-height:34px;padding:5px 9px;border:1px solid var(--listen-edge);border-radius:5px;color:var(--listen-ink);background:var(--listen-wash);cursor:pointer}.cue-timing-panel button:focus-visible,.cue-timing-panel input:focus-visible{outline:2px solid var(--listen-gold);outline-offset:2px}.cue-timing-panel button:disabled{opacity:.5;cursor:default}.song-sync-cue.is-range,.ln.is-range{border-color:var(--listen-gold)}
-@media(max-width:740px){.cue-time-inputs{gap:8px}.cue-time-inputs input{width:102px}.cue-timing-panel{padding:10px}.cue-time-actions button{font-size:11px;padding:5px 8px}.reading-guide{margin:16px 0 10px}.reading-guide .legend{margin:5px 8px 10px!important}}
-@media print{.cue-timing-editor{display:none!important}.reading-guide>.guide-body{display:block!important}.reading-guide>summary{display:none}}
+<style id="cue-boundary-editor-style">.cue-timing-editor{position:relative;display:inline-block;font:12px/1.8 'Microsoft YaHei',sans-serif;max-width:100%;flex-basis:100%}.cue-timing-editor>summary{cursor:pointer;display:list-item;color:var(--listen-mute);padding:3px 0}.cue-timing-panel{margin-top:7px;padding:13px;border:1px solid var(--listen-edge);background:var(--listen-panel);color:var(--listen-ink);border-radius:7px;max-width:100%}.cue-timing-panel>p{font-size:12px;margin:0 0 10px;color:var(--listen-mute)}.cue-time-inputs{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.cue-time-inputs label{display:flex;align-items:center;gap:6px;color:var(--listen-ink);font-size:12px}.cue-time-inputs input{width:108px;max-width:100%;padding:6px 8px;background:var(--listen-bg);color:var(--listen-ink);border:1px solid var(--listen-edge);border-radius:4px;font:14px/1.5 'Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums}.cue-length{color:var(--listen-gold);font-size:11px}.cue-time-actions,.cue-transfer{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.cue-time-actions button,.cue-transfer button{font:12px/1.7 'Microsoft YaHei',sans-serif;min-height:34px;padding:5px 9px;border:1px solid var(--listen-edge);border-radius:5px;color:var(--listen-ink);background:var(--listen-wash);cursor:pointer}.cue-timing-panel button:focus-visible,.cue-timing-panel input:focus-visible{outline:2px solid var(--listen-gold);outline-offset:2px}.cue-timing-panel button:disabled{opacity:.5;cursor:default}.song-sync-cue.is-range,.ln.is-range{border-color:var(--listen-gold)}
+@media(max-width:740px){.cue-time-inputs{gap:8px}.cue-time-inputs input{width:102px}.cue-timing-panel{padding:10px}.cue-time-actions button{font-size:11px;padding:5px 8px}}
+@media print{.cue-timing-editor{display:none!important}}
 </style>
 </head>
 <body class="skin-chalk">
@@ -391,16 +391,6 @@ body{padding-bottom:190px!important}.song-listening{position:relative;margin:30p
 </section>
 
   <!-- 阅读指南 -->
-  <details class="reading-guide"><summary>阅读指南</summary><div class="guide-body"><div class="legend">
-    <span class="cap">✎ 阅读指南 · วิธีอ่าน</span>
-    <span class="w demo"><span class="w-th">หัวใจ</span><span class="w-zh">心(脏)</span><span class="w-cy">花·哉</span><span class="w-rom">hǔa-jai</span></span>
-    <div class="leg-desc">
-      <p><b>每张卡 = 一个泰语词</b>，从上到下：泰语原词 → 中文意思 → <span class="cy">汉字音译(近似谐音)</span> → <span class="rom">罗马化(带声调,更准)</span></p>
-      <p>泰文书写<b>词与词之间不空格</b>，断词以卡片为准；音译后的 <b>p / t / k</b> = 尾塞音(嘴/舌到位突然收住,不出声)</p>
-      <p>罗马化声调：a 中调(平) · <span class="rom">à</span> 低调(低平) · <span class="rom">â</span> 降调(高→低) · <span class="rom">á</span> 高调(高平) · <span class="rom">ǎ</span> 升调(低→高)</p>
-      <p>同一行内重复出现的词只列一次；<b>💡 注</b> 讲构词与语境义</p>
-    </div>
-  </div></div></details>
 
   <!-- 高频词速查 -->
   <h2 class="sec">高频词速查 · คำที่เจอบ่อย</h2>
