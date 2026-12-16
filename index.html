@@ -24,7 +24,7 @@ body{
   color:var(--ink);
 }
 .paper{
-  position:relative; width:min(820px,96vw); margin:0 auto;
+  position:relative; width:min(820px,100%); margin:0 auto;
   padding:54px 46px 56px 58px;
   background:
     repeating-linear-gradient(0deg, rgba(120,100,70,.03) 0 2px, transparent 2px 5px),
@@ -86,9 +86,12 @@ footer{margin-top:34px;padding-top:16px;border-top:1px dashed rgba(148,133,112,.
 footer a{color:var(--teal)}
 @media(max-width:640px){
   body{padding:34px 10px 60px}
-  .paper{padding:42px 22px 40px 26px}
+  .paper{padding:42px 22px 40px 26px;transform:none}
+  .group-body{padding:10px}
+  .card{padding:14px 12px;overflow-wrap:anywhere}
   .card .go{float:none;display:block;margin:10px 0 0}
 }
+@media(max-width:420px){.doodle.d1{display:none}}
 @media print{.tape,.doodle,#site-theme-toggle{display:none}}
 </style>
 </head>
