@@ -71,6 +71,9 @@ h1{font-family:'Mali','Sarabun','Leelawadee UI',cursive;font-size:clamp(34px,6vw
 .card:hover{transform:translateY(-2px);border-color:rgba(193,146,47,.65);
   box-shadow:0 8px 20px rgba(80,60,30,.14)}
 .card .th{font-family:'Mali','Sarabun',sans-serif;font-size:24px;font-weight:700;color:#8a5f14}
+.card .payback{display:inline-block;vertical-align:middle;white-space:nowrap;margin-left:4px;padding:2px 7px;
+  font:700 10px/1.4 system-ui,sans-serif;letter-spacing:.08em;border-radius:99px;
+  color:#922c52;background:#fce8ef;border:1px solid #e3a5bb}
 .card .zh{font-size:14px;color:#6d5f4c;margin-top:2px}
 .card .desc{font-size:13px;line-height:1.75;color:#847459;margin-top:8px}
 .card .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
@@ -97,46 +100,64 @@ footer a{color:var(--teal)}
 
   <span class="kicker">🎵 SONG NOTES · 歌曲学习</span>
   <h1>歌词学习笔记</h1>
-  <p class="sub">逐句讲解 · 点击词卡听发音 · 🔊 整句跟读<br>
-  每首歌一页手帐，发音包随页下载，<b>断网也能点读</b>。</p>
-
-  <div class="legend">✎ 阅读指南：先通读一句 → 点词卡听单词 → 点 🔊 听整句 → 跟着念。返回列表时，分类展开状态会保留。</div>
+  <p class="sub">跟着原曲逐句唱，点词卡听发音，也可以放慢整句跟读。</p>
 
   <div class="groups" id="groups">
     <section class="group" data-group="thai">
       <button class="group-head" type="button" aria-expanded="true">
         <span class="arrow">▼</span>
         <span>泰语歌 · เพลงไทย</span>
-        <span class="count">4 首</span>
+        <span class="count">7 首</span>
       </button>
       <div class="group-body">
         <a class="card" href="sakwan.html">
-          <div class="th">สักวันหนึ่ง</div>
+          <div class="th" lang="th">สักวันหนึ่ง <span class="payback" lang="en">PAYBACK</span></div>
           <div class="zh">有一天／会有那么一天 · Someday</div>
           <div class="go">开始学习 →</div>
           <div class="desc">电影《初恋这件小事》插曲 · BOYd feat. Marisa。逐句讲解、词卡点读与整句跟读。</div>
           <div class="tags"><span class="tag">泰语歌</span><span class="tag">歌词连读</span><span class="tag">词卡点读</span><span class="tag">离线发音</span></div>
         </a>
         <a class="card" href="maithangkan.html">
-          <div class="th">ไม่ต่างกัน</div>
+          <div class="th" lang="th">ไม่ต่างกัน <span class="payback" lang="en">PAYBACK</span></div>
           <div class="zh">我们都一样 · 25 hours</div>
           <div class="go">开始学习 →</div>
           <div class="desc">电影《教师日记》OST。泰文拼读 + 逐词拆卡 + 语法注，点读泰语发音。</div>
           <div class="tags"><span class="tag">泰语歌</span><span class="tag">逐词拆卡</span><span class="tag">语法注</span><span class="tag">离线发音</span></div>
         </a>
         <a class="card" href="near.html">
-          <div class="th">ใกล้ (Near)</div>
+          <div class="th" lang="th">ใกล้ (Near) <span class="payback" lang="en">PAYBACK</span></div>
           <div class="zh">Scrubb · 近与远</div>
           <div class="go">开始学习 →</div>
           <div class="desc">声调听辨、离线词卡与泰语句型练习，发音直接内嵌在页面里。</div>
           <div class="tags"><span class="tag">泰语歌</span><span class="tag">声调听辨</span><span class="tag">词卡点读</span><span class="tag">内嵌发音</span></div>
         </a>
         <a class="card" href="until-you.html">
-          <div class="th">เธอทำให้รู้</div>
+          <div class="th" lang="th">เธอทำให้รู้ <span class="payback" lang="en">PAYBACK</span></div>
           <div class="zh">Until You · CHEAR NATHAPHON</div>
           <div class="go">开始学习 →</div>
           <div class="desc">PAYBACK 原声带。歌名拆词、发音与跟唱手账；朗读调用设备泰语语音。</div>
           <div class="tags"><span class="tag">泰语歌</span><span class="tag">歌名拆词</span><span class="tag">跟唱手账</span><span class="tag">系统朗读</span></div>
+        </a>
+        <a class="card" href="phut-ching.html">
+          <div class="th" lang="th">พูดจริง</div>
+          <div class="zh">我是认真的 · MEYOU</div>
+          <div class="go">开始学习 →</div>
+          <div class="desc">听听 จริง 如何加强语气，跟着副歌练习把心里话说出口。</div>
+          <div class="tags"><span class="tag">逐词点读</span><span class="tag">原曲跟唱</span><span class="tag">单句循环</span></div>
+        </a>
+        <a class="card" href="i-like-you-the-most.html">
+          <div class="th" lang="th">พี่ชอบหนูที่สุดเลย</div>
+          <div class="zh">我最喜欢你了 · PONCHET feat. VARINZ</div>
+          <div class="go">开始学习 →</div>
+          <div class="desc">从 พี่ 和 หนู 这对称呼，听出泰语告白里的亲昵。</div>
+          <div class="tags"><span class="tag">泰英混唱</span><span class="tag">整句慢读</span><span class="tag">单句循环</span></div>
+        </a>
+        <a class="card" href="melt.html">
+          <div class="th" lang="th">โต๊ะริม</div>
+          <div class="zh">Melt · sarah salola × DoubleBam × JIXGO</div>
+          <div class="go">开始学习 →</div>
+          <div class="desc">三人翻唱版。跟着不同声线，练习描述一眼心动的瞬间。</div>
+          <div class="tags"><span class="tag">逐词点读</span><span class="tag">原曲跟唱</span><span class="tag">单句循环</span></div>
         </a>
       </div>
     </section>

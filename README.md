@@ -14,6 +14,9 @@ GitHub Pages：https://shixiaoying318.github.io/song-learning/
 | ไม่ต่างกัน（我们都一样） | `maithangkan.html` | 25 hours · 电影《教师日记》OST |
 | ใกล้（Near） | `near.html` | Scrubb · 声调听辨，发音内嵌页面 |
 | เธอทำให้รู้（Until You） | `until-you.html` | CHEAR NATHAPHON · PAYBACK 原声带，朗读用系统泰语语音 |
+| พูดจริง（我是认真的） | `phut-ching.html` | MEYOU |
+| พี่ชอบหนูที่สุดเลย（我最喜欢你了） | `i-like-you-the-most.html` | PONCHET feat. VARINZ |
+| โต๊ะริม（Melt） | `melt.html` | sarah salola × DoubleBam × JIXGO 翻唱版 |
 
 ## 使用方式
 
