@@ -513,6 +513,7 @@
     { category: "歌曲教学", sub: "泰语歌", title: "พูดจริง（我是认真的）· MEYOU", desc: "用 จริง 表达认真与强调，跟唱副歌并练习问句。", path: "apps/song/phut-ching.html", visibility: { mode: "all" }, order: 30 },
     { category: "歌曲教学", sub: "泰语歌", title: "พี่ชอบหนูที่สุดเลย（我最喜欢你了）· PONCHET feat. VARINZ", desc: "听懂 พี่ 和 หนู 的亲昵称呼，跟读泰英交替的告白。", path: "apps/song/i-like-you-the-most.html", visibility: { mode: "all" }, order: 31 },
     { category: "歌曲教学", sub: "泰语歌", title: "โต๊ะริม（Melt）· sarah salola × DoubleBam × JIXGO", desc: "三人翻唱版 · 逐句听辨相遇和心动的表达。", path: "apps/song/melt.html", visibility: { mode: "all" }, order: 32 },
+    { category: "歌曲教学", sub: "泰语歌", title: "ไม่เคย（从来没有）· 25 HOURS", desc: "《我的学弟男友2》插曲 · 跟唱两遍主副歌，练习用 ไม่เคย 和 คิดถึง 表达回忆与思念。", path: "apps/song/mai-khoei.html", visibility: { mode: "all" }, order: 33 },
     { category: "程序语言学习", sub: "C#", title: "C# 学习计划", desc: "第一阶段计划与进度表", path: "apps/csharp/plan.html", visibility: { mode: "members" }, order: 4 },
     { category: "兴趣爱好", sub: "练习打卡", title: "网球 · 练习日历", desc: "日历打卡记录每次练习", path: "apps/hobby/index.html?h=tennis", visibility: { mode: "members" }, order: 8 },
     { category: "兴趣爱好", sub: "练习打卡", title: "电吉他 · 练习日历", desc: "日历打卡记录每次练习", path: "apps/hobby/index.html?h=guitar", visibility: { mode: "members" }, order: 9 },

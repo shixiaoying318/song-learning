@@ -17,6 +17,7 @@ GitHub Pages：https://shixiaoying318.github.io/song-learning/
 | พูดจริง（我是认真的） | `phut-ching.html` | MEYOU |
 | พี่ชอบหนูที่สุดเลย（我最喜欢你了） | `i-like-you-the-most.html` | PONCHET feat. VARINZ |
 | โต๊ะริม（Melt） | `melt.html` | sarah salola × DoubleBam × JIXGO 翻唱版 |
+| ไม่เคย（从来没有） | `mai-khoei.html` | 25 HOURS · 《我的学弟男友2》插曲 · 20 句跟唱与逐词点读 |
 
 ## 使用方式
 
