@@ -2,10 +2,10 @@
 <html lang="zh-CN">
 <head>
 <style>html:not([data-site-upload-role="admin"]) [data-admin-upload],html:not([data-site-upload-role="admin"]) input[type="file"]{display:none!important}</style>
-<script src="../../admin-uploads.js?v=20261209a"></script>
+<script src="../../admin-uploads.js?v=20261220-local1"></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Near · 发布原唱与歌词校准</title>
-<script src="../../config.js"></script><script src="../../common.js?v=20261209-publication"></script>
+<script src="../../config.js"></script><script src="../../common.js?v=20261220-local1"></script>
 <script src="song-publication-core.js?v=5"></script>
 <style>
 :root{color-scheme:dark;--bg:#151d23;--panel:#202b32;--ink:#edf3ee;--muted:#a7bbb5;--line:#42564f;--accent:#9ed5bb}
@@ -66,11 +66,38 @@
   await new Promise((resolve,reject)=>{const timer=setTimeout(()=>done(new Error('音频读取超时，请重新选择。')),15000);function done(error){clearTimeout(timer);player.removeEventListener('loadedmetadata',success);player.removeEventListener('error',failed);error?reject(error):resolve();}function success(){duration=player.duration;done();}function failed(){done(new Error('浏览器无法读取这个音频文件。'));}player.addEventListener('loadedmetadata',success,{once:true});player.addEventListener('error',failed,{once:true});player.load();});
   if(!Number.isFinite(duration)||duration>1800)throw new Error('音频时长无效，最长支持 30 分钟。');render();
  }
- async function checkIdentity(){
-  $('identity').textContent='正在检查登录状态…';
-  try{if(!await Site.init())throw new Error('云服务暂时未连接。');const me=await Site.currentUser();admin=me?.role==='admin'&&await Site.canAdminUpload();$('login-panel').hidden=admin;$('admin-panel').hidden=!admin;$('identity').textContent=me?'当前账号没有发布权限，请使用管理员账号。':'请先登录管理员账号，登录后点「重新检查」。';if(admin){online=await currentPublication();if(!file)duration=online?.audio.duration||0;render();try{const result=await Site.requestSongGitSync({action:'status'});$('git-configuration').textContent=result?.ok?'GitHub 已连接，发布后可自动同步。':'GitHub 尚未连接；可先关闭自动同步，只发布云端版本。';}catch(_){$('git-configuration').textContent='GitHub 暂未连接；可先关闭自动同步，只发布云端版本。';}}}
-  catch(error){$('identity').textContent=error.message;status(error.message);}
+ let identityVersion=0;
+ function showPanel(allowed){
+  admin=allowed;$('login-panel').hidden=admin;$('admin-panel').hidden=!admin;
  }
+ async function checkIdentity(force=false){
+  const version=++identityVersion;
+  $('identity').textContent='正在检查登录状态…';
+  try{
+   if(!await Site.init())throw new Error('云服务暂时未连接。');
+   const me=await Site.sessionUser();
+   if(version!==identityVersion)return;
+   const ok=!!me?.uid&&await AdminUploads.check(force);
+   if(version!==identityVersion)return;
+   showPanel(ok);
+   if(!ok){
+    $('identity').textContent=me?'暂未确认发布权限。若刚获得管理员权限，请点「重新检查」。':'请先登录管理员账号，登录后点「重新检查」。';
+    return;
+   }
+   const manifest=await currentPublication();
+   if(version!==identityVersion)return;
+   online=manifest;if(!file)duration=online?.audio.duration||0;render();
+   try{
+    const result=await Site.requestSongGitSync({action:'status'});
+    if(version===identityVersion)$('git-configuration').textContent=result?.ok?'GitHub 已连接，发布后可自动同步。':'GitHub 尚未连接；可先关闭自动同步，只发布云端版本。';
+   }catch(_){if(version===identityVersion)$('git-configuration').textContent='GitHub 暂未连接；可先关闭自动同步，只发布云端版本。';}
+  }catch(error){if(version===identityVersion){$('identity').textContent=error.message;status(error.message);}}
+ }
+ document.addEventListener('site:upload-access',event=>{
+  if(event.detail.allowed){if(!admin)checkIdentity();return;}
+  identityVersion++;showPanel(false);
+  $('identity').textContent='发布权限已失效，请重新登录或点「重新检查」。';
+ });
  async function syncGit(publication){
   const result=await Site.requestSongGitSync({action:'dispatch',revision:publication.revision});
   if(!result?.ok)throw new Error(result?.message||'GitHub 同步暂时未成功。');
@@ -80,7 +107,7 @@
  $('calibration-file').addEventListener('change',async()=>{try{const chosen=$('calibration-file').files[0];if(!chosen)return;if(chosen.size>65536)throw new Error('校准文件过大。');const value=await AdminUploads.readJson(chosen);Core.calibrationCues(value,duration||1800);calibration=value;render();status('已导入 Near 校准，发布后访客将使用这份时间轴。');}catch(error){status(error.message);}});
  try{$('auto-git').checked=localStorage.getItem('nearAutoGitSyncV1')!=='off';}catch(_){}
  $('auto-git').addEventListener('change',()=>{try{localStorage.setItem('nearAutoGitSyncV1',$('auto-git').checked?'on':'off');}catch(_){}});
- $('check-login').addEventListener('click',checkIdentity);
+ $('check-login').addEventListener('click',()=>checkIdentity(true));
  $('retry-git').addEventListener('click',async()=>{if(!lastPublished||busy)return;busy=true;$('retry-git').disabled=true;try{await syncGit(lastPublished);}catch(error){status('云端版本已保留；'+error.message);}finally{busy=false;$('retry-git').disabled=false;render();}});
  $('publish').addEventListener('click',async()=>{
   if(busy||!admin)return;busy=true;$('preview').pause();render();

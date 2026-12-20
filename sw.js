@@ -18,7 +18,7 @@ const CORE = [
   "./song-study.css?v=20261210b",
   "./song-study.js?v=20261210b",
   "./near-publication.json",
-  "./admin-uploads.js?v=20261209a",
+  "./admin-uploads.js?v=20261220-local1",
   "./until-you.html",
   "./phut-ching.html",
   "./i-like-you-the-most.html",

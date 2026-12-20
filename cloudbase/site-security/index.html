@@ -25,6 +25,17 @@
     配置前登录与云同步不可用，下方展示本地兜底内容。
   </div>
 
+  <div id="syncTools">
+    <label title="仅影响此浏览器的语言学习和兴趣打卡进度，仍可在各页点立即同步">
+      <input type="checkbox" id="syncMode">仅手动同步进度
+    </label>
+    <button id="refreshCatalog" type="button">刷新目录</button>
+  </div>
+  <div id="fallback" class="notice warn" role="status" hidden>
+    云端暂不可用，当前显示本机目录。<br>可先使用
+    <a href="https://shixiaoying318.github.io/thai-learning/">泰语独立站</a> ·
+    <a href="https://shixiaoying318.github.io/song-learning/">歌曲独立站</a>
+  </div>
   <div class="shell">
     <aside class="side rise" id="side"></aside>
     <main class="main" id="main"></main>
@@ -36,7 +47,7 @@
 </div>
 
 <script src="config.js"></script>
-<script src="common.js?v=20261216-songs"></script>
+<script src="common.js?v=20261220-local1"></script>
 <script>
 const CAT_ORDER = ["语言学习", "程序语言学习", "歌曲教学", "兴趣爱好", "项目展示", "旅游攻略", "工具"];
 const CAT_ICON = { "语言学习": "🌏", "程序语言学习": "💻", "歌曲教学": "🎵", "兴趣爱好": "🎯", "项目展示": "🧩", "旅游攻略": "🧭", "工具": "🛠️" };
@@ -46,7 +57,7 @@ const SUB_ICON = { "韩语歌": "🇰🇷", "日语歌": "🇯🇵", "泰语歌"
   "韩语": "🇰🇷", "日语": "🇯🇵", "泰语": "🇹🇭", "英语": "🇬🇧", "藏语": "🏔️", "西班牙语": "🇪🇸" };
 let currentUser = null, TABS = [], activeTab = 0;
 
-const esc=Site.escapeHtml;
+const esc=window.Site?.escapeHtml;
 function needLogin(e) { e.preventDefault(); Site.toast("该内容需要登录，正在跳转登录页…"); setTimeout(() => location.href = "login.html", 700); }
 function comingSoon(e) { e.preventDefault(); Site.toast("还在筹备中，敬请期待 ✓", true); }
 
@@ -126,7 +137,7 @@ function renderMain() {
       </div>
       ${TABS.slice(1).map((c, i) => `
         <div class="ovsec" style="animation-delay:${(i + 2) * 70}ms">
-          <h3><span>${c.icon}</span>${c.label}<small style="color:var(--mute);font-weight:400">${c.items.length} 个内容</small>
+          <h3><span>${c.icon}</span>${esc(c.label)}<small style="color:var(--mute);font-weight:400">${c.items.length} 个内容</small>
             <span class="go" onclick="setTab(${i + 1})">进入栏目 →</span></h3>
           ${c.key === "语言学习" ? languageGridHtml(c.items) : `<div class="chips">
             ${c.items.slice().sort((a, b) => (a.order || 0) - (b.order || 0)).map(p =>
@@ -155,8 +166,24 @@ function renderMain() {
   }
 }
 
+let catalogSource, hobbyLookup = false;
+// 新设备仅在打开兴趣页时发现自建项目。已有本机进度时，交由练习页处理合并。
+async function discoverHobbies() {
+  const user = currentUser, source = catalogSource;
+  if (!user || TABS[activeTab]?.key !== "兴趣爱好" || hobbyLookup ||
+      !Site.autoSyncEnabled() || Site.cloudPaused() || navigator.onLine === false ||
+      Site.studyStorage.read("work:" + JSON.stringify([user.uid, "hobby"])) ||
+      Site.cachedLearning(user.uid, "hobby")) return;
+  hobbyLookup = true;
+  try {
+    await Site.loadCloudState("hobby", {uid:user.uid, strict:true});
+    if (currentUser === user && catalogSource === source && Site.localHobbies(user.uid).length)
+      drawCatalog(source, user);
+  } catch (_) { /* 云端不可用时保留已有入口 */ }
+  finally { hobbyLookup = false; }
+}
 function setTab(i) {
-  activeTab = i; renderSide(); renderMain();
+  activeTab = i; renderSide(); renderMain(); discoverHobbies();
   // 记住选中标签:hash(可分享/浏览器后退恢复) + sessionStorage(子页面「回首页」恢复)
   const t = TABS[i];
   if (t) {
@@ -165,72 +192,105 @@ function setTab(i) {
   }
 }
 
-async function render() {
-  document.getElementById("slogan").textContent = Site.CFG.siteSlogan || "";
-  // 顶栏用户区
-  if (!Site.isReady()) {
-    document.getElementById("unconfigured").style.display = Site.configured() ? "none" : "block";
-    document.getElementById("userbox").innerHTML = Site.configured()
-      ? '<span style="color:var(--crimson)">云服务连接失败</span>'
-      : '<a class="btn sm" href="login.html">登录</a>';
-  } else {
-    currentUser = await Site.currentUser();
-    document.getElementById("userbox").innerHTML = currentUser
-      ? `<span>👋 ${esc(currentUser.nickname)}</span>${currentUser.role === "admin" ? '<a class="btn sm gold" href="admin.html">管理台</a>' : ""}<button class="btn sm" onclick="logout()">退出</button>`
-      : '<a class="btn sm gold" href="login.html">登录</a>';
-  }
-
-  // 云端内容，失败时用本地兜底
-  let pages = await Site.fetchPages();
-  if (!pages || !pages.length) pages = Site.SEED_PAGES;
-  // 合并爱好：登录用户在练习页自己添加的爱好，也并进「兴趣爱好」标签
-  if (currentUser) {
-    try {
-      const hs = await Site.loadCloudState("hobby");
-      const mine = hs && hs.data && Array.isArray(hs.data.hobbies) ? hs.data.hobbies : [];
-      mine.filter(h => h.custom).forEach(h => pages.push({
-        _id: "hobby_" + h.id, category: "兴趣爱好", sub: "练习打卡", title: h.name + " · 练习日历",
-        desc: "日历打卡记录每次练习", path: "apps/hobby/index.html?h=" + h.id,
-        visibility: { mode: "members" }, order: 900
-      }));
-    } catch (e) { /* 爱好读取失败不阻塞首页 */ }
-  }
-  // 「仅管理员」与「指定用户」条目对名单外的人完全隐藏（连左侧标签一起消失）；管理员始终可见
-  const isAdmin = !!(currentUser && currentUser.role === "admin");
-  pages = pages.filter(p => {
-    const v = p.visibility || { mode: "all" };
-    if (v.mode === "admin") return isAdmin;
-    if (v.mode === "uids") return isAdmin || !!(currentUser && (v.uids || []).indexOf(currentUser.uid) >= 0);
-    return true; // members 模式仍保留上锁展示，引导游客登录
+function drawCatalog(source, user) {
+  currentUser = user;
+  catalogSource = source;
+  const pages = source.filter(p => {
+    const mode = p.visibility?.mode || "all";
+    return mode === "all" || mode === "members" || Site.pageVisible(p, user);
   });
+  if (user) {
+    for (const h of Site.localHobbies(user.uid)) pages.push({
+      category: "兴趣爱好", sub: "练习打卡", title: h.name + " · 练习日历", desc: "日历打卡记录每次练习",
+      path: "apps/hobby/index.html?h=" + h.id, visibility: {mode:"members"}, order: 900
+    });
+  }
   buildTabs(pages);
-  // 恢复上次选中的标签页:优先 URL hash,其次 sessionStorage
+  activeTab = 0;
   try {
-    const key = decodeURIComponent((location.hash || "").replace(/^#/, "")) || sessionStorage.getItem("portalTab");
-    if (key) { const i = TABS.findIndex(t => t.key === key); if (i >= 0) activeTab = i; }
-  } catch (e) { /* 恢复失败停留在总览 */ }
+    const key = decodeURIComponent(location.hash.slice(1)) || sessionStorage.getItem("portalTab");
+    const match = TABS.findIndex(t => t.key === key);
+    if (match >= 0) activeTab = match;
+  } catch (_) {}
   renderSide();
   renderMain();
+  discoverHobbies();
 }
-
-async function logout() { await Site.signOut(); location.reload(); }
-// 必须先 init 再 render，否则登录态与云端内容读不到
-(async function () {
-  /* 部署错位防护（2026-10-28 真实事故）：本页被误传到子目录时 config.js/common.js 会 404，
-     Site 未定义 → 原先整页空白只剩页脚，用户完全看不出原因。现在直接报错说人话。 */
-  if (typeof Site === "undefined") {
-    const n = document.getElementById("unconfigured");
-    n.style.display = "block";
-    n.innerHTML = "⚠️ <b>config.js / common.js 加载失败（404）</b>：本页面可能被放错了目录，或站点根目录缺少这两个文件。请把本文件放回站点根目录后强刷。";
-    document.getElementById("userbox").innerHTML = "";
-    return;
+const syncMode = document.getElementById("syncMode");
+const refreshButton = document.getElementById("refreshCatalog");
+const fallback = document.getElementById("fallback");
+function updateMode() { syncMode.checked = !Site.autoSyncEnabled(); }
+syncMode.onchange = () => {
+  const ok = Site.setAutoSync(!syncMode.checked);
+  updateMode();
+  Site.toast(!ok ? "此浏览器未允许保存偏好" : syncMode.checked
+    ? "进度保存在本机，点学习页的「立即同步」可更新云端"
+    : "学习进度将自动合并同步", ok);
+};
+let generation = 0;
+async function render(fresh = false) {
+  const request = ++generation;
+  refreshButton.disabled = true;
+  const cached = Site.publicCatalog();
+  const local = cached || Site.SEED_PAGES.filter(p => ["all", "members"].includes(p.visibility.mode));
+  if (!TABS.length) {
+    if (cached || !Site.configured()) drawCatalog(local, null);
+    else document.getElementById("main").textContent = "正在加载目录…";
   }
-  await Site.init(); render();
-})();
+  let user = null, pages = null;
+  try {
+    if (await Site.init()) {
+      const identity = await Site.sessionUser();
+      if (identity) {
+        // 缓存只能省去普通成员的档案查询。管理员权限绝不从本地恢复。
+        const skipRole = !fresh && (Site.cloudPaused() || Site.adminHint(identity.uid) === false);
+        user = skipRole ? { ...identity, role: "member" } : await Site.currentUser();
+      }
+      pages = await Site.fetchPages({ portal: true, user, fresh });
+    }
+  } catch (_) { /* SDK 或网络故障时保留本地目录 */ }
+  if (request !== generation) return;
+  refreshButton.disabled = false;
+  document.getElementById("userbox").innerHTML = user
+    ? `<span>👋 ${esc(user.nickname)}</span>${user.role === "admin" ? '<a class="btn sm gold" href="admin.html">管理台</a>' : ""}<button class="btn sm" onclick="logout()">退出</button>`
+    : '<a class="btn sm gold" href="login.html">登录</a>';
+  fallback.hidden = !!pages || !Site.configured();
+  document.getElementById("unconfigured").style.display = Site.configured() ? "none" : "block";
+  drawCatalog(pages || local, user);
+}
+async function logout() { await Site.signOut(); location.reload(); }
+if (!window.Site?.autoSyncEnabled) {
+  const msg = document.getElementById("unconfigured");
+  msg.style.display = "block";
+  msg.textContent = "目录脚本未加载，请刷新页面或使用独立站。";
+  fallback.hidden = false;
+  document.getElementById("userbox").textContent = "";
+  document.getElementById("syncTools").hidden = true;
+} else {
+  document.getElementById("slogan").textContent = Site.CFG.siteSlogan || "";
+  updateMode();
+  window.addEventListener("site:sync-mode", updateMode);
+  window.addEventListener("site:account-change", () => { generation++; location.reload(); });
+  refreshButton.onclick = () => render(true);
+  render();
+}
 </script>
 <style>
 /* ---------- 两级门户布局：左栏标签页 + 中间信息区 ---------- */
 .wrap{max-width:1180px}
+#syncTools:not([hidden]){display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:6px 18px;margin:8px 4px -8px;font-size:13px;color:var(--mute)}
+#syncTools label,#syncTools button{cursor:pointer;display:inline-flex;align-items:center;min-height:36px;gap:7px}
+#syncTools button{font:inherit;color:var(--gold-soft);background:none;border:none;padding:0}
+#syncTools button:disabled{opacity:.55;cursor:default}
+#fallback[hidden]{display:none}
+#fallback{margin-top:14px}
+#fallback a{color:inherit;text-decoration:underline;white-space:nowrap}
+#syncTools input{margin:0;appearance:none;-webkit-appearance:none;width:32px;height:19px;border:none;background:#9399aa80;background:color-mix(in srgb,var(--mute) 46%,transparent);border-radius:12px;position:relative;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);padding:0;cursor:pointer;transition:background .15s}
+#syncTools input::after{content:"";position:absolute;left:2px;top:2px;width:15px;height:15px;border-radius:50%;background:white;box-shadow:0 1px 3px #0003;transition:transform .15s}
+#syncTools input:checked{background:var(--jade)}
+#syncTools input:checked::after{transform:translateX(13px)}
+#syncTools input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(max-width:500px){.main .mhead{flex-wrap:wrap;gap:3px 10px}.main .mhead h1{font-size:19px}.topbar .userbox{max-width:100%;flex-wrap:wrap;overflow-wrap:anywhere}#syncTools:not([hidden]){justify-content:space-between}}
 .shell{display:flex;gap:18px;margin-top:18px;align-items:flex-start}
 .side{width:212px;flex:none;position:sticky;top:18px;border:1px solid var(--line);border-radius:var(--r);
   background:linear-gradient(180deg,var(--panel),#f2faf7);padding:14px 10px;box-shadow:var(--shadow)}

@@ -11,21 +11,89 @@
   const SDK_URL = "https://static.cloudbase.net/cloudbase-js-sdk/3.8.2/cloudbase.full.js";
 
   let app = null, auth = null, db = null, ready = false, initing = null;
-  // 短时合并同页重复请求；只存在内存，不把账号资料或云端学习数据另存浏览器缓存。
-  const USER_TTL = 30000, CATALOG_TTL = 30000;
-  let userMemo = null, userTask = null, authEpoch = 0;
+  // 缓存只存当前站点的数据。管理员提示用于减少探测，绝不用于授予权限。
+  const USER_TTL = 30000, CATALOG_TTL = 5 * 60000, STUDY_TTL = 30 * 60000;
+  const prefix = "study.v2:" + (CFG.envId || "offline") + ":";
+  let userMemo = null, userTask = null, authEpoch = 0, identityTask = null, observedUid;
   let catalogMemo = null, catalogTask = null, catalogRevision = 0;
-  const learningMemo = new Map(), learningWrites = new Map();
+  const learningMemo = new Map(), learningWrites = new Map(), learningReads = new Map();
   function cloneJson(value) { return JSON.parse(JSON.stringify(value)); }
-  function invalidateCatalog() { catalogMemo = null; catalogTask = null; catalogRevision++; }
-  function resetSessionMemo() {
-    authEpoch++; userMemo = null; userTask = null;
-    invalidateCatalog(); learningMemo.clear();
-    // 在途写入仍保留串行链；清账号缓存不能让后来的新请求越过旧请求。
+  function readLocal(key) {
+    try { return JSON.parse(localStorage.getItem(prefix + key)); } catch (_) { return null; }
   }
-  // 其他标签页登录/退出，以及重新回到本页时，不沿用旧账号的缓存。
-  window.addEventListener("storage", resetSessionMemo);
-  window.addEventListener("focus", resetSessionMemo);
+  function writeLocal(key, value) {
+    try {
+      if (value == null) localStorage.removeItem(prefix + key);
+      else localStorage.setItem(prefix + key, JSON.stringify(value));
+      return true;
+    } catch (_) { return false; }
+  }
+  function notify(type) {
+    if (typeof window.dispatchEvent === "function") window.dispatchEvent(new Event(type));
+  }
+  function recent(entry, maxAge) {
+    const age = entry && Date.now() - entry.at;
+    return !!entry && age >= 0 && age < maxAge;
+  }
+  function autoSyncEnabled() { return readLocal("manual") !== true; }
+  function setAutoSync(enabled) {
+    if (!writeLocal("manual", !enabled)) return false;
+    notify("site:sync-mode");
+    return true;
+  }
+  function adminHint(uid) {
+    const h = readLocal("role-hint");
+    return uid && h && h.uid === uid && recent(h, 30 * 60000) ? h.admin === true : null;
+  }
+  function rememberAdminHint(uid, admin) {
+    if (!uid || uid !== observedUid || adminHint(uid) === admin) return;
+    if (writeLocal("role-hint", { uid, admin: admin === true, at: Date.now() })) notify("site:admin-hint");
+  }
+  function quotaError(e) {
+    const s = [e?.code, e?.message, e?.statusCode, e?.status, e?.error?.code].join(" ");
+    return /ENV_SUSPENDED|ENV_INVALID_STATUS|RESOURCE_EXHAUSTED|quota.*(exceed|exhaust)|\b402\b|超限停服|已停服|资源点.*(不足|耗尽)/i.test(s);
+  }
+  function noteFailure(e) {
+    const quota = quotaError(e);
+    if (!quota && !/network|fetch|timeout|timed out|offline|网络|超时/i.test(String(e?.message || e))) return;
+    if (!quota && readLocal("pause")?.quota && cloudPaused()) return;
+    writeLocal("pause", { at: Date.now(), quota });
+  }
+  function cloudPaused() {
+    const pause = readLocal("pause");
+    return recent(pause, pause?.quota ? 30 * 60000 : 60000);
+  }
+  function resumeCloud() { writeLocal("pause", null); }
+  function invalidateCatalog() {
+    catalogMemo = null; catalogTask = null; catalogRevision++;
+    writeLocal("catalog", null);
+  }
+  function resetSessionMemo() {
+    authEpoch++; userMemo = null; userTask = null; identityTask = null; observedUid = undefined;
+    catalogMemo = null; catalogTask = null; catalogRevision++;
+    learningMemo.clear(); learningReads.clear();
+  }
+  function accountChanged(broadcast) {
+    resetSessionMemo();
+    if (broadcast) {
+      writeLocal("role-hint", null);
+      writeLocal("account", Date.now() + ":" + Math.random());
+    }
+    notify("site:account-change");
+  }
+  window.addEventListener("storage", function (e) {
+    if (!e || e.key === null || e.key === prefix + "account") accountChanged(false);
+    else if (e.key === prefix + "manual") notify("site:sync-mode");
+    else if (e.key === prefix + "role-hint") notify("site:admin-hint");
+    else if (e.key === prefix + "catalog") { catalogMemo = null; catalogTask = null; catalogRevision++; }
+  });
+  window.addEventListener("online", function () { if (!readLocal("pause")?.quota) resumeCloud(); });
+  // 焦点变化只校验 SDK 身份，不读取 users 表。学习计时心跳等 storage 事件不刷新角色。
+  function checkIdentity() {
+    if (ready && observedUid !== undefined) sessionUser().catch(function () {});
+  }
+  window.addEventListener("focus", checkIdentity);
+  window.addEventListener("pageshow", function (e) { if (e.persisted) checkIdentity(); });
 
   /* ---------- 基础 ---------- */
   function sdkLoaded() { return typeof window.cloudbase !== "undefined"; }
@@ -50,7 +118,7 @@
         s.onload = res;
         s.onerror = res;
         document.head.appendChild(s);
-        setTimeout(res, 12000); // 超时兜底
+        setTimeout(res, 5000); // CDN 不可达时释放本机练习界面
       });
     }
     if (!sdkLoaded()) return false;
@@ -90,7 +158,10 @@
   /* 有错误则抛错，否则返回负载 */
   function req(r) {
     const err = asError(r);
-    if (err) throw (err instanceof Error) ? err : new Error(err.message || err.code || String(err));
+    if (err) {
+      noteFailure(err);
+      throw err instanceof Error ? err : Object.assign(new Error(err.message || err.code || String(err)), {code: err.code, status: err.status || err.statusCode});
+    }
     return unwrap(r);
   }
   /* 把查询结果统一成行数组 */
@@ -160,29 +231,47 @@
   function isDupErr(e) { return /duplicate|unique/i.test((e && (e.message || e.code)) || ""); }
 
   /* ---------- 登录态 ---------- */
-  async function readCurrentUser() {
+  async function readIdentity() {
+    const raw = req(await auth.getSession());
+    if (!raw?.session) return null;
+    // 优先用 SDK 当前会话中已有的身份，角色仍需 users / is_admin 实时验证。
+    const result = raw.session.user?.id ? raw.session.user : req(await auth.getUser());
+    const u = result?.user || result;
+    if (!u?.id) return null;
+    const meta = u.user_metadata || {};
+    return { uid: u.id, email: u.email || "",
+      nickname: meta.name || meta.nickName || (u.email || "").split("@")[0] };
+  }
+  async function sessionUser() {
     if (!ready) return null;
+    const epoch = authEpoch;
+    if (!identityTask) {
+      const request = readIdentity().then(user => {
+        if (epoch !== authEpoch) return null;
+        const uid = user ? user.uid : null;
+        if (observedUid !== undefined && observedUid !== uid) {
+          accountChanged(false);
+          return null;
+        }
+        observedUid = uid;
+        return user;
+      }).catch(e => { noteFailure(e); return null; });
+      identityTask = request;
+      request.finally(() => { if (identityTask === request) identityTask = null; });
+    }
+    const identity = await identityTask;
+    return epoch === authEpoch && identity ? cloneJson(identity) : null;
+  }
+  async function readCurrentUser() {
+    const identity = await sessionUser();
+    if (!identity) return null;
+    let profile;
     try {
-      const s = await auth.getSession();
-      const session = (s && s.data && s.data.session) || (s && s.session) || null;
-      if (!session) return null;
-      const u = await auth.getUser();
-      const user = (u && u.data && u.data.user) || (u && u.user) || u || null;
-      if (!user || !user.id) return null;
-      const uid = user.id;
-      let role = "member", nickname = "";
-      try {
-        const rows = toRows(await db.from("users").select("*").eq("uid", uid).limit(1));
-        if (rows.length) { role = rows[0].role || "member"; nickname = rows[0].nickname || ""; }
-      } catch (e) { /* users 行缺失时按普通成员处理 */ }
-      const meta = user.user_metadata || {};
-      return {
-        uid,
-        email: user.email || "",
-        nickname: nickname || meta.name || meta.nickName || (user.email || "").split("@")[0],
-        role
-      };
-    } catch (e) { return null; }
+      const rows = toRows(await db.from("users").select("*").eq("uid", identity.uid).limit(1));
+      profile = rows[0];
+      rememberAdminHint(identity.uid, profile?.role === "admin");
+    } catch (e) { noteFailure(e); }
+    return Object.assign(identity, { role: profile?.role || "member", nickname: profile?.nickname || identity.nickname });
   }
 
   async function currentUser() {
@@ -208,14 +297,20 @@
     resetSessionMemo();
     const fn = auth.signInWithPassword || auth.signIn;
     const result = req(await Reflect.apply(fn, auth, [{ username: email, password }]));
-    resetSessionMemo();
+    accountChanged(true);
     return result;
   }
 
   async function canAdminUpload() {
-    if (!await init()) return false;
-    try { return req(await db.rpc('is_admin')) === true; }
-    catch (_) { return false; }
+    if (!await init() || !await sessionUser()) return false;
+    const epoch = authEpoch;
+    try {
+      const admin = req(await db.rpc('is_admin'));
+      if (epoch !== authEpoch) return false;
+      if (typeof admin === "boolean") resumeCloud();
+      return admin === true;
+    }
+    catch (e) { noteFailure(e); return false; }
   }
 
   async function requireAdminUpload() {
@@ -226,7 +321,7 @@
     resetSessionMemo();
     if (!ready) return;
     try { await auth.signOut(); } catch (e) { console.warn(e); }
-    finally { resetSessionMemo(); }
+    finally { accountChanged(true); }
   }
 
   /* ---------- 忘记密码重置（邮箱验证码通道，SDK 原生能力） ----------
@@ -250,6 +345,7 @@
   /* 登录失败文案：后端对「未注册 / 密码错」本就统一回 invalid_username_or_password
      （防止拿邮箱逐个试探哪些注册过），前端照做不区分，只单独认限流与网络两类 */
   function loginErrText(e) {
+    if (quotaError(e)) return "云服务额度已用完，请稍后再试。本机学习记录会保留。";
     const s = ((e && e.code) || "") + " " + ((e && e.message) || "");
     if (/rate|limit|too many|frequent|频繁|captcha/i.test(s)) return "尝试太频繁，被限流了，稍等一会再试";
     if (/network|fetch|timeout|网络|超时/i.test(s)) return "网络连接不稳，检查下网络再试";
@@ -309,7 +405,7 @@
           .eq("id", Number(opts.inviteDocId)));
       } catch (e) { console.warn("邀请码标记失败", e); }
     }
-    resetSessionMemo();
+    accountChanged(true);
     return me;
   }
 
@@ -324,10 +420,30 @@
     return false;
   }
 
+  // 只持久化公开目录和成员锁定条目，管理员、名单条目和自定义爱好不写入公共缓存。
+  // 只有全量目录经确认没有额外可见项时才可在该访问范围直接复用。
+  function publicCatalog() {
+    const cached = readLocal("catalog");
+    if (!cached || !Array.isArray(cached.rows)) return null;
+    return cached.rows.filter(p => p && (p.visibility?.mode === "all" || p.visibility?.mode === "members"));
+  }
+  function storePublicCatalog(rows, user) {
+    const safe = rows.filter(p => ["all", "members"].includes(p.visibility.mode)).map(p => ({
+      category: p.category, sub: p.sub, title: p.title, desc: p.desc, path: p.path, order: p.order,
+      visibility: { mode: p.visibility.mode }
+    }));
+    const extra = rows.some(p => !["all", "members"].includes(p.visibility.mode) && pageVisible(p, user));
+    writeLocal("catalog", { at: Date.now(), rows: safe, audience: extra ? null : (user?.uid || "guest") });
+  }
   async function fetchPages(options) {
     if (!ready) return null;
     const requestEpoch = authEpoch;
     const fresh = options && options.fresh;
+    if (options?.portal && !fresh) {
+      const cached = readLocal("catalog");
+      if (recent(cached, CATALOG_TTL) && cached.audience === (options.user?.uid || "guest") && Array.isArray(cached.rows)) return publicCatalog();
+      if (cloudPaused()) return null;
+    }
     if (!fresh && catalogMemo && Date.now() - catalogMemo.at < CATALOG_TTL) return cloneJson(catalogMemo.rows);
     if (!catalogTask || fresh) {
       const revision = catalogRevision;
@@ -335,9 +451,15 @@
         try {
           const rows = toRows(await db.from("pages").select("*").limit(100))
             .map(mapPageRow).sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
-          if (revision === catalogRevision) catalogMemo = { at: Date.now(), rows: rows };
+          if (revision === catalogRevision) {
+            catalogMemo = { at: Date.now(), rows: rows };
+            if (options?.portal) {
+              storePublicCatalog(rows, options.user);
+              if (fresh) resumeCloud();
+            }
+          }
           return rows;
-        } catch (e) { console.warn("pages 读取失败", e); return null; }
+        } catch (e) { noteFailure(e); console.warn("pages 读取失败", e); return null; }
       })();
       catalogTask = task;
       task.finally(function () { if (catalogTask === task) catalogTask = null; });
@@ -348,71 +470,135 @@
   }
 
   /* ---------- 学习数据云同步 ---------- */
-  function learningKey(uid, appName) { return JSON.stringify([uid, appName]); }
+  function learningKey(uid, appName) { return "cloud:" + JSON.stringify([uid, appName]); }
   function learningSignature(data) {
-    // 更新时间与选中页签不是学习增量；仅它们变化时无需重写整份存档。
+    if (!data) return "";
     const content = Object.assign({}, data);
     delete content.updatedAt; delete content.activeTab;
-    return JSON.stringify(content);
+    return JSON.stringify(content, function (key, item) {
+      if (!item || Array.isArray(item) || typeof item !== "object") return item;
+      const sorted = Object.create(null);
+      Object.keys(item).sort().forEach(k => { sorted[k] = item[k]; });
+      return sorted;
+    });
   }
-  async function loadCloudState(appName) {
-    if (!ready) return null;
-    const me = await currentUser();
-    if (!me) return null;
-    try {
-      const rows = toRows(await db.from("learning_data").select("*")
-        .eq("owner_id", me.uid).eq("app", appName).limit(1));
-      const doc = rows.length ? mapLearningRow(rows[0]) : null;
-      learningMemo.set(learningKey(me.uid, appName), doc
-        ? { id: doc.id, signature: learningSignature(doc.data) } : { id: null, signature: null });
+  function rememberDoc(uid, name, doc) {
+    const key = learningKey(uid, name);
+    const entry = { at: Date.now(), doc: doc ? { id: doc.id, updatedAt: doc.updatedAt, data: cloneJson(doc.data) } : null };
+    learningMemo.set(key, entry);
+    // 本地存储不足时不要让下次读取误以为旧缓存仍是最新。
+    if (!writeLocal(key, entry)) writeLocal(key, null);
+  }
+  function cachedLearning(uid, name) {
+    if (!uid || uid !== observedUid) return null;
+    const key = learningKey(uid, name);
+    const disk = readLocal(key), memo = learningMemo.get(key);
+    const entry = !memo || disk?.at > memo.at ? disk : memo;
+    if (!entry || !Number.isFinite(entry.at) || !(entry.doc === null || (entry.doc?.data && typeof entry.doc.data === "object"))) return null;
+    return cloneJson(entry);
+  }
+  async function readStudyRow(uid, appName, epoch) {
+    const key = learningKey(uid, appName);
+    if (learningReads.has(key)) return learningReads.get(key);
+    const task = (async () => {
+      const result = await db.from("learning_data").select("*")
+        .eq("owner_id", uid).eq("app", appName).limit(1);
+      if (req(result) == null) throw new Error("未收到存档查询结果");
+      const rows = toRows(result);
+      if (epoch !== authEpoch || observedUid !== uid) throw new Error("账号已切换");
+      const row = rows[0];
+      const value = row && parseJson(row.data, null);
+      if (row && (row.owner_id !== uid || row.app !== appName || row.id == null ||
+          !value || typeof value !== "object" || Array.isArray(value))) {
+        throw new Error("云端存档格式异常");
+      }
+      const doc = row ? mapLearningRow(row) : null;
+      rememberDoc(uid, appName, doc);
       return doc;
-    } catch (e) { return null; }
+    })();
+    learningReads.set(key, task);
+    try { return await task; }
+    finally { if (learningReads.get(key) === task) learningReads.delete(key); }
   }
-
-  async function saveCloudState(appName, state) {
-    if (!ready) return false;
+  async function loadCloudState(appName, options = {}) {
+    const epoch = authEpoch;
+    try {
+      const me = await sessionUser();
+      if (!me || epoch !== authEpoch || (options.uid && options.uid !== me.uid)) throw new Error("登录状态已改变");
+      const key = learningKey(me.uid, appName);
+      if (learningWrites.has(key)) await learningWrites.get(key);
+      if (epoch !== authEpoch) throw new Error("账号已切换");
+      const entry = cachedLearning(me.uid, appName);
+      if (!options.fresh && recent(entry, STUDY_TTL)) return entry.doc;
+      if (cloudPaused() && !options.fresh) throw new Error("云服务暂不可用");
+      const doc = await readStudyRow(me.uid, appName, epoch);
+      if (options.fresh) resumeCloud();
+      return doc ? cloneJson(doc) : null;
+    } catch (e) {
+      noteFailure(e);
+      if (options.strict) throw e;
+      return null;
+    }
+  }
+  async function saveCloudState(appName, state, options = {}) {
+    const epoch = authEpoch;
     let snapshot;
-    try { snapshot = cloneJson(state); } catch (e) { return false; }
-    const me = await currentUser();
-    if (!me) return false;
-    const key = learningKey(me.uid, appName), epoch = authEpoch;
-    // 同一份存档串行写入，避免并行的旧请求比新请求更晚落库。
+    try { snapshot = cloneJson(state); } catch (_) { return false; }
+    if (!ready || !snapshot || (cloudPaused() && !options.fresh)) return false;
+    const me = await sessionUser();
+    if (!me || epoch !== authEpoch || (options.uid && options.uid !== me.uid)) return false;
+    const key = learningKey(me.uid, appName);
+    // 每个账号、每种练习按序保存，读失败绝不能当成空档案插入。
     const prior = learningWrites.get(key) || Promise.resolve();
-    const task = prior.catch(function () {}).then(async function () {
-      if (epoch !== authEpoch) return false;
+    const task = prior.catch(() => {}).then(async function () {
+      if (epoch !== authEpoch || observedUid !== me.uid) return false;
       try {
-        let memo = learningMemo.get(key);
-        if (!memo) {
-          const rows = toRows(await db.from("learning_data").select("*")
-            .eq("owner_id", me.uid).eq("app", appName).limit(1));
-          const doc = rows.length ? mapLearningRow(rows[0]) : null;
-          memo = doc ? { id: doc.id, signature: learningSignature(doc.data) } : { id: null, signature: null };
+        let entry = cachedLearning(me.uid, appName);
+        if (learningReads.has(key) || !entry || (entry.doc && entry.doc.id == null)) {
+          await readStudyRow(me.uid, appName, epoch);
+          entry = cachedLearning(me.uid, appName);
         }
-        if (epoch !== authEpoch) return false;
-        learningMemo.set(key, memo);
-        const signature = learningSignature(snapshot);
-        if (memo.signature === signature) return true;
-        let r;
-        if (memo.id != null) {
-          r = await db.from("learning_data")
-            .update({ data: snapshot, updated_at: Date.now() })
-            .eq("id", Number(memo.id)).eq("owner_id", me.uid).eq("app", appName);
+        if (epoch !== authEpoch || !entry) return false;
+        const doc = entry.doc;
+        if (learningSignature(doc?.data) === learningSignature(snapshot)) return true;
+        if (options.expected !== undefined && learningSignature(doc?.data) !== options.expected) return false;
+        const now = Date.now();
+        let id = doc?.id;
+        if (id != null) {
+          const updated = await db.from("learning_data")
+            .update({ data: snapshot, updated_at: now })
+            .eq("id", Number(id)).eq("owner_id", me.uid).eq("app", appName);
+          req(updated);
+          // SDK 普通更新不返回受影响行数。只将缺少响应或显式 error 视为失败。
+          if (!updated) throw new Error("云端未确认更新");
         } else {
-          r = await db.from("learning_data").insert({
-            owner_id: me.uid, app: appName, data: snapshot, updated_at: Date.now()
+          const result = await db.from("learning_data").insert({
+            owner_id: me.uid, app: appName, data: snapshot, updated_at: now
           });
+          if (!result) throw new Error("云端未确认保存");
+          const inserted = toRows(result);
+          id = inserted[0]?.id;
         }
-        // 成功判定只看 error，不看返回行数
-        if (asError(r)) { learningMemo.delete(key); console.warn("云同步失败", asError(r)); return false; }
-        // 插入未返回 id 的 SDK 版本不猜测行号：下次再定位一次，然后长期复用。
-        if (memo.id != null && epoch === authEpoch) learningMemo.set(key, { id: memo.id, signature: signature });
-        else learningMemo.delete(key);
+        if (epoch !== authEpoch || observedUid !== me.uid) return false;
+        rememberDoc(me.uid, appName, {id, updatedAt: now, data: snapshot});
         return true;
-      } catch (e) { learningMemo.delete(key); console.warn("云同步失败", e); return false; }
+      } catch (e) {
+        noteFailure(e);
+        learningMemo.delete(key);
+        writeLocal(key, null);
+        return false;
+      }
     });
     learningWrites.set(key, task);
-    task.finally(function () { if (learningWrites.get(key) === task) learningWrites.delete(key); });
-    return task;
+    try { return await task; }
+    finally { if (learningWrites.get(key) === task) learningWrites.delete(key); }
+  }
+
+  // 首页只查看已验证账号的本地爱好，进入打卡页才做云端同步。
+  function localHobbies(uid) {
+    if (!uid || uid !== observedUid) return [];
+    const data = readLocal("work:" + JSON.stringify([uid, "hobby"]))?.data || cachedLearning(uid, "hobby")?.doc?.data;
+    return Array.isArray(data?.hobbies) ? data.hobbies.filter(h => h?.custom && /^c[a-zA-Z0-9-]{1,64}$/.test(h.id) && typeof h.name === "string") : [];
   }
 
   /* ---------- 管理台辅助（rdb 语法不出 common.js） ---------- */
@@ -435,7 +621,7 @@
   }
   async function seedPages() {
     const existing = await fetchPages({ fresh: true });
-    if (existing && existing.length) return 0;
+    if (!existing || existing.length) return 0;
     let ok = 0;
     for (const p of SEED_PAGES) {
       try { req(await db.from("pages").insert(pageToRow(p))); ok++; } catch (e) { break; }
@@ -539,12 +725,15 @@
   window.Site = {
     CFG, init, isReady, configured,
     escapeHtml, safePagePath,
-    currentUser, signInWithEmail, signOut,
+    currentUser, sessionUser, signInWithEmail, signOut,
+    adminHint, rememberAdminHint, autoSyncEnabled, setAutoSync,
+    cloudPaused, quotaError, publicCatalog, localHobbies,
     canAdminUpload, requireAdminUpload,
     requestPasswordReset, pwdPolicyOk, loginErrText,
     requestEmailCode, checkInviteCode, completeSignUp,
     pageVisible, fetchPages, SEED_PAGES,
-    loadCloudState, saveCloudState,
+    loadCloudState, saveCloudState, cachedLearning, learningSignature,
+    studyStorage: { read: readLocal, write: writeLocal, prefix },
     songPublicationStorage: function () { return app ? app.storage.from('song-publications') : null; },
     requestSongGitSync: async function (data) {
       if (!ready) throw new Error('云服务尚未连接');
