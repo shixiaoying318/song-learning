@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-song-edition="standalone">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
+<title>IF YOU</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap');
+
+:root{
+  --paper:#fffdf3;
+  --ink:#26221c;
+  --gold:#e0a100;        /* 霓虹琥珀 */
+  --sky:#3a6ea5;         /* 罗马音蓝 */
+  --leaf:#b45309;        /* 频率chip琥珀 */
+  --brick:#c62f21;       /* 应援红 */
+  --pencil:#8d8577;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  min-height:100vh;
+  padding:56px 16px 90px;
+  background:
+    radial-gradient(1100px 700px at 78% -10%, rgba(224,161,0,.28) 0%, transparent 55%),
+    radial-gradient(1300px 860px at 22% -14%, #3b2d4f 0%, #241c33 42%, #14101c 100%);
+  font-family:'Noto Sans KR','Microsoft YaHei',sans-serif;
+  color:var(--ink);
+}
+
+/* ========== 纸张(方眼纸) ========== */
+.paper{
+  position:relative;
+  width:min(960px,96vw);
+  margin:0 auto;
+  padding:62px 58px 70px 78px;
+  background:
+    repeating-linear-gradient(0deg, rgba(120,110,160,.07) 0 1px, transparent 1px 26px),
+    repeating-linear-gradient(90deg, rgba(120,110,160,.07) 0 1px, transparent 1px 26px),
+    var(--paper);
+  border-radius:3px 5px 4px 6px;
+  box-shadow:
+    0 1px 2px rgba(0,0,0,.4),
+    0 20px 46px rgba(0,0,0,.55),
+    inset 0 0 90px rgba(224,161,0,.06);
+  transform:rotate(-.25deg);
+}
+.paper::before{
+  content:"";position:absolute;inset:16px;
+  border:1.5px solid rgba(224,161,0,.34);border-radius:3px;pointer-events:none;
+}
+.paper::after{
+  content:"";position:absolute;inset:21px;
+  border:1px solid rgba(198,47,33,.16);border-radius:2px;pointer-events:none;
+}
+/* 黑黄警戒胶带 */
+.tape{position:absolute;height:30px;width:150px;overflow:hidden;z-index:2;
+  background:repeating-linear-gradient(45deg,#f5c400 0 10px,#1c1a17 10px 20px);
+  box-shadow:0 2px 8px rgba(0,0,0,.35);opacity:.92;}
+.tape.t1{top:-12px;left:98px;transform:rotate(-5deg);}
+.tape.t2{top:-10px;right:90px;transform:rotate(4deg);}
+.doodle{position:absolute;color:rgba(141,133,119,.6);user-select:none;pointer-events:none;z-index:1;}
+.doodle.d1{top:120px;right:48px;font-size:26px;transform:rotate(12deg);}
+.doodle.d2{bottom:44px;left:62px;font-size:19px;transform:rotate(-10deg);}
+
+/* ========== 页眉 ========== */
+.hdr{position:relative;margin-bottom:6px;z-index:1;}
+.kicker{display:inline-block;font-size:13px;letter-spacing:2px;color:var(--brick);
+  border:1.4px solid rgba(198,47,33,.45);border-radius:99px;padding:4px 14px;margin-bottom:14px;
+  background:rgba(198,47,33,.06);}
+h1{font-family:'Black Han Sans','Noto Sans KR','Microsoft YaHei',sans-serif;
+  font-size:50px;line-height:1.35;letter-spacing:2px;color:var(--ink);font-weight:400;
+  display:inline-block;transform:rotate(-.6deg);}
+h1 .hana{font-size:30px;margin-left:12px;display:inline-block;transform:rotate(10deg);}
+h1 ruby rt{font-size:15px;letter-spacing:2px;color:var(--brick);font-family:'Noto Sans KR',sans-serif;}
+.sub{font-size:15.5px;color:var(--pencil);margin-top:10px;letter-spacing:.3px;line-height:1.85;}
+.sub b{color:var(--brick);font-weight:500;}
+.sub .rom{color:var(--sky);font-style:italic;}
+
+/* ========== 阅读指南 ========== */
+.legend{position:relative;margin:26px 0 8px;padding:20px 18px 16px;
+  border:1.6px dashed rgba(224,161,0,.55);border-radius:10px;
+  background:rgba(255,246,220,.55);font-size:14px;z-index:1;}
+.cap{position:absolute;top:-12px;left:18px;background:var(--paper);
+  padding:0 8px;color:var(--pencil);font-size:14px;letter-spacing:1px;}
+.legend p{line-height:1.95;color:#5c5142;margin:3px 0;}
+.legend b{color:var(--ink);}
+.legend .cy{color:var(--brick);font-weight:500;}
+.legend .rom{color:var(--sky);font-style:italic;}
+.legend .kn{color:var(--leaf);font-weight:700;}
+.demo-row{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;}
+.demo-card{flex:0 0 auto;}
+
+/* ========== 章节标题 ========== */
+.sec{margin:36px 0 4px;display:inline-block;font-size:21px;font-weight:700;color:var(--ink);
+  background:linear-gradient(transparent 58%, rgba(245,196,0,.62) 58%, rgba(245,196,0,.62) 94%, transparent 94%);
+  padding:0 10px;transform:rotate(-.4deg);
+  font-family:'Noto Sans KR','Microsoft YaHei',sans-serif;letter-spacing:1px;}
+
+/* ========== 歌词行 ========== */
+.ln{position:relative;margin-top:26px;z-index:1;}
+.no{position:absolute;left:-48px;top:8px;font-size:13px;color:rgba(141,133,119,.75);}
+.jp-line{font-family:'Noto Sans KR','Microsoft YaHei',sans-serif;
+  font-size:25px;line-height:2.2;font-weight:700;color:var(--ink);letter-spacing:.5px;}
+.rom-line{font-size:13.5px;line-height:1.85;color:var(--sky);font-style:italic;
+  margin-top:4px;letter-spacing:.4px;}
+.zh-line{font-size:14px;line-height:1.75;color:var(--pencil);margin-top:1px;}
+.note{font-size:13px;line-height:1.8;color:#6f6350;margin-top:9px;
+  padding:7px 11px;background:rgba(255,238,196,.5);border-radius:6px;}
+.note b{color:var(--brick);font-weight:500;}
+.say{cursor:pointer;border:1.2px solid rgba(198,47,33,.4);background:rgba(198,47,33,.07);
+  color:var(--brick);border-radius:99px;font-size:12px;padding:2px 10px;margin-left:8px;
+  vertical-align:middle;user-select:none;font-family:inherit;transition:background .15s;}
+.say:hover{background:rgba(198,47,33,.18);}
+.say:active{transform:scale(.95);}
+.say.playing,.w.playing,.fw.playing{animation:pulse .9s ease-in-out infinite;}
+@keyframes pulse{50%{transform:scale(1.07);box-shadow:0 0 0 5px rgba(198,47,33,.16);}}
+
+/* ========== 词卡 ========== */
+.words{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px;}
+.w{background:#fffef8;border:1.4px solid rgba(224,161,0,.42);border-radius:10px;
+  padding:7px 13px 8px;text-align:center;min-width:76px;max-width:230px;
+  box-shadow:0 2px 5px rgba(70,50,10,.09);cursor:pointer;
+  display:flex;flex-direction:column;gap:1px;transition:box-shadow .15s,transform .15s;}
+.w:hover{box-shadow:0 4px 12px rgba(70,50,10,.18);transform:translateY(-1px);}
+.w-jp{font-family:'Noto Sans KR','Microsoft YaHei',sans-serif;
+  font-size:20px;line-height:1.6;font-weight:700;color:var(--ink);letter-spacing:.5px;}
+.w-kn{font-size:13px;line-height:1.55;color:var(--leaf);font-weight:700;letter-spacing:.5px;}
+.w-rom{font-size:11px;line-height:1.5;color:var(--sky);font-style:italic;letter-spacing:.3px;}
+.w-zh{font-size:12.5px;line-height:1.5;color:#5c5142;margin-top:1px;}
+.w.big{border-color:rgba(198,47,33,.5);background:#fffaf3;}
+
+/* 终章高亮行 */
+.ln.fin{border-left:3.5px solid var(--brick);padding:8px 12px 10px 14px;margin-left:-14px;
+  background:linear-gradient(90deg, rgba(245,196,0,.3), rgba(245,196,0,.05) 70%, transparent);
+  border-radius:0 8px 8px 0;}
+
+/* ========== 副歌便利贴 ========== */
+.sec-chorus{position:relative;margin-top:38px;padding:30px 26px 22px;
+  background:linear-gradient(180deg,#fff4d2,#ffe9ac);border-radius:4px;
+  box-shadow:0 6px 18px rgba(0,0,0,.28);transform:rotate(.3deg);z-index:1;}
+.sec-chorus .cap{background:transparent;}
+.sec-chorus .note{background:rgba(255,255,255,.6);}
+.sec-chorus .w{background:#fffef6;}
+
+/* ========== 重复段折叠 ========== */
+.repeat{margin-top:22px;border:1.6px dashed rgba(224,161,0,.55);border-radius:10px;
+  background:rgba(255,246,220,.35);}
+.repeat summary{cursor:pointer;padding:12px 16px;font-size:14px;line-height:1.75;
+  color:#8a7a5c;list-style:none;user-select:none;}
+.repeat summary::-webkit-details-marker{display:none;}
+.repeat summary::before{content:"▸ ";color:var(--gold);font-weight:700;}
+.repeat[open] summary::before{content:"▾ ";}
+.repeat[open] summary{border-bottom:1.4px dashed rgba(224,161,0,.36);}
+.repeat .rbody{padding:2px 18px 16px;}
+.repeat .no{display:none;}
+
+/* ========== 高频词 ========== */
+.freq{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px;}
+.fw{background:#fffdf4;border:1.4px solid rgba(180,83,9,.4);border-radius:99px;
+  padding:5px 14px;display:inline-flex;align-items:baseline;gap:7px;cursor:pointer;
+  box-shadow:0 2px 5px rgba(70,50,10,.07);}
+.fw:hover{background:#fdf6e3;}
+.fw b{font-family:'Noto Sans KR','Microsoft YaHei',sans-serif;font-size:16px;font-weight:700;color:var(--ink);}
+.fw i{font-style:normal;font-size:12px;color:var(--leaf);font-weight:700;}
+.fw s{text-decoration:none;font-size:12.5px;color:#5c5142;}
+.fw em{font-style:normal;font-size:11px;color:#fff;background:var(--brick);
+  border-radius:99px;padding:1px 7px;opacity:.85;}
+
+.foot{margin-top:26px;font-size:12.5px;color:rgba(141,133,119,.95);line-height:1.75;z-index:1;position:relative;}
+
+/* ========== 响应式 & 打印 ========== */
+@media (max-width:680px){
+  body{padding:26px 8px 60px;}
+  .paper{padding:46px 18px 52px 24px;transform:none;}
+  .paper::before,.paper::after{inset:8px;}
+  .no{display:none;}
+  h1{font-size:32px;letter-spacing:1px;}
+  h1 ruby rt{font-size:12px;}
+  .jp-line{font-size:20px;line-height:2.1;}
+  .w{min-width:68px;padding:6px 10px 7px;}
+  .w-jp{font-size:18px;}
+  .tape.t1{left:28px;}
+  .doodle.d1{right:12px;}
+  .sec-chorus{padding:22px 13px 16px;transform:none;}
+}
+@media print{
+  body{background:#fff;padding:0;}
+  .paper{box-shadow:none;transform:none;width:100%;border-radius:0;}
+  .paper::before,.paper::after{border-color:rgba(224,161,0,.35);}
+  .tape,.doodle{display:none;}
+  .repeat,.say{display:none;}
+  .sec-chorus{transform:none;box-shadow:none;border:1.5px solid rgba(224,161,0,.45);}
+  .w:hover{transform:none;}
+}
+</style>
+<style>
+/* 歌曲风格化:幽灵字+主题图案+标题Swipe */
+.ghost{position:fixed;top:5vh;right:.5vw;z-index:-1;font-family:'Black Han Sans','Zen Kaku Gothic New','Noto Sans KR',sans-serif;font-size:min(21vw,270px);line-height:.95;writing-mode:vertical-rl;letter-spacing:.02em;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.07);pointer-events:none;user-select:none;}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 88px,rgba(255,255,255,.045) 88px 89px),radial-gradient(760px 300px at 50% -8%,rgba(255,255,255,.05),transparent 70%);}
+h1{background:linear-gradient(transparent 60%,rgba(207,216,220,0.17) 60%,rgba(207,216,220,0.17) 94%,transparent 94%);}
+@media(max-width:760px){.ghost{display:none}}
+@media print{.ghost,body::before{display:none}}
+</style>
+<style>
+/* 皮肤:kraft */
+body[class*=skin-]{--sk1:#e0a100;--sk2:#3a6ea5;--sk3:#f5c400;--sk4:#c62f21;--sk5:#241c33;--sk6:#14101c;--skA08:rgba(224,161,0,.08);--skA16:rgba(224,161,0,.16);--skA28:rgba(224,161,0,.28);--skA45:rgba(224,161,0,.45);--skA55:rgba(224,161,0,.55);--skG10:rgba(255,255,255,.10);--skG12:rgba(255,255,255,.12);}
+body.skin-kraft{background:
+  radial-gradient(900px 500px at 20% -8%, rgba(255,250,235,.5), transparent 60%),
+  linear-gradient(180deg,#b98d5e,#9a7248);
+  --paper:#f3e6c8;--ink:#3d2c1a;--pencil:#7c6647;}
+body.skin-kraft .paper{background:
+  repeating-linear-gradient(0deg, transparent 0 30px, rgba(122,90,50,.16) 30px 31px),
+  var(--paper);
+  border:1px solid #8a6a42;box-shadow:0 18px 40px rgba(60,35,10,.45);}
+body.skin-kraft .paper::before{border:1.5px dashed rgba(122,90,50,.5);}
+body.skin-kraft .paper::after{inset:auto;left:auto;top:26px;right:34px;width:108px;height:108px;
+  border:2px solid rgba(150,60,40,.4);border-radius:50%;
+  background:radial-gradient(circle, transparent 55%, rgba(150,60,40,.14) 56%);}
+body.skin-kraft .tape{background:repeating-linear-gradient(45deg, rgba(243,230,200,.92) 0 12px, rgba(150,60,40,.55) 12px 24px);}
+body.skin-kraft .sec{background:linear-gradient(transparent 58%, rgba(150,60,40,.18) 58%, rgba(150,60,40,.18) 94%, transparent 94%);}
+body.skin-kraft .legend{background:rgba(255,252,240,.55);border-color:rgba(122,90,50,.55);}
+body.skin-kraft .w{background:#fffdf4;border-color:rgba(122,90,50,.5);}
+body.skin-kraft .w.big{background:#fff;}
+body.skin-kraft .sec-chorus{background:linear-gradient(180deg,#efe0ba,#e6d3a6);}
+body.skin-kraft .sec-chorus .w{background:#fffdf4;}
+body.skin-kraft .repeat{background:rgba(255,252,240,.5);border-color:rgba(122,90,50,.5);}
+body.skin-kraft .fw{background:#fffdf4;border-color:rgba(122,90,50,.45);}
+body.skin-kraft .note{background:rgba(255,252,240,.7);}
+
+@media print{
+  body[class*=skin-]{--ink:#26221c;--pencil:#8d8577;background:#fff !important;}
+  body[class*=skin-] .paper{background:#fff !important;border:1px solid #bbb !important;box-shadow:none !important;}
+  body[class*=skin-] .paper::before,body[class*=skin-] .paper::after{border-color:#ccc !important;background:none !important;}
+  body[class*=skin-] h1,body[class*=skin-] .jp-line,body[class*=skin-] .sec,body[class*=skin-] .w-jp,body[class*=skin-] .fw b{color:#222 !important;text-shadow:none !important;}
+  body[class*=skin-] .w,body[class*=skin-] .fw,body[class*=skin-] .note,body[class*=skin-] .legend,body[class*=skin-] .sec-chorus,body[class*=skin-] .repeat{background:#fff !important;border-color:#bbb !important;box-shadow:none !important;}
+  body[class*=skin-] .rom-line,body[class*=skin-] .w-rom{color:#4a6a8a !important;}
+  body[class*=skin-] .w-kn,body[class*=skin-] .fw i{color:#3a7a4a !important;}
+}
+
+</style>
+<style>
+/* 与《Near》一致的词卡点读、加载和播放反馈。 */
+button.w, button.fw, button.say {
+  font-family: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button.w { text-align: center; }
+button.say {
+  display: inline-flex; align-items: center; vertical-align: middle; white-space: nowrap;
+  min-height: 34px; margin-left: 8px; padding: 4px 10px; border-radius: 18px;
+  font-size: 12px; line-height: 1.4; color: inherit;
+  background: transparent; border: 1px solid currentColor;
+}
+
+.english-song .w {
+  display: flex; flex-direction: column; align-items: center; padding: 7px 13px;
+  border: 1px solid #acaaa1; border-radius: 9px; min-width: 65px;
+  background: #fcf5e6; color: #2d3440; box-shadow: 0 2px 4px #0002;
+}
+.english-song .w .w-jp { color: inherit; font-family: inherit; font-size: 20px; }
+.words { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 11px; }
+.w[aria-pressed="true"], .fw[aria-pressed="true"], .say[aria-pressed="true"] {
+  outline: 3px solid var(--sk3, #b47736);
+  outline-offset: 2px;
+  animation: none !important;
+}
+.w[aria-busy="true"], .fw[aria-busy="true"], .say[aria-busy="true"] { cursor: progress; opacity: .7; }
+.w:focus-visible, .fw:focus-visible, .say:focus-visible { outline: 3px solid #b16f36; outline-offset: 3px; }
+.song-tap-guide { margin-top: 10px; font-size: 14px; }
+#song-audio-status {
+  position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 100;
+  max-width: min(420px, 90vw); width: max-content; padding: 10px 14px; border-radius: 8px;
+  color: #4f3024; background: #fff0d7; box-shadow: 0 3px 14px #0003;
+  font: 14px/1.6 'Microsoft YaHei', sans-serif;
+}
+#song-audio-status:empty { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .w, .fw, .say { transition: none !important; animation: none !important; }
+}
+@media print { #song-audio-status, .song-tap-guide { display: none; } }
+
+</style>
+<link rel="stylesheet" href="theme.css?v=20261220-ui2">
+<script src="theme.js?v=20261220-ui2" data-page="song"></script>
+<link rel="stylesheet" href="song-study.css?v=20261210b">
+<link rel="stylesheet" href="korean-sing.css?v=74152ab0b8b9">
+</head>
+<body class="song-study-page skin-kraft">
+<nav class="song-nav"><a href="index.html">← 回首页</a></nav>
+<div class="paper">
+  <span class="tape t1"></span><span class="tape t2"></span>
+  <header class="hdr">
+    <div><h1 lang="en">IF YOU</h1><p class="sub"><b>BIGBANG</b> · 如果你</p></div>
+    <div class="kr-vinyl" aria-hidden="true"></div>
+  </header>
+  <section id="listening-room" class="song-listening" aria-labelledby="listening-title">
+    <div class="listening-head"><h2 id="listening-title">跟着原唱练这一句</h2><span class="track-length">原唱 · 04:26</span></div>
+    <div class="listening-stage">
+      <p class="now-part" id="song-part"></p>
+      <p class="now-ko" id="song-current-ko" lang="ko">IF YOU</p>
+      <p class="now-roman" id="song-current-rom"></p>
+      <p class="now-translation" id="song-current-zh"></p>
+      <div class="stage-actions"><button type="button" class="track-button primary" data-track-action="play" aria-label="播放原曲">播放原曲</button><button type="button" class="track-button" data-track-action="first">从第一句开始</button></div>
+    </div>
+    <nav class="song-chapters" aria-label="歌曲段落跳转"><button type="button" data-track-line="0">主歌一 <span>00:14</span></button><button type="button" data-track-line="4">预副歌一 <span>00:39</span></button><button type="button" data-track-line="9">副歌一 <span>01:07</span></button><button type="button" data-track-line="18">主歌二 <span>01:45</span></button><button type="button" data-track-line="22">预副歌二 <span>02:11</span></button><button type="button" data-track-line="27">副歌二 <span>02:38</span></button><button type="button" data-track-line="36">桥段 <span>03:16</span></button><button type="button" data-track-line="42">尾副歌 <span>03:43</span></button></nav>
+    <details class="timing-adjust"><summary>歌词时间校准</summary><p>歌词亮得偏早，就延后一点；亮得偏晚，就提前一点。设置保存在本机。</p><div><button type="button" data-track-action="earlier">提前 0.2 秒</button><output id="song-offset">0.0 秒</output><button type="button" data-track-action="later">延后 0.2 秒</button><button type="button" data-track-action="reset-offset">重置</button></div></details>
+  </section>
+  <details class="vocab"><summary>高频词速查</summary><div class="freq" id="freq"></div></details>
+  <main id="main"></main>
+</div>
+<audio id="original-track" preload="none" src="ifyou-song.mp3?v=d43e65bd8860" data-song="ifyou" data-title="IF YOU" data-seconds="266.226667"></audio>
+<aside class="song-dock" aria-label="原曲播放器">
+  <div class="dock-heading"><span class="dock-label" id="dock-label">原曲跟唱</span><p id="dock-line" lang="ko">IF YOU</p><button type="button" class="dock-locate" data-track-action="locate" aria-label="定位当前歌词">定位歌词 ↑</button></div>
+  <div class="dock-main"><div class="transport"><button type="button" data-track-action="previous" aria-label="上一句">⏮</button><button type="button" class="dock-play" data-track-action="play" aria-label="播放原曲">▶</button><button type="button" data-track-action="next" aria-label="下一句">⏭</button></div><div class="track-progress"><div class="time-labels"><output id="song-time">00:00</output><output id="song-duration">04:26</output></div><input id="song-seek" type="range" min="0" max="266.226667" step="0.05" value="0" aria-label="原曲播放进度" aria-valuetext="00:00 / 04:26"></div><div class="practice-options"><label class="speed-label">速度 <select id="song-rate" aria-label="原曲播放速度"><option value="0.65">0.65×</option><option value="0.75">0.75×</option><option value="0.85">0.85×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option></select></label><button type="button" id="song-loop" data-track-action="loop" aria-pressed="false">单句循环</button><label class="follow-label"><input id="song-follow" type="checkbox" checked> 跟随歌词</label></div></div>
+  <p id="track-status" class="track-status" role="status"></p>
+</aside>
+
+<script>
+/* ================= 数据 ================= */
+/* 高频词: [韩文, 实际读音, 罗马音, 中文, 出现次数] */
+const FREQ = [
+  ["If you","","if you","如果你(英语)",8],
+  ["생각이 나","","saeng-ga-gi na","想起",4],
+  ["잘할 걸 그랬어","","jal-hal geol geu-raess-eo","当初该好好对你",3],
+  ["힘들다면","","him-deul-da-myeon","如果辛苦",2],
+  ["쉽게","","swip-ge","轻松地",2],
+  ["뒷모습","","dwit-mo-seup","背影",2],
+  ["사라진다","","sa-ra-jin-da","消失",2],
+  ["떠나요","","tteo-na-yo","离开",2],
+  ["돌아갈","","dol-a-gal","回去",2],
+  ["없어요","[업서요]","eop-seo-yo","没有(敬语)",2],
+  ["같이","[가치]","ga-chi","一起",1],
+  ["추억","","chu-eok","回忆",1],
+];
+
+/* 词卡: [韩文原词, 实际读音(无音变留空), 罗马音, 中文/语法释义] */
+const SECTIONS = [
+  {title:"主歌一",items:[
+    {"jp":"그녀가 떠나가요","rom":"geu-nyeo-ga tteo-na-ga-yo","zh":"她离我远去","start":14.33,"end":21.07,"w":[["그녀가","","geu-nyeo-ga","她+主格"],["떠나가요","","tteo-na-ga-yo","离开(떠나다+아 가다)"]],"note":"-아/어 가다 = 动作渐行渐远;가요 体=敬语陈述"},
+    {"jp":"나는 아무것도 할 수 없어요","rom":"na-neun a-mu-geot-do hal su eop-seo-yo","zh":"我却束手无策","start":21.07,"end":27.72,"w":[["나는","","na-neun","我+主题"],["아무것도","","a-mu-geot-do","什么也"],["할 수 없어요","[할 수 업서요]","hal su eop-seo-yo","做不到(할 수 없다+요)"]],"note":"없어요 读[업서요](ㅂ+ㅅ 紧音化);-ㄹ 수 없다 = 不能~"},
+    {"jp":"사랑이 떠나가요","rom":"sa-rang-i tteo-na-ga-yo","zh":"爱渐渐离去","start":27.72,"end":33.4,"w":[["사랑이","","sa-rang-i","爱+主格"],["떠나가요","","tteo-na-ga-yo","离开"]]},
+    {"jp":"나는 바보처럼 멍하니 서있네요","rom":"na-neun ba-bo-cheo-reom meong-ha-ni seo-it-ne-yo","zh":"我却像个傻瓜一样呆呆地站着","start":33.4,"end":39.76,"w":[["나는","","na-neun","我+主题"],["바보처럼","","ba-bo-cheo-reom","像傻瓜一样"],["멍하니","","meong-ha-ni","呆呆地"],["서있네요","","seo-it-ne-yo","站着(서 있다+네요)"]],"note":"-처럼 = 像~;멍하니 = 呆呆地;-네요 = 感叹句尾"}
+  ]},
+  {title:"预副歌一",items:[
+    {"jp":"멀어지는 그 뒷모습만을 바라보다","rom":"meo-reo-ji-neun geu dwit-mo-seup-ma-neul ba-ra-bo-da","zh":"只能眼睁睁地看着那离去的背影","start":39.76,"end":46.73,"w":[["멀어지는","","meo-reo-ji-neun","渐远的(멀어지다+는)"],["그","","geu","那"],["뒷모습만을","","dwit-mo-seup-ma-neul","只把背影"],["바라보다","","ba-ra-bo-da","望着"]],"note":"-만 = 只;뒷모습 = 背影"},
+    {"jp":"작은 점이 되어 사라진다","rom":"ja-geun jeo-mi doe-eo sa-ra-jin-da","zh":"那背影缩成一个小点，消失不见","start":46.73,"end":54.11,"w":[["작은","","ja-geun","小的(작다+ㄴ)"],["점이","","jeo-mi","小点+主格"],["되어","","doe-eo","成为(되다+어)"],["사라진다","","sa-ra-jin-da","消失(사라지다)"]],"note":"-이/가 되다 = 成为~"},
+    {"jp":"시간이 지나면 또 무뎌질까","rom":"si-ga-ni ji-na-myeon tto mu-dyeo-jil-kka","zh":"时间久了，痛楚也会渐渐淡去吗？","start":54.11,"end":60.04,"w":[["시간이","","si-ga-ni","时间+主格"],["지나면","","ji-na-myeon","流逝的话"],["또","","tto","又"],["무뎌질까","","mu-dyeo-jil-kka","会麻木吗"]],"note":"-ㄹ까 = 会~吗(自问);무뎌지다 = 变钝/麻木"},
+    {"jp":"옛 생각이 나","rom":"yet saeng-ga-gi na","zh":"想起从前","start":60.04,"end":63.41,"w":[["옛","","yet","往昔的"],["생각이 나","","saeng-ga-gi na","想起"]]},
+    {"jp":"니 생각이 나","rom":"ni saeng-ga-gi na","zh":"想起你","start":63.41,"end":67.57,"w":[["니","","ni","你的"],["생각이 나","","saeng-ga-gi na","想起"]],"note":"생각이 나다 = 想起;옛 = 旧的/往昔"}
+  ]},
+  {title:"副歌一",items:[
+    {"jp":"If you","rom":"","zh":"如果你……","start":67.57,"end":70.95,"w":[]},
+    {"jp":"If you","rom":"","zh":"如果你……","start":70.95,"end":74.39,"w":[]},
+    {"jp":"아직 너무 늦지 않았다면","rom":"a-jik neo-mu neut-ji an-na-tta-myeon","zh":"如果现在还不算太晚","start":74.39,"end":77.23,"w":[["아직","","a-jik","还"],["너무","","neo-mu","太"],["늦지 않았다면","","neut-ji an-na-tta-myeon","若不算太晚"]],"note":"-지 않았다면 = 如果还没有~;아직 = 还"},
+    {"jp":"우리 다시 돌아갈 수는 없을까","rom":"u-ri da-si dol-a-gal su-neun eop-seul-kka","zh":"我们能不能回到从前？","start":77.23,"end":81.25,"w":[["우리","","u-ri","我们"],["다시","","da-si","重新"],["돌아갈","","dol-a-gal","回去"],["수는 없을까","","su-neun eop-seul-kka","能不能呢"]],"note":"-ㄹ 수는 없을까 = 能不能~呢(委婉期盼)"},
+    {"jp":"If you","rom":"","zh":"如果你……","start":81.25,"end":84.36,"w":[]},
+    {"jp":"If you","rom":"","zh":"如果你……","start":84.36,"end":87.69,"w":[]},
+    {"jp":"너도 나와 같이 힘들다면","rom":"neo-do na-wa ga-chi him-deul-da-myeon","zh":"如果你也和我一样难过","start":87.69,"end":90.63,"w":[["너도","","neo-do","你也"],["나와","","na-wa","和我(나+와)"],["같이","[가치]","ga-chi","一样,一起"],["힘들다면","","him-deul-da-myeon","如果辛苦"]],"note":"-다면 = 假如;같이 读[가치]"},
+    {"jp":"우리 조금 쉽게 갈 수는 없을까","rom":"u-ri jo-geum swip-ge gal su-neun eop-seul-kka","zh":"我们能不能走得轻松一点？","start":90.63,"end":94.81,"w":[["우리","","u-ri","我们"],["조금","","jo-geum","一点"],["쉽게","[쉽께]","swip-ge","轻松地"],["갈 수는 없을까","","gal su-neun eop-seul-kka","能不能走"]],"note":"쉽게 = 쉽다(容易)+게 副词形"},
+    {"jp":"있을 때 잘할 걸 그랬어","rom":"is-seul ttae jal-hal geol geu-raess-eo","zh":"早知道就该在一起时好好珍惜你","start":94.81,"end":103.3,"w":[["있을 때","","is-seul ttae","在的时候"],["잘할 걸","","jal-hal geol","该好好做的"],["그랬어","","geu-raess-eo","当初那样就好了"]],"note":"-ㄹ 걸 그랬어 = 当初该~就好了(悔意句型,全曲情感核心)"}
+  ]},
+  {title:"主歌二",items:[
+    {"jp":"그대는 어떤가요","rom":"geu-dae-neun eo-tteo-nga-yo","zh":"你怎么样呢","start":105.45,"end":112.13,"w":[["그대는","","geu-dae-neun","你+主题"],["어떤가요","","eo-tteo-nga-yo","怎么样呢"]],"note":"그대 = 你(诗语);-ㄴ가요 = 疑问敬语尾"},
+    {"jp":"정말 아무렇지 않은 건가요","rom":"jeong-mal a-mu-reot-ji an-neun geon-ga-yo","zh":"真的无所谓吗","start":112.13,"end":118.95,"w":[["정말","","jeong-mal","真的"],["아무렇지 않은","","a-mu-reot-ji an-neun","无所谓的"],["건가요","","geon-ga-yo","是吗(것인가요)"]],"note":"아무렇지 않다 = 没什么感觉;-는 건가요 = 是~吗"},
+    {"jp":"이별이 지나봐요","rom":"i-byeo-ri ji-na-bwa-yo","zh":"离别似乎正在过去","start":118.95,"end":124.55,"w":[["이별이","","i-byeo-ri","离别+主格"],["지나봐요","","ji-na-bwa-yo","看来过去了"]],"note":"-아/어 보다 = 经历看看;이별 = 离别"},
+    {"jp":"그댈 잊어야 하지만 쉽지가 않네요","rom":"geu-dael i-jeo-ya ha-ji-man swip-ji-ga an-ne-yo","zh":"我该忘了你，可这并不容易","start":124.55,"end":131.06,"w":[["그댈","","geu-dael","把你(그대를)"],["잊어야 하지만","","i-jeo-ya ha-ji-man","必须忘但"],["쉽지가 않네요","[쉽찌가 안네요]","swip-ji-ga an-ne-yo","不容易呢"]],"note":"-아/어야 하다 = 必须~;-지만 = 虽然"}
+  ]},
+  {title:"预副歌二",items:[
+    {"jp":"멀어지는 그 뒷모습만을 바라보다","rom":"meo-reo-ji-neun geu dwit-mo-seup-ma-neul ba-ra-bo-da","zh":"只能眼睁睁地看着那远去的背影","start":131.06,"end":138.0,"w":[["멀어지는","","meo-reo-ji-neun","渐远的(멀어지다+는)"],["그","","geu","那"],["뒷모습만을","","dwit-mo-seup-ma-neul","只把背影"],["바라보다","","ba-ra-bo-da","望着"]]},
+    {"jp":"작은 점이 되어 사라진다","rom":"ja-geun jeo-mi doe-eo sa-ra-jin-da","zh":"那背影缩成一个小点，消失不见","start":138.0,"end":145.57,"w":[["작은","","ja-geun","小的(작다+ㄴ)"],["점이","","jeo-mi","小点+主格"],["되어","","doe-eo","成为(되다+어)"],["사라진다","","sa-ra-jin-da","消失(사라지다)"]]},
+    {"jp":"누군갈 만나면 위로가 될까","rom":"nu-gun-gal man-na-myeon wi-ro-ga doel-kka","zh":"遇到另一个人就能得到安慰吗？","start":145.57,"end":151.3,"w":[["누군갈","","nu-gun-gal","把某人"],["만나면","","man-na-myeon","遇到的话"],["위로가","","wi-ro-ga","安慰+主格"],["될까","","doel-kka","会成为吗"]],"note":"누군갈 = 누군가를(某人+을);위로 = 慰劳=安慰"},
+    {"jp":"옛 생각이 나","rom":"yet saeng-ga-gi na","zh":"想起从前","start":151.3,"end":154.46,"w":[["옛","","yet","往昔的"],["생각이 나","","saeng-ga-gi na","想起"]]},
+    {"jp":"니 생각이 나","rom":"ni saeng-ga-gi na","zh":"想起你","start":154.46,"end":158.78,"w":[["니","","ni","你的"],["생각이 나","","saeng-ga-gi na","想起"]]}
+  ]},
+  {title:"副歌二",items:[
+    {"jp":"If you","rom":"","zh":"如果你……","start":158.78,"end":162.17,"w":[]},
+    {"jp":"If you","rom":"","zh":"如果你……","start":162.17,"end":165.55,"w":[]},
+    {"jp":"아직 너무 늦지 않았다면","rom":"a-jik neo-mu neut-ji an-na-tta-myeon","zh":"如果现在还不算太晚","start":165.55,"end":168.43,"w":[["아직","","a-jik","还"],["너무","","neo-mu","太"],["늦지 않았다면","","neut-ji an-na-tta-myeon","若不算太晚"]]},
+    {"jp":"우리 다시 돌아갈 수는 없을까","rom":"u-ri da-si dol-a-gal su-neun eop-seul-kka","zh":"我们能不能回到从前？","start":168.43,"end":172.38,"w":[["우리","","u-ri","我们"],["다시","","da-si","重新"],["돌아갈","","dol-a-gal","回去"],["수는 없을까","","su-neun eop-seul-kka","能不能呢"]]},
+    {"jp":"If you","rom":"","zh":"如果你……","start":172.38,"end":175.71,"w":[]},
+    {"jp":"If you","rom":"","zh":"如果你……","start":175.71,"end":178.9,"w":[]},
+    {"jp":"너도 나와 같이 힘들다면","rom":"neo-do na-wa ga-chi him-deul-da-myeon","zh":"如果你也和我一样难过","start":178.9,"end":181.85,"w":[["너도","","neo-do","你也"],["나와","","na-wa","和我(나+와)"],["같이","[가치]","ga-chi","一样,一起"],["힘들다면","","him-deul-da-myeon","如果辛苦"]]},
+    {"jp":"우리 조금 쉽게 갈 수는 없을까","rom":"u-ri jo-geum swip-ge gal su-neun eop-seul-kka","zh":"我们能不能走得轻松一点？","start":181.85,"end":186.0,"w":[["우리","","u-ri","我们"],["조금","","jo-geum","一点"],["쉽게","[쉽께]","swip-ge","轻松地"],["갈 수는 없을까","","gal su-neun eop-seul-kka","能不能走"]]},
+    {"jp":"있을 때 잘할 걸 그랬어","rom":"is-seul ttae jal-hal geol geu-raess-eo","zh":"早知道就该在一起时好好珍惜你","start":186.0,"end":194.55,"w":[["있을 때","","is-seul ttae","在的时候"],["잘할 걸","","jal-hal geol","该好好做的"],["그랬어","","geu-raess-eo","当初那样就好了"]],"note":"全曲最后一句落在悔意句型上,气声收尾——演唱会大合唱时这句最催泪"}
+  ]},
+  {title:"桥段",items:[
+    {"jp":"오늘같이 가녀린 비가 내리는 날이면","rom":"o-neul-ga-chi ga-nyeo-rin bi-ga nae-ri-neun na-ri-myeon","zh":"每到像今天这样下着细雨的日子","start":196.39,"end":199.51,"w":[["오늘같이","","o-neul-ga-chi","像今天一样"],["가녀린","","ga-nyeo-rin","纤细的"],["비가","","bi-ga","雨+主格"],["내리는","","nae-ri-neun","落下的"],["날이면","","na-ri-myeon","若是日子"]],"note":"-같이 = 像~;가녀리다 = 纤细/柔弱"},
+    {"jp":"너의 그림자가 떠오르고","rom":"neo-ui geu-rim-ja-ga tteo-o-reu-go","zh":"眼前就会浮现起你的影子","start":199.51,"end":202.98,"w":[["너의","","neo-ui","你的"],["그림자가","","geu-rim-ja-ga","影子+主格"],["떠오르고","","tteo-o-reu-go","浮现"]]},
+    {"jp":"서랍 속에 몰래 넣어둔 우리의 추억을","rom":"seo-rap so-ge mol-lae neo-eo-dun u-ri-ui chu-eo-geul","zh":"把偷偷藏进抽屉的那些回忆","start":202.98,"end":205.58,"w":[["서랍 속에","","seo-rap so-ge","抽屉里"],["몰래","","mol-lae","偷偷"],["넣어둔","","neo-eo-dun","藏好的(넣다+어 두다+ㄴ)"],["우리의","","u-ri-ui","我们的"],["추억을","","chu-eo-geul","回忆+宾格"]],"note":"-아/어 두다 = 事先放好;추억 = 追忆=回忆"},
+    {"jp":"다시 꺼내 홀로 회상하고","rom":"da-si kkeo-nae hol-lo hoe-sang-ha-go","zh":"重新取出，独自回想","start":205.58,"end":209.83,"w":[["다시","","da-si","再次"],["꺼내","","kkeo-nae","拿出"],["홀로","","hol-lo","独自"],["회상하고","","hoe-sang-ha-go","回味着"]],"note":"회상하다 = 回想(漢字詞)"},
+    {"jp":"헤어짐이란 슬픔의 무게를","rom":"he-eo-jim-i-ran seul-peu-mui mu-gae-reul","zh":"离别的悲伤究竟有多沉重","start":209.83,"end":216.49,"w":[["헤어짐이란","","he-eo-jim-i-ran","叫做分手的"],["슬픔의","","seul-peu-mui","悲伤的"],["무게를","","mu-gae-reul","重量+宾格"]],"note":"-(이)란 = 叫做~的;헤어짐 = 分手(名词化)"},
+    {"jp":"난 왜 몰랐을까","rom":"nan wae mol-lat-seul-kka","zh":"我当初怎么就不懂呢？","start":216.49,"end":223.1,"w":[["난","","nan","我"],["왜","","wae","为什么"],["몰랐을까","","mol-lat-seul-kka","当初不懂呢"]],"note":"-ㄹ까 自问;몰랐었 = 모르다 过去"}
+  ]},
+  {title:"尾副歌",items:[
+    {"jp":"If you If you","rom":"","zh":"如果你，如果你……","start":223.1,"end":226.24,"w":[]},
+    {"jp":"If you If you","rom":"","zh":"如果你，如果你……","start":226.24,"end":229.74,"w":[]},
+    {"jp":"아직 너무 늦지 않았다면","rom":"a-jik neo-mu neut-ji an-na-tta-myeon","zh":"如果现在还不算太晚","start":229.74,"end":232.8,"w":[["아직","","a-jik","还"],["너무","","neo-mu","太"],["늦지 않았다면","","neut-ji an-na-tta-myeon","若不算太晚"]]},
+    {"jp":"우리 다시 돌아갈 수는 없을까","rom":"u-ri da-si dol-a-gal su-neun eop-seul-kka","zh":"我们能不能回到从前？","start":232.8,"end":236.71,"w":[["우리","","u-ri","我们"],["다시","","da-si","重新"],["돌아갈","","dol-a-gal","回去"],["수는 없을까","","su-neun eop-seul-kka","能不能呢"]]},
+    {"jp":"If you If you","rom":"","zh":"如果你，如果你……","start":236.71,"end":239.78,"w":[]},
+    {"jp":"If you If you","rom":"","zh":"如果你，如果你……","start":239.78,"end":243.07,"w":[]},
+    {"jp":"너도 나와 같이 힘들다면","rom":"neo-do na-wa ga-chi him-deul-da-myeon","zh":"如果你也和我一样难过","start":243.07,"end":245.99,"w":[["너도","","neo-do","你也"],["나와","","na-wa","和我(나+와)"],["같이","[가치]","ga-chi","一样,一起"],["힘들다면","","him-deul-da-myeon","如果辛苦"]]},
+    {"jp":"우리 조금 쉽게 갈 수는 없을까","rom":"u-ri jo-geum swip-ge gal su-neun eop-seul-kka","zh":"我们能不能走得轻松一点？","start":245.99,"end":250.21,"w":[["우리","","u-ri","我们"],["조금","","jo-geum","一点"],["쉽게","[쉽께]","swip-ge","轻松地"],["갈 수는 없을까","","gal su-neun eop-seul-kka","能不能走"]]},
+    {"jp":"있을 때 잘할 걸 그랬어","rom":"is-seul ttae jal-hal geol geu-raess-eo","zh":"早知道就该在一起时好好珍惜你","start":250.21,"end":258.85,"w":[["있을 때","","is-seul ttae","在的时候"],["잘할 걸","","jal-hal geol","该好好做的"],["그랬어","","geu-raess-eo","当初那样就好了"]]}
+  ]}
+];
+
+/* ================= 渲染 ================= */
+(function(){
+  // 词卡和整句共用一个播放器，优先使用已有的同域发音包。
+  const language = "ko-KR";
+  const bundleFile = "ify-audio.js?v=28bf86647708";
+  const packName = "SONG_AUDIO_IFY";
+  const extraClips = {"if":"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MH+KVBPbObZu0buSZcVl9TD7o+8Qqjc7rNCcj6abmKQyeWce2m5FK+4ca+F0lFR4CF6iUHg2qicJUv3cd5378oqdtZUE9BshzqSCqYMol0CFnKmTh5sshJDzhpIjYS0SwobaeiXkQagcSpQG//OExOcsVCH8AMpM3aV2/GySZJOW9dH03Wy+SeoGSedqjxVoUVWwWxtJNTYtNRhBJz/klGr6eLImDGnEPNxYUnasqgqSlYazzsGWuxGzya1KyLCfZ97c1WIZay20gTSaieLrsThPLd5uQNtt6piV5LYIm3wvUKarUlnpMrchVQttUfQ+PSFKUT6FdqWxSr2vIsrlNwXYbkg2CnBjs3LiGitI46jxRLr0S/Cyy6NMuiSD+0nCLdDJKWQVBLUu9Eqs//OExOgwNDn0ANJS3FWAVjcEezSYsz9QkGQFS7BkjSyEE0UGonpqJo8TcwTJUomQYPja958ZzIwsnUikut6LtSc6UYizuVsVmPVkSWM+4WZml9Wtj5R22reid5h3MchRSCkmPgns9s5t+j+U02jpTKMy9Mp09e8zWSzPn9vM865ZqfdfWVymmTf3hkUEDkk6NTPdCHHbl0YlNPN2r163y9unn61SvYiwpF5KJxhJKEZooegAkjx5BN4uDzBW2U+4//OExNoqPDH4AKJM3UTpoiaGNkFEFdK8NrN8urVLCXS+5P6Ogx8mW6MvbNtVT6l/X+XKyn+zVqze7XMo0jc5eV8eq16eO25mo7TGzkwSeWucrUZ5cL/lve0+P1F4uO+PFw+Nv5vRYtGaRtnNMW1Zcbj/Gp81LEqfcNUv0J2qNHABVmsGIwFakvWuK6ZDC2cxh3pW/segZlMTcWPQMAUUAUIUGWsjJSJGZIlHoVpxpoKjJIJiFLfdRRLuRFVDRCdM//OExOQoTBH4AMGM3YqOsIriti00KTSFRqmlYS7K07q8atk7WoiYOBTBwKeEnLnskRLVX8ssiWok81stnp8ry0nWjX+U2v2+f+nVT/s1Tleco60a2YSNeNynUSNtHtpEoOAS1Enz1aL5TyyyJxVwsidaqk7TYJGqJFJEWp8p5KPUSNzabZKWRZLVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//OExPUvjDHAAMpM3VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV","you":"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"};
+  const player = document.createElement("audio");
+  player.id = "song-pronunciation";
+  player.preload = "none";
+  document.body.appendChild(player);
+  const feedback = document.createElement("p");
+  feedback.id = "song-audio-status";
+  feedback.setAttribute("role", "status");
+  document.body.appendChild(feedback);
+  let requestNumber = 0;
+  let activeControl = null;
+  let bundlePromise = null;
+  let speechWatchdog;
+  const blobUrls = new Map();
+
+  function normalizeWord(text) {
+    const word = text.replace(/\s*\(.*?\)\s*$/, "").replace(/\s+/g, " ").trim();
+    return word || text.replace(/^\s*\((.*)\)\s*$/, "$1").trim();
+  }
+
+  function ensureBundle() {
+    if (!bundleFile) return Promise.resolve({});
+    if (window[packName]) return Promise.resolve(window[packName]);
+    if (!bundlePromise) {
+      bundlePromise = new Promise(resolve => {
+        const script = document.createElement("script");
+        script.src = bundleFile;
+        script.onload = () => resolve(window[packName] || {});
+        script.onerror = () => {
+          script.remove();
+          bundlePromise = null;
+          resolve({});
+        };
+        document.head.appendChild(script);
+      });
+    }
+    return bundlePromise;
+  }
+
+  function clearActive() {
+    if (activeControl) {
+      activeControl.classList.remove("playing");
+      activeControl.setAttribute("aria-pressed", "false");
+      activeControl.removeAttribute("aria-busy");
+    }
+    activeControl = null;
+  }
+
+  function finishSpeech() {
+    clearTimeout(speechWatchdog);
+    clearActive();
+  }
+
+  function showAudioError(message) {
+    finishSpeech();
+    feedback.textContent = message;
+  }
+
+  function audioUrl(text, clip) {
+    if (!blobUrls.has(text)) {
+      const bytes = Uint8Array.from(atob(clip), char => char.charCodeAt(0));
+      blobUrls.set(text, URL.createObjectURL(new Blob([bytes], { type: "audio/mpeg" })));
+    }
+    return blobUrls.get(text);
+  }
+
+  document.addEventListener("kr:songplay", () => {
+    ++requestNumber;
+    player.onended = player.onerror = null;
+    player.pause();
+    if ("speechSynthesis" in window) speechSynthesis.cancel();
+    finishSpeech();
+    feedback.textContent = "";
+  });
+  async function speak(text, control) {
+    document.dispatchEvent(new Event("kr:wordplay"));
+    text = control.classList.contains("say") ? text.replace(/\s+/g, " ").trim() : normalizeWord(text);
+    if (!text) return;
+    const attempt = ++requestNumber;
+    player.onended = null;
+    player.onerror = null;
+    player.pause();
+    clearTimeout(speechWatchdog);
+    if ("speechSynthesis" in window) speechSynthesis.cancel();
+    clearActive();
+    feedback.textContent = "";
+    activeControl = control;
+    control.setAttribute("aria-busy", "true");
+    const pack = await ensureBundle();
+    if (attempt !== requestNumber) return;
+    // 原歌词的词卡音频可能只在标点或空格上与 LRC 不同。
+    const key = value => value.toLowerCase().replace(/[^a-z0-9가-힣]/g,"");
+    let clip = extraClips[text] || pack[text];
+    if (!clip && key(text)) {
+      const wanted = key(text);
+      const alias = Object.keys(pack).concat(Object.keys(extraClips)).find(item => key(item) === wanted);
+      if (alias) clip = pack[alias] || extraClips[alias];
+    }
+    if (clip) {
+      player.src = audioUrl(text, clip);
+      player.onended = () => { if (attempt === requestNumber) clearActive(); };
+      player.onerror = () => {
+        if (attempt === requestNumber) showAudioError("发音播放失败，请再点一次。");
+      };
+      try {
+        await player.play();
+        if (attempt === requestNumber) {
+          control.removeAttribute("aria-busy");
+          control.setAttribute("aria-pressed", "true");
+          control.classList.add("playing");
+        }
+      } catch {
+        if (attempt === requestNumber) showAudioError("发音播放失败，请再点一次。");
+      }
+      return;
+    }
+    if (!("speechSynthesis" in window)) {
+      showAudioError("这段发音尚未缓存，当前设备没有可用的系统语音。");
+      return;
+    }
+    const speech = new SpeechSynthesisUtterance(text);
+    speech.lang = /[\u0e00-\u0e7f\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(text) ? language : "en-US";
+    const voice = speechSynthesis.getVoices().find(item =>
+      item.lang.toLowerCase().startsWith(speech.lang.slice(0, 2))
+    );
+    if (voice) speech.voice = voice;
+    speech.rate = 0.85;
+    speech.onstart = () => {
+      if (attempt !== requestNumber) return;
+      clearTimeout(speechWatchdog);
+      control.removeAttribute("aria-busy");
+      control.setAttribute("aria-pressed", "true");
+      control.classList.add("playing");
+    };
+    speech.onend = () => { if (attempt === requestNumber) finishSpeech(); };
+    speech.onerror = () => {
+      if (attempt === requestNumber) showAudioError("系统朗读不可用，请确认设备已安装对应语言的语音。");
+    };
+    speechWatchdog = setTimeout(() => {
+      if (attempt !== requestNumber) return;
+      ++requestNumber;
+      speechSynthesis.cancel();
+      showAudioError("系统语音没有开始播放，请确认设备的语言语音。");
+    }, 2500);
+    speechSynthesis.speak(speech);
+  }
+
+  function prepareSentenceControls() {
+    for (const source of document.querySelectorAll(".ln .tx,.ln .jp-line,.ln .th-line")) {
+      const clone = source.cloneNode(true);
+      clone.querySelectorAll("button,rt").forEach(node => node.remove());
+      let text = clone.textContent.replace(/\s+/g, " ").trim();
+      if (source.classList.contains("tx")) {
+        text = text.replace(/\([^)]*[\u3400-\u9fff][^)]*\)\s*$/, "").trim();
+      }
+      if (!text) continue;
+      const control = source.querySelector(".say") || document.createElement("button");
+      control.type = "button";
+      control.className = "say";
+      control.textContent = "整句";
+      control.dataset.say = text;
+      control.setAttribute("aria-label", "朗读整句");
+      control.setAttribute("aria-pressed", "false");
+      control.title = "朗读整句";
+      if (!control.parentNode) source.appendChild(control);
+    }
+  }
+
+  function prepareWordCards() {
+    for (const line of document.querySelectorAll(".ln")) {
+      if (line.querySelector(".w")) continue;
+      const source = line.querySelector(".tx,.jp-line");
+      if (!source) continue;
+      const clone = source.cloneNode(true);
+      clone.querySelectorAll("button,rt").forEach(node => node.remove());
+      const text = clone.textContent;
+      if (/[\u0e00-\u0e7f\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(text)) continue;
+      const words = [...new Set((text.match(/[A-Za-z]+(?:['’][A-Za-z]+)*/g) || [])
+        .map(word => word.replace(/’/g, "'").toLowerCase()))];
+      if (!words.length) continue;
+      const cards = document.createElement("div");
+      cards.className = "words";
+      for (const word of words) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "w";
+        button.dataset.say = word;
+        const label = document.createElement("span");
+        label.className = "w-jp";
+        label.lang = "en";
+        label.textContent = word === "i" ? "I" : word;
+        button.appendChild(label);
+        cards.appendChild(button);
+      }
+      line.appendChild(cards);
+    }
+    for (const node of document.querySelectorAll(".w,.fw,.say")) {
+      const text = node.dataset.say || node.querySelector(".w-th,.w-jp,b")?.textContent;
+      if (!text) continue;
+      let control = node;
+      if (node.tagName !== "BUTTON") {
+        control = document.createElement("button");
+        for (const attr of node.attributes) control.setAttribute(attr.name, attr.value);
+        control.append(...node.childNodes);
+        node.replaceWith(control);
+      }
+      control.type = "button";
+      control.dataset.say = normalizeWord(text);
+      control.setAttribute("aria-pressed", "false");
+      control.setAttribute("aria-label", "朗读 " + control.dataset.say);
+    }
+    prepareSentenceControls();
+  }
+
+  function wcard(w){
+    return '<span class="w" data-say="'+w[0].replace(/"/g,"&quot;").replace(/\s*\(.*?\)\s*$/,"")+'">'+
+      '<span class="w-jp">'+w[0]+'</span>'+
+      (w[1] ? '<span class="w-kn">'+w[1]+'</span>' : '')+
+      '<span class="w-rom">'+w[2]+'</span>'+
+      '<span class="w-zh">'+w[3]+'</span></span>';
+  }
+
+  let NO = 0;
+  function lineHtml(ln){
+    NO++;
+    const say = String(ln.jp).replace(/<[^>]+>/g,"").replace(/[「」]/g,"").replace(/\s*\(.*?\)\s*/g," ").trim();
+    return '<div class="ln'+(ln.fin?' fin':'')+'">'+
+      '<span class="no">'+NO+'</span>'+
+      '<p class="jp-line" lang="ko">'+ln.jp+
+        (say ? '<button class="say" data-say="'+say.replace(/"/g,"&quot;")+'" title="朗读整句">🔊</button>' : '')+'</p>'+
+      '<p class="rom-line">'+ln.rom+'</p>'+
+      '<p class="zh-line">'+ln.zh+'</p>'+
+      (ln.w && ln.w.length ? '<div class="words">'+ln.w.map(wcard).join('')+'</div>' : '')+
+      (ln.note ? '<p class="note">'+ln.note+'</p>' : '')+
+      '</div>';
+  }
+  document.getElementById("main").innerHTML = SECTIONS.map(section =>
+    '<section class="song-section"><h2 class="sec">'+section.title+'</h2>'+
+    section.items.map(lineHtml).join("")+'</section>'
+  ).join("");
+
+  document.getElementById("freq").innerHTML = FREQ.map(function(f){
+    return '<span class="fw" data-say="'+f[0].replace(/"/g,"&quot;")+'"><b>'+f[0]+'</b>'+
+      (f[1] ? '<i>'+f[1]+'</i>' : '')+'<s>'+f[3]+'</s><em>×'+f[4]+'</em></span>';
+  }).join("");
+
+  /* --- 全局点击朗读 --- */
+  document.addEventListener("click", function(e){
+    const el = e.target.closest("[data-say]");
+    if(el) speak(el.getAttribute("data-say"), el);
+  });
+
+  prepareWordCards();
+
+})();
+</script>
+<script src="korean-sing.js?v=4c0ed56e01c0"></script>
+<script src="song-study.js?v=20261210b"></script>
+<script>if("serviceWorker" in navigator && location.protocol.startsWith("http")){addEventListener("load",function(){navigator.serviceWorker.register("sw.js")})}</script>
+</body>
+</html>

@@ -52,7 +52,16 @@ h1{font-family:'Mali','Sarabun','Leelawadee UI',cursive;font-size:clamp(34px,6vw
   background:rgba(193,146,47,.07);border-radius:0 8px 8px 0;font-size:13.5px;line-height:1.8;color:#7a6a53}
 
 /* ---------- 分类折叠 ---------- */
-.groups{margin-top:30px;display:flex;flex-direction:column;gap:14px}
+.catalog-tools{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:22px}
+.languages{flex:1 1 260px;display:flex;gap:3px;padding:3px;border-radius:14px;background:var(--sg-wash,#2e7d6e10)}
+.languages a{flex:1;display:grid;place-items:center;min-height:40px;border-radius:11px;
+  color:var(--sg-label,var(--teal));font-size:14px;font-weight:600;text-decoration:none}
+.languages a[aria-current]{background:var(--sg-label,var(--teal));color:var(--sg-card,var(--paper))}
+#song-search{flex:1 1 220px;width:100%;min-width:0;padding:0 14px;height:44px;font:inherit;font-size:16px;
+  color:var(--sg-meta,var(--ink));background:var(--sg-card,#fffdf6);border:1px solid var(--sg-edge,#94857060);border-radius:13px}
+#song-search::placeholder{color:var(--sg-meta,#6d5f4c);opacity:.8}
+.groups{margin-top:16px;display:flex;flex-direction:column;gap:14px}
+.catalog-tools[hidden],.groups [hidden]{display:none!important}
 .group{border:1px solid rgba(148,133,112,.30);border-radius:10px;overflow:hidden;background:rgba(255,252,243,.6)}
 .group-head{width:100%;display:flex;align-items:center;gap:10px;padding:12px 16px;
   background:rgba(46,125,110,.07);border:0;border-bottom:1px solid rgba(148,133,112,.22);
@@ -105,6 +114,14 @@ footer a{color:var(--teal)}
   <h1>歌词学习笔记</h1>
   <p class="sub">跟着原曲逐句唱，点词卡听发音，也可以放慢整句跟读。</p>
 
+  <div class="catalog-tools" hidden>
+    <nav class="languages" aria-label="按语言筛选">
+      <a href="#all">全部</a>
+      <a href="#thai">泰语歌</a>
+      <a href="#korean">韩语歌</a>
+    </nav>
+    <input id="song-search" type="search" placeholder="搜索歌名或歌手" aria-label="搜索歌名或歌手">
+  </div>
   <div class="groups" id="groups">
     <section class="group" data-group="thai">
       <button class="group-head" type="button" aria-expanded="true">
@@ -171,6 +188,66 @@ footer a{color:var(--teal)}
         </a>
       </div>
     </section>
+    <section class="group" data-group="korean">
+      <button class="group-head" type="button" aria-expanded="true">
+        <span class="arrow">▼</span>
+        <span>韩语歌 · BIGBANG</span>
+        <span class="count">10 首</span>
+      </button>
+      <div class="group-body">
+        <a class="card" href="ifyou.html">
+          <div class="th" lang="en">IF YOU</div>
+          <div class="zh">BIGBANG · 4:26 · 51 句</div>
+          <div class="go">开始学习 →</div>
+        </a>
+        <a class="card" href="blue.html">
+          <div class="th" lang="en">BLUE</div>
+          <div class="zh">忧郁蓝调 · BIGBANG · 3:53 · 66 句</div>
+          <div class="go">开始学习 →</div>
+        </a>
+        <a class="card" href="bangbangbang.html">
+          <div class="th" lang="en">BANG BANG BANG</div>
+          <div class="zh"><span lang="ko">뱅뱅뱅</span> · BIGBANG · 3:40 · 69 句</div>
+          <div class="go">开始学习 →</div>
+        </a>
+        <a class="card" href="loser.html">
+          <div class="th" lang="en">LOSER</div>
+          <div class="zh">BIGBANG · 3:39 · 55 句</div>
+          <div class="go">开始学习 →</div>
+        </a>
+        <a class="card" href="fantasticbaby.html">
+          <div class="th" lang="en">FANTASTIC BABY</div>
+          <div class="zh">BIGBANG · 3:52 · 96 句</div>
+          <div class="go">开始学习 →</div>
+        </a>
+        <a class="card" href="lastdance.html">
+          <div class="th" lang="en">LAST DANCE</div>
+          <div class="zh">最后一支舞 · BIGBANG · 4:40 · 70 句</div>
+          <div class="go">开始学习 →</div>
+        </a>
+        <a class="card" href="wl2p.html">
+          <div class="th" lang="en">WE LIKE 2 PARTY</div>
+          <div class="zh">我们爱派对 · BIGBANG · 3:16 · 44 句</div>
+          <div class="go">开始学习 →</div>
+        </a>
+        <a class="card" href="sober.html">
+          <div class="th" lang="en">SOBER</div>
+          <div class="zh">清醒好痛苦 · BIGBANG · 3:58 · 61 句</div>
+          <div class="go">开始学习 →</div>
+        </a>
+        <a class="card" href="tonight.html">
+          <div class="th" lang="en">TONIGHT</div>
+          <div class="zh">今夜 · BIGBANG · 3:42 · 87 句</div>
+          <div class="go">开始学习 →</div>
+        </a>
+        <a class="card" href="handsup.html">
+          <div class="th" lang="en">Hands Up</div>
+          <div class="zh">双手举高 · BIGBANG · 3:57 · 57 句</div>
+          <div class="go">开始学习 →</div>
+        </a>
+      </div>
+    </section>
+    <p class="sub" role="status" hidden>没有找到匹配的歌曲</p>
   </div>
 
   <footer>
@@ -186,31 +263,53 @@ footer a{color:var(--teal)}
   var saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch(e) { saved = {}; }
 
-  function persist(){
-    var state = {};
-    groups.forEach(function(g){
-      state[g.dataset.group] = !g.classList.contains("collapsed");
+  var search = document.getElementById("song-search");
+  var links = document.querySelectorAll(".languages a");
+  var empty = document.querySelector(".groups [role=status]");
+  function normalize(text){
+    return text.toLowerCase().replace(/\s+/g, "");
+  }
+  function filter(){
+    var lang = ["#thai","#korean"].includes(location.hash) ? location.hash : "#all";
+    var query = normalize(search.value);
+    var total = 0;
+    links.forEach(function(link){
+      if (link.hash === lang) link.setAttribute("aria-current","true");
+      else link.removeAttribute("aria-current");
     });
-    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {}
+    groups.forEach(function(g){
+      var count = 0;
+      g.querySelectorAll(".card").forEach(function(card){
+        card.hidden = !!query && !normalize(card.textContent).includes(query);
+        if (!card.hidden) count++;
+      });
+      g.hidden = !count || (lang !== "#all" && lang !== "#" + g.dataset.group);
+      if (!g.hidden) total += count;
+      g.querySelector(".count").textContent = count + " 首";
+      var collapsed = !query && lang === "#all" && saved[g.dataset.group] === false;
+      g.classList.toggle("collapsed",collapsed);
+      g.querySelector(".group-head").setAttribute("aria-expanded",String(!collapsed));
+    });
+    empty.hidden = total > 0;
   }
 
   groups.forEach(function(g){
     var head = g.querySelector(".group-head");
-    if (saved[g.dataset.group] === false) {
-      g.classList.add("collapsed");
-      head.setAttribute("aria-expanded", "false");
-    }
     head.addEventListener("click", function(){
       var collapsed = g.classList.toggle("collapsed");
       head.setAttribute("aria-expanded", String(!collapsed));
-      persist();
+      if (!normalize(search.value)) {
+        saved[g.dataset.group] = !collapsed;
+        try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e) {}
+      }
     });
   });
 
-  // 从歌页返回时，浏览器若还原滚动位置，补一次可见性检查
-  window.addEventListener("pageshow", function(e){
-    if (e.persisted) persist();
-  });
+  search.addEventListener("input",filter);
+  window.addEventListener("hashchange",filter);
+  window.addEventListener("pageshow",filter);
+  document.querySelector(".catalog-tools").hidden = false;
+  filter();
 })();
 
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {

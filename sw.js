@@ -95,6 +95,8 @@ self.addEventListener("fetch", function (event) {
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  // 原唱按需分段播放，交给浏览器处理 Range，避免把 206 响应写入 Cache API。
+  if (request.headers.has("Range") || url.pathname.endsWith(".mp3")) return;
 
   // A published timeline must be read from the network before a cached copy.
   if (url.pathname.endsWith('/near-publication.json')) {

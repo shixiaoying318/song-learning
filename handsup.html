@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-song-edition="standalone">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
+<title>Hands Up (双手举高)</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap');
+
+:root{
+  --paper:#fdf8f4;
+  --ink:#26221c;
+  --gold:#de542e;        /* 霓虹青 */
+  --sky:#c07050;         /* 罗马音青蓝 */
+  --leaf:#962c46;        /* 频率chip青 */
+  --brick:#6e1e34;       /* 深海蓝 */
+  --pencil:#8d8577;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  min-height:100vh;
+  padding:56px 16px 90px;
+  background:
+    radial-gradient(1100px 700px at 78% -10%, rgba(222,84,46,.28) 0%, transparent 55%),
+    radial-gradient(1300px 860px at 22% -14%, #4a1622 0%, #2e0e18 42%, #16060c 100%);
+  font-family:'Noto Sans KR','Microsoft YaHei',sans-serif;
+  color:var(--ink);
+}
+
+/* ========== 纸张(方眼纸) ========== */
+.paper{
+  position:relative;
+  width:min(960px,96vw);
+  margin:0 auto;
+  padding:62px 58px 70px 78px;
+  background:
+    repeating-linear-gradient(0deg, rgba(120,110,160,.07) 0 1px, transparent 1px 26px),
+    repeating-linear-gradient(90deg, rgba(120,110,160,.07) 0 1px, transparent 1px 26px),
+    var(--paper);
+  border-radius:3px 5px 4px 6px;
+  box-shadow:
+    0 1px 2px rgba(0,0,0,.4),
+    0 20px 46px rgba(0,0,0,.55),
+    inset 0 0 90px rgba(222,84,46,.06);
+  transform:rotate(-.25deg);
+}
+.paper::before{
+  content:"";position:absolute;inset:16px;
+  border:1.5px solid rgba(222,84,46,.34);border-radius:3px;pointer-events:none;
+}
+.paper::after{
+  content:"";position:absolute;inset:21px;
+  border:1px solid rgba(150,44,70,.16);border-radius:2px;pointer-events:none;
+}
+/* 青蓝霓虹胶带 */
+.tape{position:absolute;height:30px;width:150px;overflow:hidden;z-index:2;
+  background:repeating-linear-gradient(45deg,#ffb068 0 10px,#241020 10px 20px);
+  box-shadow:0 2px 8px rgba(0,0,0,.35);opacity:.92;}
+.tape.t1{top:-12px;left:98px;transform:rotate(-5deg);}
+.tape.t2{top:-10px;right:90px;transform:rotate(4deg);}
+.doodle{position:absolute;color:rgba(141,133,119,.6);user-select:none;pointer-events:none;z-index:1;}
+.doodle.d1{top:120px;right:48px;font-size:26px;transform:rotate(12deg);}
+.doodle.d2{bottom:44px;left:62px;font-size:19px;transform:rotate(-10deg);}
+
+/* ========== 页眉 ========== */
+.hdr{position:relative;margin-bottom:6px;z-index:1;}
+.kicker{display:inline-block;font-size:13px;letter-spacing:2px;color:var(--brick);
+  border:1.4px solid rgba(150,44,70,.45);border-radius:99px;padding:4px 14px;margin-bottom:14px;
+  background:rgba(150,44,70,.06);}
+h1{font-family:'Black Han Sans','Noto Sans KR','Microsoft YaHei',sans-serif;
+  font-size:50px;line-height:1.35;letter-spacing:2px;color:var(--ink);font-weight:400;
+  display:inline-block;transform:rotate(-.6deg);}
+h1 .hana{font-size:30px;margin-left:12px;display:inline-block;transform:rotate(10deg);}
+h1 ruby rt{font-size:15px;letter-spacing:2px;color:var(--brick);font-family:'Noto Sans KR',sans-serif;}
+.sub{font-size:15.5px;color:var(--pencil);margin-top:10px;letter-spacing:.3px;line-height:1.85;}
+.sub b{color:var(--brick);font-weight:500;}
+.sub .rom{color:var(--sky);font-style:italic;}
+
+/* ========== 阅读指南 ========== */
+.legend{position:relative;margin:26px 0 8px;padding:20px 18px 16px;
+  border:1.6px dashed rgba(222,84,46,.55);border-radius:10px;
+  background:rgba(249,232,224,.6);font-size:14px;z-index:1;}
+.cap{position:absolute;top:-12px;left:18px;background:var(--paper);
+  padding:0 8px;color:var(--pencil);font-size:14px;letter-spacing:1px;}
+.legend p{line-height:1.95;color:#5c5142;margin:3px 0;}
+.legend b{color:var(--ink);}
+.legend .cy{color:var(--brick);font-weight:500;}
+.legend .rom{color:var(--sky);font-style:italic;}
+.legend .kn{color:var(--leaf);font-weight:700;}
+.demo-row{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;}
+.demo-card{flex:0 0 auto;}
+
+/* ========== 章节标题 ========== */
+.sec{margin:36px 0 4px;display:inline-block;font-size:21px;font-weight:700;color:var(--ink);
+  background:linear-gradient(transparent 58%, rgba(255,175,120,.5) 58%, rgba(255,175,120,.5) 94%, transparent 94%);
+  padding:0 10px;transform:rotate(-.4deg);
+  font-family:'Noto Sans KR','Microsoft YaHei',sans-serif;letter-spacing:1px;}
+
+/* ========== 歌词行 ========== */
+.ln{position:relative;margin-top:26px;z-index:1;}
+.no{position:absolute;left:-48px;top:8px;font-size:13px;color:rgba(141,133,119,.75);}
+.jp-line{font-family:'Noto Sans KR','Microsoft YaHei',sans-serif;
+  font-size:25px;line-height:2.2;font-weight:700;color:var(--ink);letter-spacing:.5px;}
+.rom-line{font-size:13.5px;line-height:1.85;color:var(--sky);font-style:italic;
+  margin-top:4px;letter-spacing:.4px;}
+.zh-line{font-size:14px;line-height:1.75;color:var(--pencil);margin-top:1px;}
+.note{font-size:13px;line-height:1.8;color:#6f6350;margin-top:9px;
+  padding:7px 11px;background:rgba(247,228,218,.55);border-radius:6px;}
+.note b{color:var(--brick);font-weight:500;}
+.say{cursor:pointer;border:1.2px solid rgba(150,44,70,.4);background:rgba(150,44,70,.07);
+  color:var(--brick);border-radius:99px;font-size:12px;padding:2px 10px;margin-left:8px;
+  vertical-align:middle;user-select:none;font-family:inherit;transition:background .15s;}
+.say:hover{background:rgba(150,44,70,.18);}
+.say:active{transform:scale(.95);}
+.say.playing,.w.playing,.fw.playing{animation:pulse .9s ease-in-out infinite;}
+@keyframes pulse{50%{transform:scale(1.07);box-shadow:0 0 0 5px rgba(150,44,70,.16);}}
+
+/* ========== 词卡 ========== */
+.words{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px;}
+.w{background:#fbfeff;border:1.4px solid rgba(222,84,46,.42);border-radius:10px;
+  padding:7px 13px 8px;text-align:center;min-width:76px;max-width:230px;
+  box-shadow:0 2px 5px rgba(70,50,10,.09);cursor:pointer;
+  display:flex;flex-direction:column;gap:1px;transition:box-shadow .15s,transform .15s;}
+.w:hover{box-shadow:0 4px 12px rgba(70,50,10,.18);transform:translateY(-1px);}
+.w-jp{font-family:'Noto Sans KR','Microsoft YaHei',sans-serif;
+  font-size:20px;line-height:1.6;font-weight:700;color:var(--ink);letter-spacing:.5px;}
+.w-kn{font-size:13px;line-height:1.55;color:var(--leaf);font-weight:700;letter-spacing:.5px;}
+.w-rom{font-size:11px;line-height:1.5;color:var(--sky);font-style:italic;letter-spacing:.3px;}
+.w-zh{font-size:12.5px;line-height:1.5;color:#5c5142;margin-top:1px;}
+.w.big{border-color:rgba(150,44,70,.5);background:#faece2;}
+
+/* 终章高亮行 */
+.ln.fin{border-left:3.5px solid var(--brick);padding:8px 12px 10px 14px;margin-left:-14px;
+  background:linear-gradient(90deg, rgba(222,84,46,.3), rgba(222,84,46,.05) 70%, transparent);
+  border-radius:0 8px 8px 0;}
+
+/* ========== 副歌便利贴 ========== */
+.sec-chorus{position:relative;margin-top:38px;padding:30px 26px 22px;
+  background:linear-gradient(180deg,#f9e2d5,#f4cfc0);border-radius:4px;
+  box-shadow:0 6px 18px rgba(0,0,0,.28);transform:rotate(.3deg);z-index:1;}
+.sec-chorus .cap{background:transparent;}
+.sec-chorus .note{background:rgba(255,255,255,.6);}
+.sec-chorus .w{background:#fcf2ea;}
+
+/* ========== 重复段折叠 ========== */
+.repeat{margin-top:22px;border:1.6px dashed rgba(222,84,46,.55);border-radius:10px;
+  background:rgba(249,232,224,.45);}
+.repeat summary{cursor:pointer;padding:12px 16px;font-size:14px;line-height:1.75;
+  color:#8a7a5c;list-style:none;user-select:none;}
+.repeat summary::-webkit-details-marker{display:none;}
+.repeat summary::before{content:"▸ ";color:var(--gold);font-weight:700;}
+.repeat[open] summary::before{content:"▾ ";}
+.repeat[open] summary{border-bottom:1.4px dashed rgba(222,84,46,.36);}
+.repeat .rbody{padding:2px 18px 16px;}
+.repeat .no{display:none;}
+
+/* ========== 高频词 ========== */
+.freq{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px;}
+.fw{background:#fdf4ee;border:1.4px solid rgba(200,100,60,.45);border-radius:99px;
+  padding:5px 14px;display:inline-flex;align-items:baseline;gap:7px;cursor:pointer;
+  box-shadow:0 2px 5px rgba(70,50,10,.07);}
+.fw:hover{background:#fdf6e3;}
+.fw b{font-family:'Noto Sans KR','Microsoft YaHei',sans-serif;font-size:16px;font-weight:700;color:var(--ink);}
+.fw i{font-style:normal;font-size:12px;color:var(--leaf);font-weight:700;}
+.fw s{text-decoration:none;font-size:12.5px;color:#5c5142;}
+.fw em{font-style:normal;font-size:11px;color:#fff;background:var(--brick);
+  border-radius:99px;padding:1px 7px;opacity:.85;}
+
+.foot{margin-top:26px;font-size:12.5px;color:rgba(141,133,119,.95);line-height:1.75;z-index:1;position:relative;}
+
+/* ========== 响应式 & 打印 ========== */
+@media (max-width:680px){
+  body{padding:26px 8px 60px;}
+  .paper{padding:46px 18px 52px 24px;transform:none;}
+  .paper::before,.paper::after{inset:8px;}
+  .no{display:none;}
+  h1{font-size:32px;letter-spacing:1px;}
+  h1 ruby rt{font-size:12px;}
+  .jp-line{font-size:20px;line-height:2.1;}
+  .w{min-width:68px;padding:6px 10px 7px;}
+  .w-jp{font-size:18px;}
+  .tape.t1{left:28px;}
+  .doodle.d1{right:12px;}
+  .sec-chorus{padding:22px 13px 16px;transform:none;}
+}
+@media print{
+  body{background:#fff;padding:0;}
+  .paper{box-shadow:none;transform:none;width:100%;border-radius:0;}
+  .paper::before,.paper::after{border-color:rgba(222,84,46,.35);}
+  .tape,.doodle{display:none;}
+  .repeat,.say{display:none;}
+  .sec-chorus{transform:none;box-shadow:none;border:1.5px solid rgba(222,84,46,.45);}
+  .w:hover{transform:none;}
+}
+</style>
+<style>
+/* 歌曲风格化:幽灵字+主题图案+标题Swipe */
+.ghost{position:fixed;top:5vh;right:.5vw;z-index:-1;font-family:'Black Han Sans','Zen Kaku Gothic New','Noto Sans KR',sans-serif;font-size:min(21vw,270px);line-height:.95;writing-mode:vertical-rl;letter-spacing:.02em;color:transparent;-webkit-text-stroke:1.5px rgba(255,170,110,.12);pointer-events:none;user-select:none;}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,150,90,.05) 0 3px,transparent 3px 64px),radial-gradient(circle at 76% 10%,rgba(255,170,90,.20) 0 52px,transparent 140px)}
+h1{background:linear-gradient(transparent 60%,rgba(255,150,90,.17) 60%,rgba(255,150,90,.17) 94%,transparent 94%);}
+@media(max-width:760px){.ghost{display:none}}
+@media print{.ghost,body::before{display:none}}
+body[class*=skin-]{--sk1:#de542e;--sk2:#c07050;--sk3:#ffb068;--sk4:#6e1e34;--sk5:#2e0e18;--sk6:#16060c;--skA08:rgba(222,84,46,.08);--skA16:rgba(222,84,46,.16);--skA28:rgba(222,84,46,.28);--skA45:rgba(222,84,46,.45);--skA55:rgba(222,84,46,.55);--skG10:rgba(255,170,120,.10);--skG12:rgba(255,170,120,.12);}
+body.skin-vinyl{background:
+  repeating-radial-gradient(circle at 88% 12%, rgba(255,255,255,.05) 0 1px, transparent 1px 9px),
+  radial-gradient(1000px 600px at 88% 12%, var(--skA28), transparent 62%),
+  linear-gradient(160deg, var(--sk5), var(--sk6));
+  --ink:#f4ead8;--pencil:#c9b899;}
+body.skin-vinyl .paper{background:linear-gradient(145deg, var(--sk4), var(--sk6));
+  border:10px solid #0c0a08;box-shadow:0 30px 70px rgba(0,0,0,.65);}
+body.skin-vinyl .paper::before{left:0;right:auto;top:0;bottom:0;width:56px;inset:auto;border:none;
+  background:repeating-linear-gradient(0deg,var(--skA28) 0 12px, transparent 12px 24px);}
+body.skin-vinyl .paper::after{inset:14px;border:1px dashed rgba(244,234,216,.25);}
+body.skin-vinyl .tape{display:none;}
+body.skin-vinyl .doodle{background:#f4ead8;border-radius:50%;padding:10px 12px;color:var(--sk4);box-shadow:0 3px 10px rgba(0,0,0,.4);}
+body.skin-vinyl h1{color:#f8f0dd;letter-spacing:4px;}
+body.skin-vinyl .kicker{border-color:rgba(244,234,216,.5);color:#f4ead8;background:rgba(255,255,255,.08);}
+body.skin-vinyl .sub b{color:var(--sk3);}
+body.skin-vinyl .sub .rom{color:var(--sk3);}
+body.skin-vinyl .legend{background:rgba(255,255,255,.06);border-style:solid;border-color:rgba(244,234,216,.35);}
+body.skin-vinyl .legend p{color:#e2d4b4;}
+body.skin-vinyl .legend b{color:#fff;}
+body.skin-vinyl .legend .cy{color:var(--sk3);}
+body.skin-vinyl .legend .rom{color:var(--sk3);}
+body.skin-vinyl .legend .kn{color:var(--sk3);}
+body.skin-vinyl .cap{background:var(--sk4);color:#e2d4b4;}
+body.skin-vinyl .sec{color:#f8f0dd;background:linear-gradient(transparent 58%, var(--skA45) 58%, var(--skA45) 94%, transparent 94%);}
+body.skin-vinyl .jp-line{color:#f8f0dd;}
+body.skin-vinyl .rom-line{color:var(--sk3);}
+body.skin-vinyl .zh-line{color:var(--pencil);}
+body.skin-vinyl .note{background:rgba(248,240,221,.1);color:#e2d4b4;}
+body.skin-vinyl .note b{color:var(--sk3);}
+body.skin-vinyl .say{border-color:rgba(248,240,221,.5);background:rgba(248,240,221,.1);color:#f8f0dd;}
+body.skin-vinyl .w{background:rgba(248,240,221,.95);border-color:rgba(12,10,8,.5);}
+body.skin-vinyl .w-jp{color:#221a12;}
+body.skin-vinyl .w-kn{color:var(--sk4);}
+body.skin-vinyl .w-rom{color:#6a5636;}
+body.skin-vinyl .w-zh{color:#4a3a26;}
+body.skin-vinyl .w.big{background:#fbf6e8;}
+body.skin-vinyl .ln.fin{background:linear-gradient(90deg,var(--skA28),transparent);border-left-color:var(--sk3);}
+body.skin-vinyl .sec-chorus{background:linear-gradient(180deg, rgba(248,240,221,.14), rgba(248,240,221,.06));box-shadow:0 10px 26px rgba(0,0,0,.4);}
+body.skin-vinyl .sec-chorus .note{background:rgba(255,255,255,.08);}
+body.skin-vinyl .sec-chorus .w{background:rgba(248,240,221,.95);}
+body.skin-vinyl .repeat{background:rgba(248,240,221,.07);border-color:rgba(248,240,221,.35);}
+body.skin-vinyl .repeat summary{color:#d8c8a8;}
+body.skin-vinyl .fw{background:rgba(248,240,221,.12);border-color:rgba(248,240,221,.4);}
+body.skin-vinyl .fw b{color:#f8f0dd;}
+body.skin-vinyl .fw i{color:var(--sk3);}
+body.skin-vinyl .fw s{color:#d8c8a8;}
+body.skin-vinyl .fw em{background:var(--sk3);color:#1a140c;}
+body.skin-vinyl .foot{color:#b7a685;}
+body.skin-vinyl .no{color:#a5947a;}
+
+@media print{
+  body[class*=skin-]{--ink:#26221c;--pencil:#8d8577;background:#fff !important;}
+  body[class*=skin-] .paper{background:#fff !important;border:1px solid #bbb !important;box-shadow:none !important;}
+  body[class*=skin-] .paper::before,body[class*=skin-] .paper::after{border-color:#ccc !important;background:none !important;}
+  body[class*=skin-] h1,body[class*=skin-] .jp-line,body[class*=skin-] .sec,body[class*=skin-] .w-jp,body[class*=skin-] .fw b{color:#222 !important;text-shadow:none !important;}
+  body[class*=skin-] .w,body[class*=skin-] .fw,body[class*=skin-] .note,body[class*=skin-] .legend,body[class*=skin-] .sec-chorus,body[class*=skin-] .repeat{background:#fff !important;border-color:#bbb !important;box-shadow:none !important;}
+  body[class*=skin-] .rom-line,body[class*=skin-] .w-rom{color:#4a6a8a !important;}
+  body[class*=skin-] .w-kn,body[class*=skin-] .fw i{color:#3a7a4a !important;}
+}
+</style>
+<style>
+/* 与《Near》一致的词卡点读、加载和播放反馈。 */
+button.w, button.fw, button.say {
+  font-family: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button.w { text-align: center; }
+button.say {
+  display: inline-flex; align-items: center; vertical-align: middle; white-space: nowrap;
+  min-height: 34px; margin-left: 8px; padding: 4px 10px; border-radius: 18px;
+  font-size: 12px; line-height: 1.4; color: inherit;
+  background: transparent; border: 1px solid currentColor;
+}
+
+.english-song .w {
+  display: flex; flex-direction: column; align-items: center; padding: 7px 13px;
+  border: 1px solid #acaaa1; border-radius: 9px; min-width: 65px;
+  background: #fcf5e6; color: #2d3440; box-shadow: 0 2px 4px #0002;
+}
+.english-song .w .w-jp { color: inherit; font-family: inherit; font-size: 20px; }
+.words { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 11px; }
+.w[aria-pressed="true"], .fw[aria-pressed="true"], .say[aria-pressed="true"] {
+  outline: 3px solid var(--sk3, #b47736);
+  outline-offset: 2px;
+  animation: none !important;
+}
+.w[aria-busy="true"], .fw[aria-busy="true"], .say[aria-busy="true"] { cursor: progress; opacity: .7; }
+.w:focus-visible, .fw:focus-visible, .say:focus-visible { outline: 3px solid #b16f36; outline-offset: 3px; }
+.song-tap-guide { margin-top: 10px; font-size: 14px; }
+#song-audio-status {
+  position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 100;
+  max-width: min(420px, 90vw); width: max-content; padding: 10px 14px; border-radius: 8px;
+  color: #4f3024; background: #fff0d7; box-shadow: 0 3px 14px #0003;
+  font: 14px/1.6 'Microsoft YaHei', sans-serif;
+}
+#song-audio-status:empty { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .w, .fw, .say { transition: none !important; animation: none !important; }
+}
+@media print { #song-audio-status, .song-tap-guide { display: none; } }
+
+</style>
+<link rel="stylesheet" href="theme.css?v=20261220-ui2">
+<script src="theme.js?v=20261220-ui2" data-page="song"></script>
+<link rel="stylesheet" href="song-study.css?v=20261210b">
+<link rel="stylesheet" href="korean-sing.css?v=74152ab0b8b9">
+</head>
+<body class="song-study-page skin-vinyl">
+<nav class="song-nav"><a href="index.html">← 回首页</a></nav>
+<div class="paper">
+  <span class="tape t1"></span><span class="tape t2"></span>
+  <header class="hdr">
+    <div><h1 lang="en">HANDS UP</h1><p class="sub"><b>BIGBANG</b> · 举起双手</p></div>
+    <div class="kr-vinyl" aria-hidden="true"></div>
+  </header>
+  <section id="listening-room" class="song-listening" aria-labelledby="listening-title">
+    <div class="listening-head"><h2 id="listening-title">跟着原唱练这一句</h2><span class="track-length">原唱 · 03:57</span></div>
+    <div class="listening-stage">
+      <p class="now-part" id="song-part"></p>
+      <p class="now-ko" id="song-current-ko" lang="ko">HANDS UP</p>
+      <p class="now-roman" id="song-current-rom"></p>
+      <p class="now-translation" id="song-current-zh"></p>
+      <div class="stage-actions"><button type="button" class="track-button primary" data-track-action="play" aria-label="播放原曲">播放原曲</button><button type="button" class="track-button" data-track-action="first">从第一句开始</button></div>
+    </div>
+    <nav class="song-chapters" aria-label="歌曲段落跳转"><button type="button" data-track-line="0">开场 <span>00:04</span></button><button type="button" data-track-line="8">副歌一 <span>00:29</span></button><button type="button" data-track-line="12">主歌一 <span>00:48</span></button><button type="button" data-track-line="16">预副歌一 <span>00:59</span></button><button type="button" data-track-line="21">副歌二 <span>01:17</span></button><button type="button" data-track-line="25">主歌二 <span>01:32</span></button><button type="button" data-track-line="32">预副歌二 <span>02:01</span></button><button type="button" data-track-line="37">副歌三 <span>02:24</span></button><button type="button" data-track-line="41">桥段 <span>02:38</span></button><button type="button" data-track-line="49">尾副歌 <span>03:21</span></button></nav>
+    <details class="timing-adjust"><summary>歌词时间校准</summary><p>歌词亮得偏早，就延后一点；亮得偏晚，就提前一点。设置保存在本机。</p><div><button type="button" data-track-action="earlier">提前 0.2 秒</button><output id="song-offset">0.0 秒</output><button type="button" data-track-action="later">延后 0.2 秒</button><button type="button" data-track-action="reset-offset">重置</button></div></details>
+  </section>
+  <details class="vocab"><summary>高频词速查</summary><div class="freq" id="freq"></div></details>
+  <main id="main"></main>
+</div>
+<audio id="original-track" preload="none" src="handsup-song.mp3?v=6486b0c798a6" data-song="handsup" data-title="HANDS UP" data-seconds="237.253333"></audio>
+<aside class="song-dock" aria-label="原曲播放器">
+  <div class="dock-heading"><span class="dock-label" id="dock-label">原曲跟唱</span><p id="dock-line" lang="ko">HANDS UP</p><button type="button" class="dock-locate" data-track-action="locate" aria-label="定位当前歌词">定位歌词 ↑</button></div>
+  <div class="dock-main"><div class="transport"><button type="button" data-track-action="previous" aria-label="上一句">⏮</button><button type="button" class="dock-play" data-track-action="play" aria-label="播放原曲">▶</button><button type="button" data-track-action="next" aria-label="下一句">⏭</button></div><div class="track-progress"><div class="time-labels"><output id="song-time">00:00</output><output id="song-duration">03:57</output></div><input id="song-seek" type="range" min="0" max="237.253333" step="0.05" value="0" aria-label="原曲播放进度" aria-valuetext="00:00 / 03:57"></div><div class="practice-options"><label class="speed-label">速度 <select id="song-rate" aria-label="原曲播放速度"><option value="0.65">0.65×</option><option value="0.75">0.75×</option><option value="0.85">0.85×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option></select></label><button type="button" id="song-loop" data-track-action="loop" aria-pressed="false">单句循环</button><label class="follow-label"><input id="song-follow" type="checkbox" checked> 跟随歌词</label></div></div>
+  <p id="track-status" class="track-status" role="status"></p>
+</aside>
+
+<script>
+/* ================= 数据 ================= */
+/* 高频词: [韩文, 实际读音, 罗马音, 中文, 出现次数] */
+const FREQ = [
+  ["Hands up high high and low","","hands up high high and low","双手举高 高高低低",6],
+  ["그대와나 음악소리에 잠시 기대","","geu-dae-wa na eum-ak-so-ri-e jam-si gi-dae","你和我暂倚音乐声",2],
+  ["느낌따라 just one step two step","","neuk-kkeum-tta-ra just one step two step","跟着感觉一步两步",2],
+  ["말리지마 we don't care","","mal-li-ji-ma we don't care","别拦我我们不在乎",2],
+  ["Let's work it let's work it let's work it now","","let's work it let's work it let's work it now","一起动起来",3],
+];
+
+/* 词卡: [韩文原词, 实际读音(无音变留空), 罗马音, 中文/语法释义] */
+const SECTIONS = [
+  {title:"开场",items:[
+    {"jp":"Brand new world is comming we are the world","rom":"","zh":"全新的世界就要来临，我们就是这个世界","start":4.8,"end":8.02,"w":[]},
+    {"jp":"Say hello to the world","rom":"","zh":"跟世界问声好吧","start":8.02,"end":10.37,"w":[]},
+    {"jp":"Into my world hello to the world","rom":"","zh":"来我的世界，跟世界问好","start":10.37,"end":13.79,"w":[]},
+    {"jp":"We are the world","rom":"","zh":"我们就是这个世界","start":13.79,"end":15.14,"w":[]},
+    {"jp":"Hey ho hey ho let me say","rom":"","zh":"嘿哟，嘿哟，让我来说","start":15.14,"end":18.73,"w":[]},
+    {"jp":"Hey ho hey ho one more time","rom":"","zh":"嘿哟，嘿哟，再来一次","start":18.73,"end":22.39,"w":[]},
+    {"jp":"Hey ho hey ho let me hear you say","rom":"","zh":"嘿哟，嘿哟，让我听到你们的声音","start":22.39,"end":26.07,"w":[]},
+    {"jp":"Hey ho hey ho breathe","rom":"","zh":"嘿哟，嘿哟，深呼吸","start":26.07,"end":29.88,"w":[]}
+  ]},
+  {title:"副歌一",items:[
+    {"jp":"Hands up high high and low","rom":"","zh":"把手高高举起，随节奏上下摆动","start":29.88,"end":33.39,"w":[]},
+    {"jp":"그대와나 음악소리에 잠시 기대","rom":"geu-dae-wa na eum-ak-so-ri-e jam-si gi-dae","zh":"你和我暂时依偎在音乐里","start":33.39,"end":37.05,"w":[["그대와나","","geu-dae-wa na","你和我"],["음악소리에","","eum-ak-so-ri-e","音乐声里"],["잠시 기대","","jam-si gi-dae","暂倚"]],"note":"그대와나 = 你和我;음악소리 = 音乐声;-에 잠시 기대 = 暂时倚靠"},
+    {"jp":"Hands up high high and low","rom":"","zh":"把手高高举起，随节奏上下摆动","start":37.05,"end":40.77,"w":[]},
+    {"jp":"느낌따라 just one step two step","rom":"neuk-kkeum-tta-ra just one step two step","zh":"跟着感觉走，一步、两步","start":40.77,"end":48.12,"w":[["느낌따라","","neuk-kkeum-tta-ra","跟着感觉"]],"note":"느낌따라 = 跟着感觉;step 叠用 = 舞步口令"}
+  ]},
+  {title:"主歌一",items:[
+    {"jp":"Hands up high","rom":"","zh":"把手举高点","start":48.12,"end":49.48,"w":[]},
+    {"jp":"Don't stop the beat 네 키보다 더 높이","rom":"don't stop the beat ne ki-bo-da deo no-pi","zh":"别停下来，比你的身高更高一点","start":49.48,"end":51.99,"w":[["네 키보다","","ne ki-bo-da","比你的身高"],["더 높이","","deo no-pi","更高"]],"note":"네 키보다 = 比你的身高;더 높이 = 更高"},
+    {"jp":"Hands up high 링링링링 정신 없이 몸을 비틀어놔","rom":"hands up high ring-ring-ring-ring jeong-sin eop-ssi mo-meul bi-teu-reo-nwa","zh":"把手举高点，铃铃铃铃，无歇止地扭动身体","start":51.99,"end":56.57,"w":[["링링링링","","ring-ring-ring-ring","铃铃铃铃"],["정신 없이","","jeong-sin eop-ssi","忘我地"],["몸을 비틀어놔","","mo-meul bi-teu-reo-nwa","扭动身体"]],"note":"링링링링 = 铃声拟声;정신 없이 = 忘我/顾不上;몸을 비틀다 = 扭动身体"},
+    {"jp":"말리지마 we don't care","rom":"mal-li-ji-ma we don't care","zh":"别阻止我，我不在乎","start":56.57,"end":59.11,"w":[["말리지마","","mal-li-ji-ma","别拦"]],"note":"말리다 = 劝阻/拦;-지마 = 别"}
+  ]},
+  {title:"预副歌一",items:[
+    {"jp":"Let's work it let's work it let's work it now","rom":"","zh":"来吧，来吧，现在就动起来","start":59.11,"end":62.91,"w":[]},
+    {"jp":"자 그려봐 네가 원하는 꿈을 나에게 말해봐","rom":"ja geu-ryeo-bwa ne-ga wo-ne-han kku-meul na-e-ge mal-hae-bwa","zh":"画出你想要的梦想，告诉我吧","start":62.91,"end":67.68,"w":[["자 그려봐","","ja geu-ryeo-bwa","来 画画看"],["네가 원하는 꿈을","","ne-ga wo-ne-han kku-meul","你想要的梦"],["나에게 말해봐","","na-e-ge mal-hae-bwa","说给我听"]],"note":"자 = 来(语气);그려보다 = 画画看;원하다 = 想要;말해보다 = 说说看"},
+    {"jp":"언제든 데려가 줄테니","rom":"eon-je-deun de-ryeo-ga jul te-ni","zh":"无论何时我也会带你往前走","start":67.68,"end":70.34,"w":[["언제든","","eon-je-deun","无论何时"],["데려가","","de-ryeo-ga","带走"],["줄테니","","jul te-ni","我会为你……的，所以……（줄 테니）"]]},
+    {"jp":"불러봐 너의 누군가를 위해","rom":"bul-leo-bwa neo-ui nu-gun-ga-reul wi-hae","zh":"为你在乎的人唱吧","start":70.34,"end":74.57,"w":[["불러봐","","bul-leo-bwa","喊出来"],["너의 누군가를 위해","","neo-ui nu-gun-ga-reul wi-hae","为了你的某人"]],"note":"불러보다 = 喊喊看;누군가 = 某人;-를 위해 = 为了"},
+    {"jp":"Baby just 1,2,3 go","rom":"","zh":"宝贝，1，2，3，开始","start":74.57,"end":77.72,"w":[]}
+  ]},
+  {title:"副歌二",items:[
+    {"jp":"Hands up high high and low","rom":"","zh":"把手高高举起，随节奏上下摆动","start":77.72,"end":81.38,"w":[]},
+    {"jp":"그대와나 음악소리에 잠시 기대","rom":"geu-dae-wa na eum-ak-so-ri-e jam-si gi-dae","zh":"你和我暂时依偎在音乐里","start":81.38,"end":85.07,"w":[["그대와나","","geu-dae-wa na","你和我"],["음악소리에","","eum-ak-so-ri-e","音乐声里"],["잠시 기대","","jam-si gi-dae","暂倚"]]},
+    {"jp":"Hands up high high and low","rom":"","zh":"把手高高举起，随节奏上下摆动","start":85.07,"end":88.75,"w":[]},
+    {"jp":"느낌 따라 just one step two step","rom":"neuk-kkeum-tta-ra just one step two step","zh":"跟着感觉走，一步、两步","start":88.75,"end":92.59,"w":[["느낌","","neu-kkim","感觉(느끼다+ㅁ名词化)"],["따라","","tta-ra","跟着,追(따르다+아라)"]]}
+  ]},
+  {title:"主歌二",items:[
+    {"jp":"Everybody plz don't stop 내 목소리 들리게","rom":"Everybody plz don't stop nae mok-sso-ri deul-li-ge","zh":"大家请不要停下来，好让大家听见我的声音","start":92.59,"end":96.3,"w":[["내","","nae","我的"],["목소리","[목쏘리]","mok-sso-ri","嗓音，说话或唱歌的声音"],["들리게","","deul-li-ge","好让人听见（들리다＋게）"]]},
+    {"jp":"아침해가 밝아와도 just we belong together","rom":"a-chim-hae-ga bal-ga-wa-do just we belong together","zh":"哪怕朝阳升起，我们依然属于彼此","start":96.3,"end":99.83,"w":[["아침해가","","a-chim-hae-ga","朝阳，清晨的太阳（主语）"],["밝아와도","[발가와도]","bal-ga-wa-do","即使天渐渐亮起来"]]},
+    {"jp":"Everybody plz don't stop you got me going crazy","rom":"","zh":"大家请不要停下来，你们让我疯狂","start":99.83,"end":103.64,"w":[]},
+    {"jp":"우릴 따라 just one step two step","rom":"u-ril tta-ra just one step two step","zh":"跟随我们，一步一步来","start":103.64,"end":110.81,"w":[["우릴","","u-ril","我们（우리를 的缩略）"],["따라","","tta-ra","跟着,追(따르다+아라)"]]},
+    {"jp":"I said a louder 목이 터져라 질러봐 이 곳은 rush hour","rom":"I said a louder mo-gi teo-jyeo-ra jil-leo-bwa i go-seun rush hour","zh":"大声点，喊破喉咙吧，这里是疯狂时刻","start":110.81,"end":115.87,"w":[["목이 터져라","[모기 터져라]","mo-gi teo-jyeo-ra","扯着嗓子，声嘶力竭地"],["질러봐","","jil-leo-bwa","喊出来试试（지르다＋어 봐）"],["이","","i","这(个)"],["곳은","[고슨]","go-seun","地方（곳＋话题助词 은）"]]},
+    {"jp":"혼잡한 세상 바삐 돌아가는 시계추 boom boom pow","rom":"hon-ja-pan se-sang ba-ppi do-ra-ga-neun si-gye-chu boom boom pow","zh":"混乱的世界，忙碌摆动的钟摆，砰砰作响","start":115.87,"end":119.71,"w":[["혼잡한","[혼자판]","hon-ja-pan","混乱的，拥挤的"],["세상","","se-sang","世界，人世间"],["바삐","","ba-ppi","忙碌地，匆忙地"],["돌아가는","[도라가는]","do-ra-ga-neun","转动着的，运转着的"],["시계추","","si-gye-chu","钟摆"]]},
+    {"jp":"What about you boom boom down","rom":"","zh":"你呢","start":119.71,"end":121.91,"w":[]}
+  ]},
+  {title:"预副歌二",items:[
+    {"jp":"Let's work it let's work it let's work it now","rom":"","zh":"来吧，来吧，现在就动起来","start":121.91,"end":125.5,"w":[]},
+    {"jp":"자 그려봐 네가 바라는 꿈을 나에게 말해봐","rom":"ja geu-ryeo-bwa ne-ga ba-ra-neun kku-meul na-e-ge mal-hae-bwa","zh":"画出你渴望的梦想，告诉我吧","start":125.5,"end":130.65,"w":[["자 그려봐","","ja geu-ryeo-bwa","来 画画看"],["네가","","ne-ga","你（主语，口语常读 니가）"],["바라는","","ba-ra-neun","所希望的，期盼的"],["꿈을","[꾸믈]","kku-meul","梦想（꿈＋宾格助词 을）"],["나에게 말해봐","","na-e-ge mal-hae-bwa","说给我听"]]},
+    {"jp":"어디든 데려가 줄테니","rom":"eo-di-deun de-ryeo-ga jul te-ni","zh":"无论去哪儿，我都会带你去","start":130.65,"end":132.99,"w":[["어디든","","eo-di-deun","无论哪里，去哪儿都行"],["데려가","","de-ryeo-ga","带走"],["줄테니","","jul te-ni","我会为你……的，所以……（줄 테니）"]]},
+    {"jp":"불러봐 너의 누군가를 향해","rom":"bul-leo-bwa neo-ui nu-gun-ga-reul hyang-hae","zh":"向你在乎的人唱吧","start":132.99,"end":137.21,"w":[["불러봐","","bul-leo-bwa","喊出来"],["너의","","neo-ui","你的"],["누군가를","","nu-gun-ga-reul","某个人（누군가＋宾格助词 를）"],["향해","","hyang-hae","朝着，向着（향하다）"]]},
+    {"jp":"Baby just 1,2,3 go","rom":"","zh":"宝贝，1，2，3，开始","start":137.21,"end":144.27,"w":[]}
+  ]},
+  {title:"副歌三",items:[
+    {"jp":"Hands up high high and low","rom":"","zh":"把手高高举起，随节奏上下摆动","start":144.27,"end":147.86,"w":[]},
+    {"jp":"그대와나 음악 소리에 잠시 기대","rom":"geu-dae-wa na eum-ak-so-ri-e jam-si gi-dae","zh":"你和我暂时依偎在音乐里","start":147.86,"end":151.55,"w":[["그대와나","","geu-dae-wa na","你和我"],["음악","[으막]","eu-mak","音乐"],["소리에","","so-ri-e","在……声中，借着……声"],["잠시 기대","","jam-si gi-dae","暂倚"]]},
+    {"jp":"Hands up high high and low","rom":"","zh":"把手高高举起，随节奏上下摆动","start":151.55,"end":155.05,"w":[]},
+    {"jp":"느낌 따라 just one step two step","rom":"neuk-kkeum-tta-ra just one step two step","zh":"跟着感觉走，一步、两步","start":155.05,"end":158.53,"w":[["느낌","","neu-kkim","感觉(느끼다+ㅁ名词化)"],["따라","","tta-ra","跟着,追(따르다+아라)"]]}
+  ]},
+  {title:"桥段",items:[
+    {"jp":"Now put your hands up","rom":"","zh":"现在把你的手举起来","start":158.53,"end":162.19,"w":[]},
+    {"jp":"Now put your hands up","rom":"","zh":"现在把你的手举起来","start":162.19,"end":165.9,"w":[]},
+    {"jp":"Now put your hands up","rom":"","zh":"现在把你的手举起来","start":165.9,"end":169.59,"w":[]},
+    {"jp":"Now everybody put your hands up","rom":"","zh":"现在大家都把你们的手举起来","start":169.59,"end":173.95,"w":[]},
+    {"jp":"Hey ho hey ho let me say","rom":"","zh":"嘿哟，嘿哟，让我来说","start":186.24,"end":189.92,"w":[]},
+    {"jp":"Hey ho hey ho one more time","rom":"","zh":"嘿哟，嘿哟，再来一次","start":189.92,"end":193.64,"w":[]},
+    {"jp":"Hey ho hey ho let me hear you say","rom":"","zh":"嘿哟，嘿哟，让我听到你们的声音","start":193.64,"end":197.32,"w":[]},
+    {"jp":"Hey ho hey ho breathe","rom":"","zh":"嘿哟，嘿哟，深呼吸","start":197.32,"end":201.08,"w":[]}
+  ]},
+  {title:"尾副歌",items:[
+    {"jp":"Hands up high high and low","rom":"","zh":"把手高高举起，随节奏上下摆动","start":201.08,"end":204.56,"w":[]},
+    {"jp":"그대와나 음악 소리에 잠시 기대","rom":"geu-dae-wa na eum-ak-so-ri-e jam-si gi-dae","zh":"你和我暂时依偎在音乐里","start":204.56,"end":208.24,"w":[["그대와나","","geu-dae-wa na","你和我"],["음악","[으막]","eu-mak","音乐"],["소리에","","so-ri-e","在……声中，借着……声"],["잠시 기대","","jam-si gi-dae","暂倚"]]},
+    {"jp":"Hands up high high and low","rom":"","zh":"把手高高举起，随节奏上下摆动","start":208.24,"end":211.81,"w":[]},
+    {"jp":"느낌 따라 just one step two step","rom":"neuk-kkeum-tta-ra just one step two step","zh":"跟着感觉走，一步、两步","start":211.81,"end":215.83,"w":[["느낌","","neu-kkim","感觉(느끼다+ㅁ名词化)"],["따라","","tta-ra","跟着,追(따르다+아라)"]]},
+    {"jp":"Hands up high high and low","rom":"","zh":"把手高高举起，随节奏上下摆动","start":215.83,"end":219.46,"w":[]},
+    {"jp":"그대와나 음악 소리에 잠시 기대","rom":"geu-dae-wa na eum-ak-so-ri-e jam-si gi-dae","zh":"你和我暂时依偎在音乐里","start":219.46,"end":223.06,"w":[["그대와나","","geu-dae-wa na","你和我"],["음악","[으막]","eu-mak","音乐"],["소리에","","so-ri-e","在……声中，借着……声"],["잠시 기대","","jam-si gi-dae","暂倚"]]},
+    {"jp":"Hands up high high and low","rom":"","zh":"把手高高举起，随节奏上下摆动","start":223.06,"end":226.71,"w":[]},
+    {"jp":"느낌 따라 just one step two step","rom":"neuk-kkeum-tta-ra just one step two step","zh":"跟着感觉走，一步、两步","start":226.71,"end":231.05,"w":[["느낌","","neu-kkim","感觉(느끼다+ㅁ名词化)"],["따라","","tta-ra","跟着,追(따르다+아라)"]]}
+  ]}
+];
+
+/* ================= 渲染 ================= */
+(function(){
+  // 词卡和整句共用一个播放器，优先使用已有的同域发音包。
+  const language = "ko-KR";
+  const bundleFile = "handsup-audio.js?v=8eceebae066d";
+  const packName = "SONG_AUDIO_HANDSUP";
+  const extraClips = {};
+  const player = document.createElement("audio");
+  player.id = "song-pronunciation";
+  player.preload = "none";
+  document.body.appendChild(player);
+  const feedback = document.createElement("p");
+  feedback.id = "song-audio-status";
+  feedback.setAttribute("role", "status");
+  document.body.appendChild(feedback);
+  let requestNumber = 0;
+  let activeControl = null;
+  let bundlePromise = null;
+  let speechWatchdog;
+  const blobUrls = new Map();
+
+  function normalizeWord(text) {
+    const word = text.replace(/\s*\(.*?\)\s*$/, "").replace(/\s+/g, " ").trim();
+    return word || text.replace(/^\s*\((.*)\)\s*$/, "$1").trim();
+  }
+
+  function ensureBundle() {
+    if (!bundleFile) return Promise.resolve({});
+    if (window[packName]) return Promise.resolve(window[packName]);
+    if (!bundlePromise) {
+      bundlePromise = new Promise(resolve => {
+        const script = document.createElement("script");
+        script.src = bundleFile;
+        script.onload = () => resolve(window[packName] || {});
+        script.onerror = () => {
+          script.remove();
+          bundlePromise = null;
+          resolve({});
+        };
+        document.head.appendChild(script);
+      });
+    }
+    return bundlePromise;
+  }
+
+  function clearActive() {
+    if (activeControl) {
+      activeControl.classList.remove("playing");
+      activeControl.setAttribute("aria-pressed", "false");
+      activeControl.removeAttribute("aria-busy");
+    }
+    activeControl = null;
+  }
+
+  function finishSpeech() {
+    clearTimeout(speechWatchdog);
+    clearActive();
+  }
+
+  function showAudioError(message) {
+    finishSpeech();
+    feedback.textContent = message;
+  }
+
+  function audioUrl(text, clip) {
+    if (!blobUrls.has(text)) {
+      const bytes = Uint8Array.from(atob(clip), char => char.charCodeAt(0));
+      blobUrls.set(text, URL.createObjectURL(new Blob([bytes], { type: "audio/mpeg" })));
+    }
+    return blobUrls.get(text);
+  }
+
+  document.addEventListener("kr:songplay", () => {
+    ++requestNumber;
+    player.onended = player.onerror = null;
+    player.pause();
+    if ("speechSynthesis" in window) speechSynthesis.cancel();
+    finishSpeech();
+    feedback.textContent = "";
+  });
+  async function speak(text, control) {
+    document.dispatchEvent(new Event("kr:wordplay"));
+    text = control.classList.contains("say") ? text.replace(/\s+/g, " ").trim() : normalizeWord(text);
+    if (!text) return;
+    const attempt = ++requestNumber;
+    player.onended = null;
+    player.onerror = null;
+    player.pause();
+    clearTimeout(speechWatchdog);
+    if ("speechSynthesis" in window) speechSynthesis.cancel();
+    clearActive();
+    feedback.textContent = "";
+    activeControl = control;
+    control.setAttribute("aria-busy", "true");
+    const pack = await ensureBundle();
+    if (attempt !== requestNumber) return;
+    // 原歌词的词卡音频可能只在标点或空格上与 LRC 不同。
+    const key = value => value.toLowerCase().replace(/[^a-z0-9가-힣]/g,"");
+    let clip = extraClips[text] || pack[text];
+    if (!clip && key(text)) {
+      const wanted = key(text);
+      const alias = Object.keys(pack).concat(Object.keys(extraClips)).find(item => key(item) === wanted);
+      if (alias) clip = pack[alias] || extraClips[alias];
+    }
+    if (clip) {
+      player.src = audioUrl(text, clip);
+      player.onended = () => { if (attempt === requestNumber) clearActive(); };
+      player.onerror = () => {
+        if (attempt === requestNumber) showAudioError("发音播放失败，请再点一次。");
+      };
+      try {
+        await player.play();
+        if (attempt === requestNumber) {
+          control.removeAttribute("aria-busy");
+          control.setAttribute("aria-pressed", "true");
+          control.classList.add("playing");
+        }
+      } catch {
+        if (attempt === requestNumber) showAudioError("发音播放失败，请再点一次。");
+      }
+      return;
+    }
+    if (!("speechSynthesis" in window)) {
+      showAudioError("这段发音尚未缓存，当前设备没有可用的系统语音。");
+      return;
+    }
+    const speech = new SpeechSynthesisUtterance(text);
+    speech.lang = /[\u0e00-\u0e7f\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(text) ? language : "en-US";
+    const voice = speechSynthesis.getVoices().find(item =>
+      item.lang.toLowerCase().startsWith(speech.lang.slice(0, 2))
+    );
+    if (voice) speech.voice = voice;
+    speech.rate = 0.85;
+    speech.onstart = () => {
+      if (attempt !== requestNumber) return;
+      clearTimeout(speechWatchdog);
+      control.removeAttribute("aria-busy");
+      control.setAttribute("aria-pressed", "true");
+      control.classList.add("playing");
+    };
+    speech.onend = () => { if (attempt === requestNumber) finishSpeech(); };
+    speech.onerror = () => {
+      if (attempt === requestNumber) showAudioError("系统朗读不可用，请确认设备已安装对应语言的语音。");
+    };
+    speechWatchdog = setTimeout(() => {
+      if (attempt !== requestNumber) return;
+      ++requestNumber;
+      speechSynthesis.cancel();
+      showAudioError("系统语音没有开始播放，请确认设备的语言语音。");
+    }, 2500);
+    speechSynthesis.speak(speech);
+  }
+
+  function prepareSentenceControls() {
+    for (const source of document.querySelectorAll(".ln .tx,.ln .jp-line,.ln .th-line")) {
+      const clone = source.cloneNode(true);
+      clone.querySelectorAll("button,rt").forEach(node => node.remove());
+      let text = clone.textContent.replace(/\s+/g, " ").trim();
+      if (source.classList.contains("tx")) {
+        text = text.replace(/\([^)]*[\u3400-\u9fff][^)]*\)\s*$/, "").trim();
+      }
+      if (!text) continue;
+      const control = source.querySelector(".say") || document.createElement("button");
+      control.type = "button";
+      control.className = "say";
+      control.textContent = "整句";
+      control.dataset.say = text;
+      control.setAttribute("aria-label", "朗读整句");
+      control.setAttribute("aria-pressed", "false");
+      control.title = "朗读整句";
+      if (!control.parentNode) source.appendChild(control);
+    }
+  }
+
+  function prepareWordCards() {
+    for (const line of document.querySelectorAll(".ln")) {
+      if (line.querySelector(".w")) continue;
+      const source = line.querySelector(".tx,.jp-line");
+      if (!source) continue;
+      const clone = source.cloneNode(true);
+      clone.querySelectorAll("button,rt").forEach(node => node.remove());
+      const text = clone.textContent;
+      if (/[\u0e00-\u0e7f\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(text)) continue;
+      const words = [...new Set((text.match(/[A-Za-z]+(?:['’][A-Za-z]+)*/g) || [])
+        .map(word => word.replace(/’/g, "'").toLowerCase()))];
+      if (!words.length) continue;
+      const cards = document.createElement("div");
+      cards.className = "words";
+      for (const word of words) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "w";
+        button.dataset.say = word;
+        const label = document.createElement("span");
+        label.className = "w-jp";
+        label.lang = "en";
+        label.textContent = word === "i" ? "I" : word;
+        button.appendChild(label);
+        cards.appendChild(button);
+      }
+      line.appendChild(cards);
+    }
+    for (const node of document.querySelectorAll(".w,.fw,.say")) {
+      const text = node.dataset.say || node.querySelector(".w-th,.w-jp,b")?.textContent;
+      if (!text) continue;
+      let control = node;
+      if (node.tagName !== "BUTTON") {
+        control = document.createElement("button");
+        for (const attr of node.attributes) control.setAttribute(attr.name, attr.value);
+        control.append(...node.childNodes);
+        node.replaceWith(control);
+      }
+      control.type = "button";
+      control.dataset.say = normalizeWord(text);
+      control.setAttribute("aria-pressed", "false");
+      control.setAttribute("aria-label", "朗读 " + control.dataset.say);
+    }
+    prepareSentenceControls();
+  }
+
+  function wcard(w){
+    return '<span class="w" data-say="'+w[0].replace(/"/g,"&quot;").replace(/\s*\(.*?\)\s*$/,"")+'">'+
+      '<span class="w-jp">'+w[0]+'</span>'+
+      (w[1] ? '<span class="w-kn">'+w[1]+'</span>' : '')+
+      '<span class="w-rom">'+w[2]+'</span>'+
+      '<span class="w-zh">'+w[3]+'</span></span>';
+  }
+
+  let NO = 0;
+  function lineHtml(ln){
+    NO++;
+    const say = String(ln.jp).replace(/<[^>]+>/g,"").replace(/[「」]/g,"").replace(/\s*\(.*?\)\s*/g," ").trim();
+    return '<div class="ln'+(ln.fin?' fin':'')+'">'+
+      '<span class="no">'+NO+'</span>'+
+      '<p class="jp-line" lang="ko">'+ln.jp+
+        (say ? '<button class="say" data-say="'+say.replace(/"/g,"&quot;")+'" title="朗读整句">🔊</button>' : '')+'</p>'+
+      '<p class="rom-line">'+ln.rom+'</p>'+
+      '<p class="zh-line">'+ln.zh+'</p>'+
+      (ln.w && ln.w.length ? '<div class="words">'+ln.w.map(wcard).join('')+'</div>' : '')+
+      (ln.note ? '<p class="note">'+ln.note+'</p>' : '')+
+      '</div>';
+  }
+  document.getElementById("main").innerHTML = SECTIONS.map(section =>
+    '<section class="song-section"><h2 class="sec">'+section.title+'</h2>'+
+    section.items.map(lineHtml).join("")+'</section>'
+  ).join("");
+
+  document.getElementById("freq").innerHTML = FREQ.map(function(f){
+    return '<span class="fw" data-say="'+f[0].replace(/"/g,"&quot;")+'"><b>'+f[0]+'</b>'+
+      (f[1] ? '<i>'+f[1]+'</i>' : '')+'<s>'+f[3]+'</s><em>×'+f[4]+'</em></span>';
+  }).join("");
+
+  /* --- 全局点击朗读 --- */
+  document.addEventListener("click", function(e){
+    const el = e.target.closest("[data-say]");
+    if(el) speak(el.getAttribute("data-say"), el);
+  });
+
+  prepareWordCards();
+
+})();
+</script>
+<script src="korean-sing.js?v=4c0ed56e01c0"></script>
+<script src="song-study.js?v=20261210b"></script>
+<script>if("serviceWorker" in navigator && location.protocol.startsWith("http")){addEventListener("load",function(){navigator.serviceWorker.register("sw.js")})}</script>
+</body>
+</html>
