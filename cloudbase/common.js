@@ -420,13 +420,14 @@
     return false;
   }
 
-  // PostgreSQL 暂停期间先发布这首公开歌曲。补录 pages 后可移除此补充。
-  // 只用于首页展示，管理台始终读取真实目录。云端已有同路径条目时完全沿用其权限。
-  const portalSong = "apps/song/aat-ja-mee-sak-wan.html";
-  function includePublicSong(rows) {
-    if (rows.some(p => p.path === portalSong)) return rows;
-    const song = SEED_PAGES.find(p => p.path === portalSong && p.visibility.mode === "all");
-    return song ? rows.concat(song) : rows;
+  // 数据库不可用时新增的公开曲目。仅首页补齐，管理台读取实际入库的条目。
+  const portalSongs = ["apps/song/aat-ja-mee-sak-wan.html", "apps/song/why-dont-you-stay.html"];
+  function includePublicSongs(rows, checked = []) {
+    // 旧缓存只记录一个路径。已检查但未缓存的歌曲可能是管理员或名单可见。
+    const known = new Set(Array.isArray(checked) ? checked : [checked]);
+    for (const row of rows) known.add(row.path);
+    const items = SEED_PAGES.filter(p => portalSongs.includes(p.path) && !known.has(p.path) && p.visibility.mode === "all");
+    return items.length ? rows.concat(items) : rows;
   }
 
   // 只持久化公开目录和成员锁定条目，管理员、名单条目和自定义爱好不写入公共缓存。
@@ -436,15 +437,15 @@
     if (!cached || !Array.isArray(cached.rows)) return null;
     const safe = cached.rows.filter(p => p && (p.visibility?.mode === "all" || p.visibility?.mode === "members"));
     // 新缓存是在过滤名单/管理员条目之前检查的，不可再把被过滤的歌曲补回来。
-    return cached.songChecked === portalSong ? safe : includePublicSong(safe);
+    return includePublicSongs(safe, cached.songChecked);
   }
   function storePublicCatalog(rows, user) {
-    const safe = includePublicSong(rows).filter(p => ["all", "members"].includes(p.visibility.mode)).map(p => ({
+    const safe = includePublicSongs(rows).filter(p => ["all", "members"].includes(p.visibility.mode)).map(p => ({
       category: p.category, sub: p.sub, title: p.title, desc: p.desc, path: p.path, order: p.order,
       visibility: { mode: p.visibility.mode }
     }));
     const extra = rows.some(p => !["all", "members"].includes(p.visibility.mode) && pageVisible(p, user));
-    writeLocal("catalog", { at: Date.now(), rows: safe, songChecked: portalSong, audience: extra ? null : (user?.uid || "guest") });
+    writeLocal("catalog", { at: Date.now(), rows: safe, songChecked: portalSongs, audience: extra ? null : (user?.uid || "guest") });
   }
   async function fetchPages(options) {
     if (!ready) return null;
@@ -455,7 +456,7 @@
       if (recent(cached, CATALOG_TTL) && cached.audience === (options.user?.uid || "guest") && Array.isArray(cached.rows)) return publicCatalog();
       if (cloudPaused()) return null;
     }
-    if (!fresh && catalogMemo && Date.now() - catalogMemo.at < CATALOG_TTL) return cloneJson(options?.portal ? includePublicSong(catalogMemo.rows) : catalogMemo.rows);
+    if (!fresh && catalogMemo && Date.now() - catalogMemo.at < CATALOG_TTL) return cloneJson(options?.portal ? includePublicSongs(catalogMemo.rows) : catalogMemo.rows);
     if (!catalogTask || fresh) {
       const revision = catalogRevision;
       const task = (async function () {
@@ -477,7 +478,7 @@
     }
     const rows = await catalogTask;
     if (requestEpoch !== authEpoch) return null;
-    return rows ? cloneJson(options?.portal ? includePublicSong(rows) : rows) : null;
+    return rows ? cloneJson(options?.portal ? includePublicSongs(rows) : rows) : null;
   }
 
   /* ---------- 学习数据云同步 ---------- */
@@ -712,6 +713,7 @@
     { category: "歌曲教学", sub: "泰语歌", title: "โต๊ะริม（Melt）· sarah salola × DoubleBam × JIXGO", desc: "三人翻唱版 · 逐句听辨相遇和心动的表达。", path: "apps/song/melt.html", visibility: { mode: "all" }, order: 32 },
     { category: "歌曲教学", sub: "泰语歌", title: "ไม่เคย（从来没有）· 25 HOURS", desc: "《我的学弟男友2》插曲 · 跟唱两遍主副歌，练习用 ไม่เคย 和 คิดถึง 表达回忆与思念。", path: "apps/song/mai-khoei.html", visibility: { mode: "all" }, order: 33 },
     { category: "歌曲教学", sub: "泰语歌", title: "อาจจะมีสักวัน（也许有一天）· แนน วาทิยา", desc: "Nan Vatiya · 《妒海》原声带 · 23 句跟唱，听懂 สักวัน 和 อาจจะ 怎样表达期盼。", path: "apps/song/aat-ja-mee-sak-wan.html", visibility: { mode: "all" }, order: 34 },
+    { category: "歌曲教学", sub: "泰语歌", title: "แค่เธอ（Why Don't You Stay）· Jeff Satur", desc: "《黑帮少爷爱上我》原声带 · 48 句泰英跟唱，听懂 แค่ 和 หาก 怎样表达爱意。", path: "apps/song/why-dont-you-stay.html", visibility: { mode: "all" }, order: 35 },
     { category: "程序语言学习", sub: "C#", title: "C# 学习计划", desc: "第一阶段计划与进度表", path: "apps/csharp/plan.html", visibility: { mode: "members" }, order: 4 },
     { category: "兴趣爱好", sub: "练习打卡", title: "网球 · 练习日历", desc: "日历打卡记录每次练习", path: "apps/hobby/index.html?h=tennis", visibility: { mode: "members" }, order: 8 },
     { category: "兴趣爱好", sub: "练习打卡", title: "电吉他 · 练习日历", desc: "日历打卡记录每次练习", path: "apps/hobby/index.html?h=guitar", visibility: { mode: "members" }, order: 9 },
