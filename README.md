@@ -18,6 +18,7 @@ GitHub Pages：https://shixiaoying318.github.io/song-learning/
 | พี่ชอบหนูที่สุดเลย（我最喜欢你了） | `i-like-you-the-most.html` | PONCHET feat. VARINZ |
 | โต๊ะริม（Melt） | `melt.html` | sarah salola × DoubleBam × JIXGO 翻唱版 |
 | ไม่เคย（从来没有） | `mai-khoei.html` | 25 HOURS · 《我的学弟男友2》插曲 · 20 句跟唱与逐词点读 |
+| อาจจะมีสักวัน（也许有一天） | `aat-ja-mee-sak-wan.html` | แนน วาทิยา (Nan Vatiya) · 《妒海》原声带 · 23 句原唱跟唱、整句慢听、词卡点读和原唱切片 |
 
 ## 使用方式
 
