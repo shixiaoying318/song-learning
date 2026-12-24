@@ -420,20 +420,31 @@
     return false;
   }
 
+  // PostgreSQL 暂停期间先发布这首公开歌曲。补录 pages 后可移除此补充。
+  // 只用于首页展示，管理台始终读取真实目录。云端已有同路径条目时完全沿用其权限。
+  const portalSong = "apps/song/aat-ja-mee-sak-wan.html";
+  function includePublicSong(rows) {
+    if (rows.some(p => p.path === portalSong)) return rows;
+    const song = SEED_PAGES.find(p => p.path === portalSong && p.visibility.mode === "all");
+    return song ? rows.concat(song) : rows;
+  }
+
   // 只持久化公开目录和成员锁定条目，管理员、名单条目和自定义爱好不写入公共缓存。
   // 只有全量目录经确认没有额外可见项时才可在该访问范围直接复用。
   function publicCatalog() {
     const cached = readLocal("catalog");
     if (!cached || !Array.isArray(cached.rows)) return null;
-    return cached.rows.filter(p => p && (p.visibility?.mode === "all" || p.visibility?.mode === "members"));
+    const safe = cached.rows.filter(p => p && (p.visibility?.mode === "all" || p.visibility?.mode === "members"));
+    // 新缓存是在过滤名单/管理员条目之前检查的，不可再把被过滤的歌曲补回来。
+    return cached.songChecked === portalSong ? safe : includePublicSong(safe);
   }
   function storePublicCatalog(rows, user) {
-    const safe = rows.filter(p => ["all", "members"].includes(p.visibility.mode)).map(p => ({
+    const safe = includePublicSong(rows).filter(p => ["all", "members"].includes(p.visibility.mode)).map(p => ({
       category: p.category, sub: p.sub, title: p.title, desc: p.desc, path: p.path, order: p.order,
       visibility: { mode: p.visibility.mode }
     }));
     const extra = rows.some(p => !["all", "members"].includes(p.visibility.mode) && pageVisible(p, user));
-    writeLocal("catalog", { at: Date.now(), rows: safe, audience: extra ? null : (user?.uid || "guest") });
+    writeLocal("catalog", { at: Date.now(), rows: safe, songChecked: portalSong, audience: extra ? null : (user?.uid || "guest") });
   }
   async function fetchPages(options) {
     if (!ready) return null;
@@ -444,7 +455,7 @@
       if (recent(cached, CATALOG_TTL) && cached.audience === (options.user?.uid || "guest") && Array.isArray(cached.rows)) return publicCatalog();
       if (cloudPaused()) return null;
     }
-    if (!fresh && catalogMemo && Date.now() - catalogMemo.at < CATALOG_TTL) return cloneJson(catalogMemo.rows);
+    if (!fresh && catalogMemo && Date.now() - catalogMemo.at < CATALOG_TTL) return cloneJson(options?.portal ? includePublicSong(catalogMemo.rows) : catalogMemo.rows);
     if (!catalogTask || fresh) {
       const revision = catalogRevision;
       const task = (async function () {
@@ -466,7 +477,7 @@
     }
     const rows = await catalogTask;
     if (requestEpoch !== authEpoch) return null;
-    return rows ? cloneJson(rows) : null;
+    return rows ? cloneJson(options?.portal ? includePublicSong(rows) : rows) : null;
   }
 
   /* ---------- 学习数据云同步 ---------- */
