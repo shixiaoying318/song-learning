@@ -48,7 +48,71 @@
     icons[key]='<svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="'+(['pause','stop','play'].includes(key)?'currentColor':'none')+'" stroke="currentColor" stroke-width="'+(key==='more'?4:1.85)+'" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>';
   }
   const icon = key => icons[key] || icons.book;
-  window.StudyUI=Object.freeze({icon,area});
+  const segmentKeys = (container, selector, activate=true) => {
+    if (!container || container.hasAttribute('data-ui-keys')) return;
+    container.setAttribute('data-ui-keys','');
+    container.addEventListener('keydown',event => {
+      if (event.altKey || event.metaKey || event.ctrlKey || event.isComposing) return;
+      const buttons = () => Array.from(container.querySelectorAll(selector)).filter(el => !el.disabled && el.getClientRects().length);
+      const items = buttons(), i = items.indexOf(event.target), n = items.length;
+      if (i < 0) return;
+      const id = {ArrowLeft:(i+n-1)%n,ArrowRight:(i+1)%n,Home:0,End:n-1}[event.key];
+      if (!Number.isInteger(id)) return;
+      event.preventDefault();
+      if (activate && items[id].getAttribute('aria-pressed')!=='true') items[id].click();
+      // The directory redraws its buttons when the selected category changes.
+      buttons()[id]?.focus({preventScroll:activate});
+    });
+  };
+  function searchControl(box) {
+    const input = box.querySelector('input[type=search]');
+    if (!input || box.querySelector('.ui-clear')) return;
+    box.setAttribute('role','search');
+    const clear = document.createElement('button');
+    clear.type='button';
+    clear.className='ui-clear';
+    clear.setAttribute('aria-label','清空搜索');
+    clear.innerHTML=icon('close');
+    input.after(clear);
+    const refresh = () => { clear.hidden = !input.value; };
+    function reset() {
+      input.value='';
+      input.dispatchEvent(new Event('input',{bubbles:true}));
+      input.focus({preventScroll:true});
+    }
+    clear.addEventListener('click',reset);
+    input.addEventListener('input',refresh);
+    input.addEventListener('keydown',e=>{
+      if (e.key==='Escape' && !e.isComposing && input.value) { e.preventDefault(); reset(); }
+    });
+    refresh();
+  }
+  function addScrollTop() {
+    const one=selector=>document.querySelector(selector);
+    // The original-track player owns its own scroll listener, follow state and dock offset.
+    if (one('.song-to-top')) return;
+    const up=document.createElement('button');
+    up.type='button';
+    up.className='ui-to-top';
+    up.hidden=true;
+    up.setAttribute('aria-label','回到页首');
+    up.title='回到页首';
+    up.innerHTML=icon('up');
+    document.body.append(up);
+    const update=()=>{
+      const hide=window.scrollY<Math.min(480,window.innerHeight*.7);
+      if (hide!==up.hidden) up.hidden=hide;
+    };
+    up.addEventListener('click',()=>{
+      const keyboard=up.matches(':focus-visible');
+      if (keyboard) (one('a.ui-home') || one('#site-theme-toggle'))?.focus({preventScroll:true});
+      window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
+    });
+    window.addEventListener('scroll',update,{passive:true});
+    window.addEventListener('pageshow',update);
+    update();
+  }
+  window.StudyUI=Object.freeze({icon,area,segmentKeys,searchControl,addScrollTop});
   document.addEventListener('DOMContentLoaded',()=>{
     document.querySelectorAll('a[href]').forEach(link=>{
       if(!/^(?:←\s*)?(?:回首页|返回首页|返回目录|云深不知处(?:\s*\/\s*项目展示)?|返回 Near|返回歌单|回到首页)$/.test(link.textContent.trim()) || link.querySelector('svg'))return;
@@ -273,4 +337,127 @@
   }
   if (document.readyState==='loading') document.addEventListener('DOMContentLoaded',enhanceSongs,{once:true});
   else enhanceSongs();
+})();
+
+/* Navigation, search and account controls outside the directory. */
+;(function () {
+  'use strict';
+  const {area, icon, segmentKeys, searchControl, addScrollTop} = window.StudyUI;
+  function init() {
+    const one = selector=>document.querySelector(selector);
+    if (area==='login') {
+      const bar=one('.authbox .topbar');
+      if (bar) {
+        const back=document.createElement('a');
+        back.className='ui-return';
+        back.href='index.html';
+        back.title='回首页';
+        back.setAttribute('aria-label','回首页');
+        back.innerHTML=icon('back');
+        bar.prepend(back);
+      }
+      const group=one('.tabs');
+      if (!group) return;
+      group.setAttribute('role','tablist');
+      group.setAttribute('aria-label','账号操作');
+      const tabs = [...group.querySelectorAll('button')];
+      const sync=()=>tabs.forEach(button=>{
+        const on=button.classList.contains('on');
+        button.setAttribute('aria-selected',String(on));
+        button.tabIndex=on?0:-1;
+      });
+      const observer=new MutationObserver(sync);
+      tabs.forEach(button=>{
+        const panel=document.getElementById(button.id.replace('tab','pane'));
+        if (!panel) return;
+        button.setAttribute('role','tab');
+        button.setAttribute('aria-controls',panel.id);
+        panel.setAttribute('role','tabpanel');
+        panel.setAttribute('aria-labelledby',button.id);
+        observer.observe(button,{attributes:true,attributeFilter:['class']});
+      });
+      sync();
+      segmentKeys(group,'button');
+      return;
+    }
+    if (area==='song-list') {
+      const search=one('#song-search');
+      if (search) {
+        const box=document.createElement('div');
+        box.className='ui-search';
+        box.innerHTML=icon('search');
+        search.before(box);
+        box.append(search);
+        searchControl(box);
+      }
+      segmentKeys(one('.languages'),'a');
+    }
+    if (area==='admin') {
+      const logo=one('.logo');
+      if (logo && logo.firstChild.nodeType===3) {
+        logo.firstChild.textContent=' 管理台';
+        logo.insertAdjacentHTML('afterbegin',icon('sliders'));
+      }
+      for (const [selector,key] of [['copyUid','copy'],['addPage','plus'],['syncSeed','refresh'],['genCode','plus']]) {
+        const b=one('button[onclick="'+selector+'()"]');
+        if (b && !b.querySelector('svg')) b.insertAdjacentHTML('afterbegin',icon(key));
+      }
+    }
+    if (area==='song-admin') one('#auto-git')?.setAttribute('role','switch');
+    const content=['song','song-admin','travel','tools','projects','csharp','hobby'].includes(area);
+    if (content) {
+      const home=one('a.ui-home'), toggle=one('#site-theme-toggle');
+      if (home && toggle) {
+        let row=home.parentElement;
+        if (row===document.body || row.tagName==='MAIN') {
+          row=document.createElement('div');
+          home.before(row);
+          row.append(home);
+          if (area!=='song-admin') row.classList.add('ui-over-cover');
+        }
+        const localList=area==='song' && /^\.?\/?index\.html(?:[?#]|$)/.test(home.getAttribute('href'));
+        const label=localList?'返回歌单':area==='song-admin'?'返回 Near':'回首页';
+        home.replaceChildren();
+        home.insertAdjacentHTML('afterbegin',icon('back'));
+        home.append(label);
+        row.classList.add('ui-page-tools');
+        row.append(toggle);
+      }
+    }
+    if (content || area==='song-list' || area==='admin') addScrollTop();
+  }
+  if (document.readyState==='loading') document.addEventListener('DOMContentLoaded',init,{once:true});
+  else init();
+})();
+
+/* Unified song practice. The player owns audio and timing. Reflect only its active line. */
+;(function () {
+  'use strict';
+  if (document.documentElement.dataset.uiArea !== 'song') return;
+  function init() {
+    const nav = document.querySelector('.song-chapters');
+    if (!nav) return;
+    const chapters = [...nav.querySelectorAll('button[data-track-line]')];
+    if (!chapters.length) return;
+    document.getElementById('song-follow')?.setAttribute('role','switch');
+    // Focus a section without starting playback. Enter and Space keep native button behaviour.
+    window.StudyUI.segmentKeys(nav,"button[data-track-line]",false);
+    // Korean tracks already set their chapter from the section name.
+    if (document.querySelector('script[src*="korean-sing.js"]')) return;
+    const rows = [...document.querySelectorAll('.line-song-tools')].map(el => el.parentElement);
+    function reflect() {
+      const i = rows.findIndex(row => row.getAttribute('aria-current') === 'true');
+      let current = null;
+      for (const button of chapters) if (Number(button.dataset.trackLine) <= i) current = button;
+      const active = nav.querySelector('[aria-current="true"]');
+      if (active === current) return;
+      active?.removeAttribute('aria-current');
+      current?.setAttribute('aria-current','true');
+    }
+    const watcher = new MutationObserver(reflect);
+    for (const row of rows) watcher.observe(row,{attributeFilter:['aria-current']});
+    reflect();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',init,{once:true});
+  else init();
 })();

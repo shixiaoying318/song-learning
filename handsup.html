@@ -308,12 +308,12 @@ button.say {
 @media print { #song-audio-status, .song-tap-guide { display: none; } }
 
 </style>
-<link rel="stylesheet" href="theme.css?v=20261220-ui2">
-<script src="theme.js?v=20261220-ui2" data-page="song"></script>
-<link rel="stylesheet" href="song-study.css?v=20261210b">
+<link rel="stylesheet" href="theme.css?v=20261225-controls1">
+<script src="theme.js?v=20261225-controls1" data-page="song"></script>
+<link rel="stylesheet" href="song-study.css?v=20261225-words1">
 <link rel="stylesheet" href="korean-sing.css?v=74152ab0b8b9">
 </head>
-<body class="song-study-page skin-vinyl">
+<body data-study-lang="ko" class="song-study-page skin-vinyl">
 <nav class="song-nav"><a href="index.html">← 回首页</a></nav>
 <div class="paper">
   <span class="tape t1"></span><span class="tape t2"></span>
@@ -347,91 +347,98 @@ button.say {
 /* ================= 数据 ================= */
 /* 高频词: [韩文, 实际读音, 罗马音, 中文, 出现次数] */
 const FREQ = [
-  ["Hands up high high and low","","hands up high high and low","双手举高 高高低低",6],
-  ["그대와나 음악소리에 잠시 기대","","geu-dae-wa na eum-ak-so-ri-e jam-si gi-dae","你和我暂倚音乐声",2],
-  ["느낌따라 just one step two step","","neuk-kkeum-tta-ra just one step two step","跟着感觉一步两步",2],
-  ["말리지마 we don't care","","mal-li-ji-ma we don't care","别拦我我们不在乎",2],
-  ["Let's work it let's work it let's work it now","","let's work it let's work it let's work it now","一起动起来",3],
+  ["따라","","tta-ra","跟着,追",6],
+  ["그대와","","geu-dae-wa","与你",5],
+  ["음악","[으막]","eu-mak","音乐",5],
+  ["소리에","","so-ri-e","在声音中",5],
+  ["잠시","","jam-si","暂时",5],
+  ["기대","","gi-dae","靠一靠",5],
+  ["느낌","","neu-kkim","感觉",5],
+  ["자","","ja","来吧",2],
+  ["그려봐","","geu-ryeo-bwa","想象一下",2],
+  ["네가","","ne-ga","你",2],
+  ["꿈을","[꾸믈]","kku-meul","梦想",2],
+  ["나에게","","na-e-ge","对我",2]
 ];
 
 /* 词卡: [韩文原词, 实际读音(无音变留空), 罗马音, 中文/语法释义] */
 const SECTIONS = [
-  {title:"开场",items:[
-    {"jp":"Brand new world is comming we are the world","rom":"","zh":"全新的世界就要来临，我们就是这个世界","start":4.8,"end":8.02,"w":[]},
-    {"jp":"Say hello to the world","rom":"","zh":"跟世界问声好吧","start":8.02,"end":10.37,"w":[]},
-    {"jp":"Into my world hello to the world","rom":"","zh":"来我的世界，跟世界问好","start":10.37,"end":13.79,"w":[]},
-    {"jp":"We are the world","rom":"","zh":"我们就是这个世界","start":13.79,"end":15.14,"w":[]},
-    {"jp":"Hey ho hey ho let me say","rom":"","zh":"嘿哟，嘿哟，让我来说","start":15.14,"end":18.73,"w":[]},
-    {"jp":"Hey ho hey ho one more time","rom":"","zh":"嘿哟，嘿哟，再来一次","start":18.73,"end":22.39,"w":[]},
-    {"jp":"Hey ho hey ho let me hear you say","rom":"","zh":"嘿哟，嘿哟，让我听到你们的声音","start":22.39,"end":26.07,"w":[]},
-    {"jp":"Hey ho hey ho breathe","rom":"","zh":"嘿哟，嘿哟，深呼吸","start":26.07,"end":29.88,"w":[]}
+  {"title":"开场","items":[
+    {"jp":"Brand new world is comming we are the world","rom":"","zh":"全新的世界就要来临，我们就是这个世界","start":4.8,"end":8.02,"w":[["Brand","","","品牌"],["new","","","新的"],["world","","","世界"],["is","","","是"],["comming","","","到来"],["we","","","我们"],["are","","","是"],["the","","","特指"],["world","","","世界"]]},
+    {"jp":"Say hello to the world","rom":"","zh":"跟世界问声好吧","start":8.02,"end":10.37,"w":[["Say","","","说"],["hello","","","你好"],["to","","","到"],["the","","","特指"],["world","","","世界"]]},
+    {"jp":"Into my world hello to the world","rom":"","zh":"来我的世界，跟世界问好","start":10.37,"end":13.79,"w":[["Into","","","进入"],["my","","","我的"],["world","","","世界"],["hello","","","你好"],["to","","","到"],["the","","","特指"],["world","","","世界"]]},
+    {"jp":"We are the world","rom":"","zh":"我们就是这个世界","start":13.79,"end":15.14,"w":[["We","","","我们"],["are","","","是"],["the","","","特指"],["world","","","世界"]]},
+    {"jp":"Hey ho hey ho let me say","rom":"","zh":"嘿哟，嘿哟，让我来说","start":15.14,"end":18.73,"w":[["Hey","","","嘿"],["ho","","","嘿"],["hey","","","嘿"],["ho","","","嘿"],["let","","","让"],["me","","","我"],["say","","","说"]]},
+    {"jp":"Hey ho hey ho one more time","rom":"","zh":"嘿哟，嘿哟，再来一次","start":18.73,"end":22.39,"w":[["Hey","","","嘿"],["ho","","","嘿"],["hey","","","嘿"],["ho","","","嘿"],["one","","","一、一个"],["more","","","更多"],["time","","","时间"]]},
+    {"jp":"Hey ho hey ho let me hear you say","rom":"","zh":"嘿哟，嘿哟，让我听到你们的声音","start":22.39,"end":26.07,"w":[["Hey","","","嘿"],["ho","","","嘿"],["hey","","","嘿"],["ho","","","嘿"],["let","","","让"],["me","","","我"],["hear","","","听见"],["you","","","你"],["say","","","说"]]},
+    {"jp":"Hey ho hey ho breathe","rom":"","zh":"嘿哟，嘿哟，深呼吸","start":26.07,"end":29.88,"w":[["Hey","","","嘿"],["ho","","","嘿"],["hey","","","嘿"],["ho","","","嘿"],["breathe","","","呼吸"]]}
   ]},
-  {title:"副歌一",items:[
-    {"jp":"Hands up high high and low","rom":"","zh":"把手高高举起，随节奏上下摆动","start":29.88,"end":33.39,"w":[]},
-    {"jp":"그대와나 음악소리에 잠시 기대","rom":"geu-dae-wa na eum-ak-so-ri-e jam-si gi-dae","zh":"你和我暂时依偎在音乐里","start":33.39,"end":37.05,"w":[["그대와나","","geu-dae-wa na","你和我"],["음악소리에","","eum-ak-so-ri-e","音乐声里"],["잠시 기대","","jam-si gi-dae","暂倚"]],"note":"그대와나 = 你和我;음악소리 = 音乐声;-에 잠시 기대 = 暂时倚靠"},
-    {"jp":"Hands up high high and low","rom":"","zh":"把手高高举起，随节奏上下摆动","start":37.05,"end":40.77,"w":[]},
-    {"jp":"느낌따라 just one step two step","rom":"neuk-kkeum-tta-ra just one step two step","zh":"跟着感觉走，一步、两步","start":40.77,"end":48.12,"w":[["느낌따라","","neuk-kkeum-tta-ra","跟着感觉"]],"note":"느낌따라 = 跟着感觉;step 叠用 = 舞步口令"}
+  {"title":"副歌一","items":[
+    {"jp":"Hands up high high and low","rom":"","zh":"把手高高举起，随节奏上下摆动","start":29.88,"end":33.39,"w":[["Hands","","","双手"],["up","","","向上"],["high","","","高的"],["high","","","高的"],["and","","","和"],["low","","","低的"]]},
+    {"jp":"그대와나 음악소리에 잠시 기대","rom":"geu-dae-wa na eu-mak so-ri-e jam-si gi-dae","zh":"你和我暂时依偎在音乐里","start":33.39,"end":37.05,"w":[["그대와","","geu-dae-wa","与你"],["나","","na","我"],["음악","[으막]","eu-mak","音乐"],["소리에","","so-ri-e","在声音中"],["잠시","","jam-si","暂时"],["기대","","gi-dae","靠一靠"]],"note":"그대와나 = 你和我;음악소리 = 音乐声;-에 잠시 기대 = 暂时倚靠","usage":[["잠시 기대","暂倚"],["기대","기대다的口语形式"]]},
+    {"jp":"Hands up high high and low","rom":"","zh":"把手高高举起，随节奏上下摆动","start":37.05,"end":40.77,"w":[["Hands","","","双手"],["up","","","向上"],["high","","","高的"],["high","","","高的"],["and","","","和"],["low","","","低的"]]},
+    {"jp":"느낌따라 just one step two step","rom":"neu-kkim tta-ra just one step two step","zh":"跟着感觉走，一步、两步","start":40.77,"end":48.12,"w":[["느낌","","neu-kkim","感觉"],["따라","","tta-ra","跟着,追"],["just","","","只是"],["one","","","一、一个"],["step","","","脚步"],["two","","","二"],["step","","","脚步"]],"note":"느낌따라 = 跟着感觉;step 叠用 = 舞步口令","usage":[["느낌","感觉(느끼다+ㅁ名词化)"],["따라","跟着,追(따르다+아라)"]]}
   ]},
-  {title:"主歌一",items:[
-    {"jp":"Hands up high","rom":"","zh":"把手举高点","start":48.12,"end":49.48,"w":[]},
-    {"jp":"Don't stop the beat 네 키보다 더 높이","rom":"don't stop the beat ne ki-bo-da deo no-pi","zh":"别停下来，比你的身高更高一点","start":49.48,"end":51.99,"w":[["네 키보다","","ne ki-bo-da","比你的身高"],["더 높이","","deo no-pi","更高"]],"note":"네 키보다 = 比你的身高;더 높이 = 更高"},
-    {"jp":"Hands up high 링링링링 정신 없이 몸을 비틀어놔","rom":"hands up high ring-ring-ring-ring jeong-sin eop-ssi mo-meul bi-teu-reo-nwa","zh":"把手举高点，铃铃铃铃，无歇止地扭动身体","start":51.99,"end":56.57,"w":[["링링링링","","ring-ring-ring-ring","铃铃铃铃"],["정신 없이","","jeong-sin eop-ssi","忘我地"],["몸을 비틀어놔","","mo-meul bi-teu-reo-nwa","扭动身体"]],"note":"링링링링 = 铃声拟声;정신 없이 = 忘我/顾不上;몸을 비틀다 = 扭动身体"},
-    {"jp":"말리지마 we don't care","rom":"mal-li-ji-ma we don't care","zh":"别阻止我，我不在乎","start":56.57,"end":59.11,"w":[["말리지마","","mal-li-ji-ma","别拦"]],"note":"말리다 = 劝阻/拦;-지마 = 别"}
+  {"title":"主歌一","items":[
+    {"jp":"Hands up high","rom":"","zh":"把手举高点","start":48.12,"end":49.48,"w":[["Hands","","","双手"],["up","","","向上"],["high","","","高的"]]},
+    {"jp":"Don't stop the beat 네 키보다 더 높이","rom":"Don't stop the beat ne ki-bo-da deo no-pi","zh":"别停下来，比你的身高更高一点","start":49.48,"end":51.99,"w":[["Don't","","","不要"],["stop","","","停止"],["the","","","特指"],["beat","","","节拍"],["네","","ne","你的"],["키보다","","ki-bo-da","比身高"],["더","","deo","更加"],["높이","[노피]","no-pi","高高地"]],"note":"네 키보다 = 比你的身高;더 높이 = 更高"},
+    {"jp":"Hands up high 링링링링 정신 없이 몸을 비틀어놔","rom":"Hands up high ring-ring-ring-ring jeong-sin eop-ssi mo-meul bi-teu-reo-nwa","zh":"把手举高点，铃铃铃铃，无歇止地扭动身体","start":51.99,"end":56.57,"w":[["Hands","","","双手"],["up","","","向上"],["high","","","高的"],["링링링링","","ring-ring-ring-ring","铃铃铃铃"],["정신","","jeong-sin","心神"],["없이","[업씨]","eop-ssi","没有"],["몸을","[모믈]","mo-meul","身体"],["비틀어놔","[비트러놔]","bi-teu-reo-nwa","扭起来"]],"note":"링링링링 = 铃声拟声;정신 없이 = 忘我/顾不上;몸을 비틀다 = 扭动身体","usage":[["정신 없이","忘我地"]]},
+    {"jp":"말리지마 we don't care","rom":"mal-li-ji ma we don't care","zh":"别阻止我，我不在乎","start":56.57,"end":59.11,"w":[["말리지","","mal-li-ji","阻拦"],["마","","ma","不要"],["we","","","我们"],["don't","","","不要"],["care","","","在乎"]],"note":"말리다 = 劝阻/拦;-지마 = 别"}
   ]},
-  {title:"预副歌一",items:[
-    {"jp":"Let's work it let's work it let's work it now","rom":"","zh":"来吧，来吧，现在就动起来","start":59.11,"end":62.91,"w":[]},
-    {"jp":"자 그려봐 네가 원하는 꿈을 나에게 말해봐","rom":"ja geu-ryeo-bwa ne-ga wo-ne-han kku-meul na-e-ge mal-hae-bwa","zh":"画出你想要的梦想，告诉我吧","start":62.91,"end":67.68,"w":[["자 그려봐","","ja geu-ryeo-bwa","来 画画看"],["네가 원하는 꿈을","","ne-ga wo-ne-han kku-meul","你想要的梦"],["나에게 말해봐","","na-e-ge mal-hae-bwa","说给我听"]],"note":"자 = 来(语气);그려보다 = 画画看;원하다 = 想要;말해보다 = 说说看"},
-    {"jp":"언제든 데려가 줄테니","rom":"eon-je-deun de-ryeo-ga jul te-ni","zh":"无论何时我也会带你往前走","start":67.68,"end":70.34,"w":[["언제든","","eon-je-deun","无论何时"],["데려가","","de-ryeo-ga","带走"],["줄테니","","jul te-ni","我会为你……的，所以……（줄 테니）"]]},
-    {"jp":"불러봐 너의 누군가를 위해","rom":"bul-leo-bwa neo-ui nu-gun-ga-reul wi-hae","zh":"为你在乎的人唱吧","start":70.34,"end":74.57,"w":[["불러봐","","bul-leo-bwa","喊出来"],["너의 누군가를 위해","","neo-ui nu-gun-ga-reul wi-hae","为了你的某人"]],"note":"불러보다 = 喊喊看;누군가 = 某人;-를 위해 = 为了"},
-    {"jp":"Baby just 1,2,3 go","rom":"","zh":"宝贝，1，2，3，开始","start":74.57,"end":77.72,"w":[]}
+  {"title":"预副歌一","items":[
+    {"jp":"Let's work it let's work it let's work it now","rom":"","zh":"来吧，来吧，现在就动起来","start":59.11,"end":62.91,"w":[["Let's","","","让我们"],["work","","","工作、奏效"],["it","","","它"],["let's","","","让我们"],["work","","","工作、奏效"],["it","","","它"],["let's","","","让我们"],["work","","","工作、奏效"],["it","","","它"],["now","","","现在"]]},
+    {"jp":"자 그려봐 네가 원하는 꿈을 나에게 말해봐","rom":"ja geu-ryeo-bwa ne-ga won-ha-neun kku-meul na-e-ge mal-hae-bwa","zh":"画出你想要的梦想，告诉我吧","start":62.91,"end":67.68,"w":[["자","","ja","来吧"],["그려봐","","geu-ryeo-bwa","想象一下"],["네가","","ne-ga","你"],["원하는","","won-ha-neun","想要的"],["꿈을","[꾸믈]","kku-meul","梦想"],["나에게","","na-e-ge","对我"],["말해봐","","mal-hae-bwa","说说看"]],"note":"자 = 来(语气);그려보다 = 画画看;원하다 = 想要;말해보다 = 说说看","usage":[["자 그려봐","来 画画看"],["네가 원하는 꿈을","你想要的梦"],["나에게 말해봐","说给我听"],["네가","你（主语，口语常读 니가）"],["꿈을","梦想（꿈＋宾格助词 을）"]]},
+    {"jp":"언제든 데려가 줄테니","rom":"eon-je-deun de-ryeo-ga jul te-ni","zh":"无论何时我也会带你往前走","start":67.68,"end":70.34,"w":[["언제든","","eon-je-deun","无论何时"],["데려가","","de-ryeo-ga","带走"],["줄","","jul","会给"],["테니","","te-ni","因为会"]]},
+    {"jp":"불러봐 너의 누군가를 위해","rom":"bul-leo-bwa neo-ui nu-gun-ga-reul wi-hae","zh":"为你在乎的人唱吧","start":70.34,"end":74.57,"w":[["불러봐","","bul-leo-bwa","唱出来吧"],["너의","","neo-ui","你的"],["누군가를","","nu-gun-ga-reul","某个人"],["위해","","wi-hae","为了"]],"note":"불러보다 = 喊喊看;누군가 = 某人;-를 위해 = 为了","usage":[["너의 누군가를 위해","为了你的某人"],["불러봐","부르다＋-어 보다，试着唱。"],["누군가를","某个人（누군가＋宾格助词 를）"]]},
+    {"jp":"Baby just 1,2,3 go","rom":"","zh":"宝贝，1，2，3，开始","start":74.57,"end":77.72,"w":[["Baby","","","宝贝"],["just","","","只是"],["1","","","一"],["2","","","二"],["3","","","三"],["go","","","去"]]}
   ]},
-  {title:"副歌二",items:[
-    {"jp":"Hands up high high and low","rom":"","zh":"把手高高举起，随节奏上下摆动","start":77.72,"end":81.38,"w":[]},
-    {"jp":"그대와나 음악소리에 잠시 기대","rom":"geu-dae-wa na eum-ak-so-ri-e jam-si gi-dae","zh":"你和我暂时依偎在音乐里","start":81.38,"end":85.07,"w":[["그대와나","","geu-dae-wa na","你和我"],["음악소리에","","eum-ak-so-ri-e","音乐声里"],["잠시 기대","","jam-si gi-dae","暂倚"]]},
-    {"jp":"Hands up high high and low","rom":"","zh":"把手高高举起，随节奏上下摆动","start":85.07,"end":88.75,"w":[]},
-    {"jp":"느낌 따라 just one step two step","rom":"neuk-kkeum-tta-ra just one step two step","zh":"跟着感觉走，一步、两步","start":88.75,"end":92.59,"w":[["느낌","","neu-kkim","感觉(느끼다+ㅁ名词化)"],["따라","","tta-ra","跟着,追(따르다+아라)"]]}
+  {"title":"副歌二","items":[
+    {"jp":"Hands up high high and low","rom":"","zh":"把手高高举起，随节奏上下摆动","start":77.72,"end":81.38,"w":[["Hands","","","双手"],["up","","","向上"],["high","","","高的"],["high","","","高的"],["and","","","和"],["low","","","低的"]]},
+    {"jp":"그대와나 음악소리에 잠시 기대","rom":"geu-dae-wa na eu-mak so-ri-e jam-si gi-dae","zh":"你和我暂时依偎在音乐里","start":81.38,"end":85.07,"w":[["그대와","","geu-dae-wa","与你"],["나","","na","我"],["음악","[으막]","eu-mak","音乐"],["소리에","","so-ri-e","在声音中"],["잠시","","jam-si","暂时"],["기대","","gi-dae","靠一靠"]],"usage":[["잠시 기대","暂倚"],["기대","기대다的口语形式"]]},
+    {"jp":"Hands up high high and low","rom":"","zh":"把手高高举起，随节奏上下摆动","start":85.07,"end":88.75,"w":[["Hands","","","双手"],["up","","","向上"],["high","","","高的"],["high","","","高的"],["and","","","和"],["low","","","低的"]]},
+    {"jp":"느낌 따라 just one step two step","rom":"neu-kkim tta-ra just one step two step","zh":"跟着感觉走，一步、两步","start":88.75,"end":92.59,"w":[["느낌","","neu-kkim","感觉"],["따라","","tta-ra","跟着,追"],["just","","","只是"],["one","","","一、一个"],["step","","","脚步"],["two","","","二"],["step","","","脚步"]],"usage":[["느낌","感觉(느끼다+ㅁ名词化)"],["따라","跟着,追(따르다+아라)"]]}
   ]},
-  {title:"主歌二",items:[
-    {"jp":"Everybody plz don't stop 내 목소리 들리게","rom":"Everybody plz don't stop nae mok-sso-ri deul-li-ge","zh":"大家请不要停下来，好让大家听见我的声音","start":92.59,"end":96.3,"w":[["내","","nae","我的"],["목소리","[목쏘리]","mok-sso-ri","嗓音，说话或唱歌的声音"],["들리게","","deul-li-ge","好让人听见（들리다＋게）"]]},
-    {"jp":"아침해가 밝아와도 just we belong together","rom":"a-chim-hae-ga bal-ga-wa-do just we belong together","zh":"哪怕朝阳升起，我们依然属于彼此","start":96.3,"end":99.83,"w":[["아침해가","","a-chim-hae-ga","朝阳，清晨的太阳（主语）"],["밝아와도","[발가와도]","bal-ga-wa-do","即使天渐渐亮起来"]]},
-    {"jp":"Everybody plz don't stop you got me going crazy","rom":"","zh":"大家请不要停下来，你们让我疯狂","start":99.83,"end":103.64,"w":[]},
-    {"jp":"우릴 따라 just one step two step","rom":"u-ril tta-ra just one step two step","zh":"跟随我们，一步一步来","start":103.64,"end":110.81,"w":[["우릴","","u-ril","我们（우리를 的缩略）"],["따라","","tta-ra","跟着,追(따르다+아라)"]]},
-    {"jp":"I said a louder 목이 터져라 질러봐 이 곳은 rush hour","rom":"I said a louder mo-gi teo-jyeo-ra jil-leo-bwa i go-seun rush hour","zh":"大声点，喊破喉咙吧，这里是疯狂时刻","start":110.81,"end":115.87,"w":[["목이 터져라","[모기 터져라]","mo-gi teo-jyeo-ra","扯着嗓子，声嘶力竭地"],["질러봐","","jil-leo-bwa","喊出来试试（지르다＋어 봐）"],["이","","i","这(个)"],["곳은","[고슨]","go-seun","地方（곳＋话题助词 은）"]]},
-    {"jp":"혼잡한 세상 바삐 돌아가는 시계추 boom boom pow","rom":"hon-ja-pan se-sang ba-ppi do-ra-ga-neun si-gye-chu boom boom pow","zh":"混乱的世界，忙碌摆动的钟摆，砰砰作响","start":115.87,"end":119.71,"w":[["혼잡한","[혼자판]","hon-ja-pan","混乱的，拥挤的"],["세상","","se-sang","世界，人世间"],["바삐","","ba-ppi","忙碌地，匆忙地"],["돌아가는","[도라가는]","do-ra-ga-neun","转动着的，运转着的"],["시계추","","si-gye-chu","钟摆"]]},
-    {"jp":"What about you boom boom down","rom":"","zh":"你呢","start":119.71,"end":121.91,"w":[]}
+  {"title":"主歌二","items":[
+    {"jp":"Everybody plz don't stop 내 목소리 들리게","rom":"Everybody plz don't stop nae mok-sso-ri deul-li-ge","zh":"大家请不要停下来，好让大家听见我的声音","start":92.59,"end":96.3,"w":[["Everybody","","","大家"],["plz","","","请"],["don't","","","不要"],["stop","","","停止"],["내","","nae","我的"],["목소리","[목쏘리]","mok-sso-ri","嗓音，说话或唱歌的声音"],["들리게","","deul-li-ge","好让人听见"]],"usage":[["들리게","好让人听见（들리다＋게）"]]},
+    {"jp":"아침해가 밝아와도 just we belong together","rom":"a-chim hae-ga bal-ga-wa-do just we belong together","zh":"哪怕朝阳升起，我们依然属于彼此","start":96.3,"end":99.83,"w":[["아침","","a-chim","早晨"],["해가","","hae-ga","太阳"],["밝아와도","[발가와도]","bal-ga-wa-do","即使天渐渐亮起来"],["just","","","只是"],["we","","","我们"],["belong","","","属于"],["together","","","一起"]]},
+    {"jp":"Everybody plz don't stop you got me going crazy","rom":"","zh":"大家请不要停下来，你们让我疯狂","start":99.83,"end":103.64,"w":[["Everybody","","","大家"],["plz","","","请"],["don't","","","不要"],["stop","","","停止"],["you","","","你"],["got","","","得到、有"],["me","","","我"],["going","","","正在去"],["crazy","","","疯狂的"]]},
+    {"jp":"우릴 따라 just one step two step","rom":"u-ril tta-ra just one step two step","zh":"跟随我们，一步一步来","start":103.64,"end":110.81,"w":[["우릴","","u-ril","我们"],["따라","","tta-ra","跟着,追"],["just","","","只是"],["one","","","一、一个"],["step","","","脚步"],["two","","","二"],["step","","","脚步"]],"usage":[["우릴","我们（우리를 的缩略）"],["따라","跟着,追(따르다+아라)"]]},
+    {"jp":"I said a louder 목이 터져라 질러봐 이 곳은 rush hour","rom":"I said a louder mo-gi teo-jyeo-ra jil-leo-bwa i go-seun rush hour","zh":"大声点，喊破喉咙吧，这里是疯狂时刻","start":110.81,"end":115.87,"w":[["I","","","我"],["said","","","说过"],["a","","","一个"],["louder","","","更大声"],["목이","[모기]","mo-gi","嗓子"],["터져라","","teo-jyeo-ra","喊破吧"],["질러봐","","jil-leo-bwa","喊出来试试"],["이","","i","这"],["곳은","[고슨]","go-seun","地方"],["rush","","","冲"],["hour","","","小时"]],"usage":[["목이 터져라","扯着嗓子，声嘶力竭地"],["질러봐","喊出来试试（지르다＋어 봐）"],["곳은","地方（곳＋话题助词 은）"]]},
+    {"jp":"혼잡한 세상 바삐 돌아가는 시계추 boom boom pow","rom":"hon-ja-pan se-sang ba-ppi do-ra-ga-neun si-gye-chu boom boom pow","zh":"混乱的世界，忙碌摆动的钟摆，砰砰作响","start":115.87,"end":119.71,"w":[["혼잡한","[혼자판]","hon-ja-pan","混乱的，拥挤的"],["세상","","se-sang","世界，人世间"],["바삐","","ba-ppi","忙碌地，匆忙地"],["돌아가는","[도라가는]","do-ra-ga-neun","转动着的，运转着的"],["시계추","","si-gye-chu","钟摆"],["boom","","","轰"],["boom","","","轰"],["pow","","","砰"]]},
+    {"jp":"What about you boom boom down","rom":"","zh":"你呢","start":119.71,"end":121.91,"w":[["What","","","什么"],["about","","","关于"],["you","","","你"],["boom","","","轰"],["boom","","","轰"],["down","","","向下"]]}
   ]},
-  {title:"预副歌二",items:[
-    {"jp":"Let's work it let's work it let's work it now","rom":"","zh":"来吧，来吧，现在就动起来","start":121.91,"end":125.5,"w":[]},
-    {"jp":"자 그려봐 네가 바라는 꿈을 나에게 말해봐","rom":"ja geu-ryeo-bwa ne-ga ba-ra-neun kku-meul na-e-ge mal-hae-bwa","zh":"画出你渴望的梦想，告诉我吧","start":125.5,"end":130.65,"w":[["자 그려봐","","ja geu-ryeo-bwa","来 画画看"],["네가","","ne-ga","你（主语，口语常读 니가）"],["바라는","","ba-ra-neun","所希望的，期盼的"],["꿈을","[꾸믈]","kku-meul","梦想（꿈＋宾格助词 을）"],["나에게 말해봐","","na-e-ge mal-hae-bwa","说给我听"]]},
-    {"jp":"어디든 데려가 줄테니","rom":"eo-di-deun de-ryeo-ga jul te-ni","zh":"无论去哪儿，我都会带你去","start":130.65,"end":132.99,"w":[["어디든","","eo-di-deun","无论哪里，去哪儿都行"],["데려가","","de-ryeo-ga","带走"],["줄테니","","jul te-ni","我会为你……的，所以……（줄 테니）"]]},
-    {"jp":"불러봐 너의 누군가를 향해","rom":"bul-leo-bwa neo-ui nu-gun-ga-reul hyang-hae","zh":"向你在乎的人唱吧","start":132.99,"end":137.21,"w":[["불러봐","","bul-leo-bwa","喊出来"],["너의","","neo-ui","你的"],["누군가를","","nu-gun-ga-reul","某个人（누군가＋宾格助词 를）"],["향해","","hyang-hae","朝着，向着（향하다）"]]},
-    {"jp":"Baby just 1,2,3 go","rom":"","zh":"宝贝，1，2，3，开始","start":137.21,"end":144.27,"w":[]}
+  {"title":"预副歌二","items":[
+    {"jp":"Let's work it let's work it let's work it now","rom":"","zh":"来吧，来吧，现在就动起来","start":121.91,"end":125.5,"w":[["Let's","","","让我们"],["work","","","工作、奏效"],["it","","","它"],["let's","","","让我们"],["work","","","工作、奏效"],["it","","","它"],["let's","","","让我们"],["work","","","工作、奏效"],["it","","","它"],["now","","","现在"]]},
+    {"jp":"자 그려봐 네가 바라는 꿈을 나에게 말해봐","rom":"ja geu-ryeo-bwa ne-ga ba-ra-neun kku-meul na-e-ge mal-hae-bwa","zh":"画出你渴望的梦想，告诉我吧","start":125.5,"end":130.65,"w":[["자","","ja","来吧"],["그려봐","","geu-ryeo-bwa","想象一下"],["네가","","ne-ga","你"],["바라는","","ba-ra-neun","所希望的，期盼的"],["꿈을","[꾸믈]","kku-meul","梦想"],["나에게","","na-e-ge","对我"],["말해봐","","mal-hae-bwa","说说看"]],"usage":[["자 그려봐","来 画画看"],["나에게 말해봐","说给我听"],["네가","你（主语，口语常读 니가）"],["꿈을","梦想（꿈＋宾格助词 을）"]]},
+    {"jp":"어디든 데려가 줄테니","rom":"eo-di-deun de-ryeo-ga jul te-ni","zh":"无论去哪儿，我都会带你去","start":130.65,"end":132.99,"w":[["어디든","","eo-di-deun","无论哪里，去哪儿都行"],["데려가","","de-ryeo-ga","带走"],["줄","","jul","会给"],["테니","","te-ni","因为会"]]},
+    {"jp":"불러봐 너의 누군가를 향해","rom":"bul-leo-bwa neo-ui nu-gun-ga-reul hyang-hae","zh":"向你在乎的人唱吧","start":132.99,"end":137.21,"w":[["불러봐","","bul-leo-bwa","唱出来吧"],["너의","","neo-ui","你的"],["누군가를","","nu-gun-ga-reul","某个人"],["향해","","hyang-hae","朝着，向着"]],"usage":[["불러봐","부르다＋-어 보다，试着唱。"],["누군가를","某个人（누군가＋宾格助词 를）"],["향해","朝着，向着（향하다）"]]},
+    {"jp":"Baby just 1,2,3 go","rom":"","zh":"宝贝，1，2，3，开始","start":137.21,"end":144.27,"w":[["Baby","","","宝贝"],["just","","","只是"],["1","","","一"],["2","","","二"],["3","","","三"],["go","","","去"]]}
   ]},
-  {title:"副歌三",items:[
-    {"jp":"Hands up high high and low","rom":"","zh":"把手高高举起，随节奏上下摆动","start":144.27,"end":147.86,"w":[]},
-    {"jp":"그대와나 음악 소리에 잠시 기대","rom":"geu-dae-wa na eum-ak-so-ri-e jam-si gi-dae","zh":"你和我暂时依偎在音乐里","start":147.86,"end":151.55,"w":[["그대와나","","geu-dae-wa na","你和我"],["음악","[으막]","eu-mak","音乐"],["소리에","","so-ri-e","在……声中，借着……声"],["잠시 기대","","jam-si gi-dae","暂倚"]]},
-    {"jp":"Hands up high high and low","rom":"","zh":"把手高高举起，随节奏上下摆动","start":151.55,"end":155.05,"w":[]},
-    {"jp":"느낌 따라 just one step two step","rom":"neuk-kkeum-tta-ra just one step two step","zh":"跟着感觉走，一步、两步","start":155.05,"end":158.53,"w":[["느낌","","neu-kkim","感觉(느끼다+ㅁ名词化)"],["따라","","tta-ra","跟着,追(따르다+아라)"]]}
+  {"title":"副歌三","items":[
+    {"jp":"Hands up high high and low","rom":"","zh":"把手高高举起，随节奏上下摆动","start":144.27,"end":147.86,"w":[["Hands","","","双手"],["up","","","向上"],["high","","","高的"],["high","","","高的"],["and","","","和"],["low","","","低的"]]},
+    {"jp":"그대와나 음악 소리에 잠시 기대","rom":"geu-dae-wa na eu-mak so-ri-e jam-si gi-dae","zh":"你和我暂时依偎在音乐里","start":147.86,"end":151.55,"w":[["그대와","","geu-dae-wa","与你"],["나","","na","我"],["음악","[으막]","eu-mak","音乐"],["소리에","","so-ri-e","在声音中"],["잠시","","jam-si","暂时"],["기대","","gi-dae","靠一靠"]],"usage":[["잠시 기대","暂倚"],["기대","기대다的口语形式"]]},
+    {"jp":"Hands up high high and low","rom":"","zh":"把手高高举起，随节奏上下摆动","start":151.55,"end":155.05,"w":[["Hands","","","双手"],["up","","","向上"],["high","","","高的"],["high","","","高的"],["and","","","和"],["low","","","低的"]]},
+    {"jp":"느낌 따라 just one step two step","rom":"neu-kkim tta-ra just one step two step","zh":"跟着感觉走，一步、两步","start":155.05,"end":158.53,"w":[["느낌","","neu-kkim","感觉"],["따라","","tta-ra","跟着,追"],["just","","","只是"],["one","","","一、一个"],["step","","","脚步"],["two","","","二"],["step","","","脚步"]],"usage":[["느낌","感觉(느끼다+ㅁ名词化)"],["따라","跟着,追(따르다+아라)"]]}
   ]},
-  {title:"桥段",items:[
-    {"jp":"Now put your hands up","rom":"","zh":"现在把你的手举起来","start":158.53,"end":162.19,"w":[]},
-    {"jp":"Now put your hands up","rom":"","zh":"现在把你的手举起来","start":162.19,"end":165.9,"w":[]},
-    {"jp":"Now put your hands up","rom":"","zh":"现在把你的手举起来","start":165.9,"end":169.59,"w":[]},
-    {"jp":"Now everybody put your hands up","rom":"","zh":"现在大家都把你们的手举起来","start":169.59,"end":173.95,"w":[]},
-    {"jp":"Hey ho hey ho let me say","rom":"","zh":"嘿哟，嘿哟，让我来说","start":186.24,"end":189.92,"w":[]},
-    {"jp":"Hey ho hey ho one more time","rom":"","zh":"嘿哟，嘿哟，再来一次","start":189.92,"end":193.64,"w":[]},
-    {"jp":"Hey ho hey ho let me hear you say","rom":"","zh":"嘿哟，嘿哟，让我听到你们的声音","start":193.64,"end":197.32,"w":[]},
-    {"jp":"Hey ho hey ho breathe","rom":"","zh":"嘿哟，嘿哟，深呼吸","start":197.32,"end":201.08,"w":[]}
+  {"title":"桥段","items":[
+    {"jp":"Now put your hands up","rom":"","zh":"现在把你的手举起来","start":158.53,"end":162.19,"w":[["Now","","","现在"],["put","","","放"],["your","","","你的"],["hands","","","双手"],["up","","","向上"]]},
+    {"jp":"Now put your hands up","rom":"","zh":"现在把你的手举起来","start":162.19,"end":165.9,"w":[["Now","","","现在"],["put","","","放"],["your","","","你的"],["hands","","","双手"],["up","","","向上"]]},
+    {"jp":"Now put your hands up","rom":"","zh":"现在把你的手举起来","start":165.9,"end":169.59,"w":[["Now","","","现在"],["put","","","放"],["your","","","你的"],["hands","","","双手"],["up","","","向上"]]},
+    {"jp":"Now everybody put your hands up","rom":"","zh":"现在大家都把你们的手举起来","start":169.59,"end":173.95,"w":[["Now","","","现在"],["everybody","","","大家"],["put","","","放"],["your","","","你的"],["hands","","","双手"],["up","","","向上"]]},
+    {"jp":"Hey ho hey ho let me say","rom":"","zh":"嘿哟，嘿哟，让我来说","start":186.24,"end":189.92,"w":[["Hey","","","嘿"],["ho","","","嘿"],["hey","","","嘿"],["ho","","","嘿"],["let","","","让"],["me","","","我"],["say","","","说"]]},
+    {"jp":"Hey ho hey ho one more time","rom":"","zh":"嘿哟，嘿哟，再来一次","start":189.92,"end":193.64,"w":[["Hey","","","嘿"],["ho","","","嘿"],["hey","","","嘿"],["ho","","","嘿"],["one","","","一、一个"],["more","","","更多"],["time","","","时间"]]},
+    {"jp":"Hey ho hey ho let me hear you say","rom":"","zh":"嘿哟，嘿哟，让我听到你们的声音","start":193.64,"end":197.32,"w":[["Hey","","","嘿"],["ho","","","嘿"],["hey","","","嘿"],["ho","","","嘿"],["let","","","让"],["me","","","我"],["hear","","","听见"],["you","","","你"],["say","","","说"]]},
+    {"jp":"Hey ho hey ho breathe","rom":"","zh":"嘿哟，嘿哟，深呼吸","start":197.32,"end":201.08,"w":[["Hey","","","嘿"],["ho","","","嘿"],["hey","","","嘿"],["ho","","","嘿"],["breathe","","","呼吸"]]}
   ]},
-  {title:"尾副歌",items:[
-    {"jp":"Hands up high high and low","rom":"","zh":"把手高高举起，随节奏上下摆动","start":201.08,"end":204.56,"w":[]},
-    {"jp":"그대와나 음악 소리에 잠시 기대","rom":"geu-dae-wa na eum-ak-so-ri-e jam-si gi-dae","zh":"你和我暂时依偎在音乐里","start":204.56,"end":208.24,"w":[["그대와나","","geu-dae-wa na","你和我"],["음악","[으막]","eu-mak","音乐"],["소리에","","so-ri-e","在……声中，借着……声"],["잠시 기대","","jam-si gi-dae","暂倚"]]},
-    {"jp":"Hands up high high and low","rom":"","zh":"把手高高举起，随节奏上下摆动","start":208.24,"end":211.81,"w":[]},
-    {"jp":"느낌 따라 just one step two step","rom":"neuk-kkeum-tta-ra just one step two step","zh":"跟着感觉走，一步、两步","start":211.81,"end":215.83,"w":[["느낌","","neu-kkim","感觉(느끼다+ㅁ名词化)"],["따라","","tta-ra","跟着,追(따르다+아라)"]]},
-    {"jp":"Hands up high high and low","rom":"","zh":"把手高高举起，随节奏上下摆动","start":215.83,"end":219.46,"w":[]},
-    {"jp":"그대와나 음악 소리에 잠시 기대","rom":"geu-dae-wa na eum-ak-so-ri-e jam-si gi-dae","zh":"你和我暂时依偎在音乐里","start":219.46,"end":223.06,"w":[["그대와나","","geu-dae-wa na","你和我"],["음악","[으막]","eu-mak","音乐"],["소리에","","so-ri-e","在……声中，借着……声"],["잠시 기대","","jam-si gi-dae","暂倚"]]},
-    {"jp":"Hands up high high and low","rom":"","zh":"把手高高举起，随节奏上下摆动","start":223.06,"end":226.71,"w":[]},
-    {"jp":"느낌 따라 just one step two step","rom":"neuk-kkeum-tta-ra just one step two step","zh":"跟着感觉走，一步、两步","start":226.71,"end":231.05,"w":[["느낌","","neu-kkim","感觉(느끼다+ㅁ名词化)"],["따라","","tta-ra","跟着,追(따르다+아라)"]]}
+  {"title":"尾副歌","items":[
+    {"jp":"Hands up high high and low","rom":"","zh":"把手高高举起，随节奏上下摆动","start":201.08,"end":204.56,"w":[["Hands","","","双手"],["up","","","向上"],["high","","","高的"],["high","","","高的"],["and","","","和"],["low","","","低的"]]},
+    {"jp":"그대와나 음악 소리에 잠시 기대","rom":"geu-dae-wa na eu-mak so-ri-e jam-si gi-dae","zh":"你和我暂时依偎在音乐里","start":204.56,"end":208.24,"w":[["그대와","","geu-dae-wa","与你"],["나","","na","我"],["음악","[으막]","eu-mak","音乐"],["소리에","","so-ri-e","在声音中"],["잠시","","jam-si","暂时"],["기대","","gi-dae","靠一靠"]],"usage":[["잠시 기대","暂倚"],["기대","기대다的口语形式"]]},
+    {"jp":"Hands up high high and low","rom":"","zh":"把手高高举起，随节奏上下摆动","start":208.24,"end":211.81,"w":[["Hands","","","双手"],["up","","","向上"],["high","","","高的"],["high","","","高的"],["and","","","和"],["low","","","低的"]]},
+    {"jp":"느낌 따라 just one step two step","rom":"neu-kkim tta-ra just one step two step","zh":"跟着感觉走，一步、两步","start":211.81,"end":215.83,"w":[["느낌","","neu-kkim","感觉"],["따라","","tta-ra","跟着,追"],["just","","","只是"],["one","","","一、一个"],["step","","","脚步"],["two","","","二"],["step","","","脚步"]],"usage":[["느낌","感觉(느끼다+ㅁ名词化)"],["따라","跟着,追(따르다+아라)"]]},
+    {"jp":"Hands up high high and low","rom":"","zh":"把手高高举起，随节奏上下摆动","start":215.83,"end":219.46,"w":[["Hands","","","双手"],["up","","","向上"],["high","","","高的"],["high","","","高的"],["and","","","和"],["low","","","低的"]]},
+    {"jp":"그대와나 음악 소리에 잠시 기대","rom":"geu-dae-wa na eu-mak so-ri-e jam-si gi-dae","zh":"你和我暂时依偎在音乐里","start":219.46,"end":223.06,"w":[["그대와","","geu-dae-wa","与你"],["나","","na","我"],["음악","[으막]","eu-mak","音乐"],["소리에","","so-ri-e","在声音中"],["잠시","","jam-si","暂时"],["기대","","gi-dae","靠一靠"]],"usage":[["잠시 기대","暂倚"],["기대","기대다的口语形式"]]},
+    {"jp":"Hands up high high and low","rom":"","zh":"把手高高举起，随节奏上下摆动","start":223.06,"end":226.71,"w":[["Hands","","","双手"],["up","","","向上"],["high","","","高的"],["high","","","高的"],["and","","","和"],["low","","","低的"]]},
+    {"jp":"느낌 따라 just one step two step","rom":"neu-kkim tta-ra just one step two step","zh":"跟着感觉走，一步、两步","start":226.71,"end":231.05,"w":[["느낌","","neu-kkim","感觉"],["따라","","tta-ra","跟着,追"],["just","","","只是"],["one","","","一、一个"],["step","","","脚步"],["two","","","二"],["step","","","脚步"]],"usage":[["느낌","感觉(느끼다+ㅁ名词化)"],["따라","跟着,追(따르다+아라)"]]}
   ]}
 ];
 
@@ -439,7 +446,7 @@ const SECTIONS = [
 (function(){
   // 词卡和整句共用一个播放器，优先使用已有的同域发音包。
   const language = "ko-KR";
-  const bundleFile = "handsup-audio.js?v=8eceebae066d";
+  const bundleFile = "handsup-audio.js?v=fba83bdd80e5";
   const packName = "SONG_AUDIO_HANDSUP";
   const extraClips = {};
   const player = document.createElement("audio");
@@ -515,6 +522,7 @@ const SECTIONS = [
     finishSpeech();
     feedback.textContent = "";
   });
+  const deviceWords = new Set(["그대와","그려봐","나에게","높이","말리지","말해봐","목이","몸을","비틀어놔","아침","없이","원하는","위해","자","잠시","정신","줄","키보다","터져라","테니","해가"]);
   async function speak(text, control) {
     document.dispatchEvent(new Event("kr:wordplay"));
     text = control.classList.contains("say") ? text.replace(/\s+/g, " ").trim() : normalizeWord(text);
@@ -529,12 +537,14 @@ const SECTIONS = [
     feedback.textContent = "";
     activeControl = control;
     control.setAttribute("aria-busy", "true");
-    const pack = await ensureBundle();
+    // Only exact clips are suitable for single-word practice. Start device speech without downloading an unrelated bundle.
+    const single = !control.classList.contains("say");
+    const pack = (extraClips[text] || (single && deviceWords.has(text))) ? {} : await ensureBundle();
     if (attempt !== requestNumber) return;
     // 原歌词的词卡音频可能只在标点或空格上与 LRC 不同。
     const key = value => value.toLowerCase().replace(/[^a-z0-9가-힣]/g,"");
-    let clip = extraClips[text] || pack[text];
-    if (!clip && key(text)) {
+    let clip = extraClips[text] || pack[text] || pack[text.toLowerCase()];
+    if (!single && !clip && key(text)) {
       const wanted = key(text);
       const alias = Object.keys(pack).concat(Object.keys(extraClips)).find(item => key(item) === wanted);
       if (alias) clip = pack[alias] || extraClips[alias];
@@ -610,33 +620,6 @@ const SECTIONS = [
   }
 
   function prepareWordCards() {
-    for (const line of document.querySelectorAll(".ln")) {
-      if (line.querySelector(".w")) continue;
-      const source = line.querySelector(".tx,.jp-line");
-      if (!source) continue;
-      const clone = source.cloneNode(true);
-      clone.querySelectorAll("button,rt").forEach(node => node.remove());
-      const text = clone.textContent;
-      if (/[\u0e00-\u0e7f\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(text)) continue;
-      const words = [...new Set((text.match(/[A-Za-z]+(?:['’][A-Za-z]+)*/g) || [])
-        .map(word => word.replace(/’/g, "'").toLowerCase()))];
-      if (!words.length) continue;
-      const cards = document.createElement("div");
-      cards.className = "words";
-      for (const word of words) {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "w";
-        button.dataset.say = word;
-        const label = document.createElement("span");
-        label.className = "w-jp";
-        label.lang = "en";
-        label.textContent = word === "i" ? "I" : word;
-        button.appendChild(label);
-        cards.appendChild(button);
-      }
-      line.appendChild(cards);
-    }
     for (const node of document.querySelectorAll(".w,.fw,.say")) {
       const text = node.dataset.say || node.querySelector(".w-th,.w-jp,b")?.textContent;
       if (!text) continue;
@@ -656,13 +639,20 @@ const SECTIONS = [
   }
 
   function wcard(w){
-    return '<span class="w" data-say="'+w[0].replace(/"/g,"&quot;").replace(/\s*\(.*?\)\s*$/,"")+'">'+
-      '<span class="w-jp">'+w[0]+'</span>'+
-      (w[1] ? '<span class="w-kn">'+w[1]+'</span>' : '')+
-      '<span class="w-rom">'+w[2]+'</span>'+
+    const text = w[0];
+    const lang = /[가-힣]/.test(text) ? 'ko' : 'en';
+    return '<span class="w" data-say="'+text+'"><span class="w-jp" lang="'+lang+'">'+text+'</span>'+
+      (w[1] ? '<span class="w-kn" lang="ko">'+w[1]+'</span>' : '')+
+      (w[2] ? '<span class="w-rom">'+w[2]+'</span>' : '')+
       '<span class="w-zh">'+w[3]+'</span></span>';
   }
-
+  function lineNotes(line){
+    if (!line.note && !line.usage) return '';
+    const safe = s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    return '<details class="word-usage"><summary>句型与用法</summary>'+
+      (line.note ? '<p>'+safe(line.note)+'</p>' : '')+
+      (line.usage||[]).map(([term,detail])=>'<p><b lang="ko">'+safe(term)+'</b> '+safe(detail)+'</p>').join('')+'</details>';
+  }
   let NO = 0;
   function lineHtml(ln){
     NO++;
@@ -674,7 +664,7 @@ const SECTIONS = [
       '<p class="rom-line">'+ln.rom+'</p>'+
       '<p class="zh-line">'+ln.zh+'</p>'+
       (ln.w && ln.w.length ? '<div class="words">'+ln.w.map(wcard).join('')+'</div>' : '')+
-      (ln.note ? '<p class="note">'+ln.note+'</p>' : '')+
+      lineNotes(ln)+
       '</div>';
   }
   document.getElementById("main").innerHTML = SECTIONS.map(section =>
@@ -684,7 +674,7 @@ const SECTIONS = [
 
   document.getElementById("freq").innerHTML = FREQ.map(function(f){
     return '<span class="fw" data-say="'+f[0].replace(/"/g,"&quot;")+'"><b>'+f[0]+'</b>'+
-      (f[1] ? '<i>'+f[1]+'</i>' : '')+'<s>'+f[3]+'</s><em>×'+f[4]+'</em></span>';
+      '<i>'+f[2]+'</i>'+'<s>'+f[3]+'</s><em>×'+f[4]+'</em></span>';
   }).join("");
 
   /* --- 全局点击朗读 --- */
@@ -698,7 +688,7 @@ const SECTIONS = [
 })();
 </script>
 <script src="korean-sing.js?v=4c0ed56e01c0"></script>
-<script src="song-study.js?v=20261210b"></script>
+<script src="song-study.js?v=20261225-words1"></script>
 <script>if("serviceWorker" in navigator && location.protocol.startsWith("http")){addEventListener("load",function(){navigator.serviceWorker.register("sw.js")})}</script>
 </body>
 </html>

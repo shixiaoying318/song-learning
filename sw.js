@@ -5,7 +5,7 @@
    - 同源静态资源（发音包 / 主题脚本 / 图标）：缓存优先 + 后台静默更新
    - 跨域请求（Google 字体）：不代理，直接放行
    改动缓存结构或发音包内容时升级 CACHE 版本号，activate 会自动清旧缓存。 */
-const CACHE = "song-notes-v11";
+const CACHE = "song-notes-v13";
 const CORE = [
   "./",
   "./index.html",
@@ -15,8 +15,8 @@ const CORE = [
   "./maithangkan-audio.js",
   "./near.html",
   "./song-publication-core.js?v=5",
-  "./song-study.css?v=20261210b",
-  "./song-study.js?v=20261210b",
+  "./song-study.css?v=20261225-words1",
+  "./song-study.js?v=20261225-words1",
   "./near-publication.json",
   "./admin-uploads.js?v=20261220-local1",
   "./until-you.html",
@@ -26,8 +26,8 @@ const CORE = [
   "./mai-khoei.html",
   "./aat-ja-mee-sak-wan.html",
   "./why-dont-you-stay.html",
-  "./theme.css?v=20261220-ui2",
-  "./theme.js?v=20261220-ui2",
+  "./theme.css?v=20261225-controls1",
+  "./theme.js?v=20261225-controls1",
   "./fx.js",
   "./manifest.webmanifest",
   "./favicon.svg",

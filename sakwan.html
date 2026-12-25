@@ -336,8 +336,8 @@ button.say {
   letter-spacing: normal;
 }
 </style>
-<link rel="stylesheet" href="theme.css?v=20261220-ui2">
-<script src="theme.js?v=20261220-ui2" data-page="song"></script>
+<link rel="stylesheet" href="theme.css?v=20261225-controls1">
+<script src="theme.js?v=20261225-controls1" data-page="song"></script>
 <style id="sakwan-song-player-style">
 :root{--listen-bg:#244d43;--listen-panel:#173d34;--listen-ink:#faf3d9;--listen-mute:#b8cbb4;--listen-gold:#f0ca78;--listen-edge:#b3ca9e55;--listen-wash:#f0ca7812}
 html[data-site-theme="light"]{--listen-bg:#f3eddb;--listen-panel:#fff9e9;--listen-ink:#293e34;--listen-mute:#5c6e5e;--listen-gold:#8a5f1b;--listen-edge:#8d9a7655;--listen-wash:#bba46a16}
@@ -358,9 +358,9 @@ body{padding-bottom:190px!important}.song-listening{position:relative;margin:30p
 @media(max-width:740px){.cue-time-inputs{gap:8px}.cue-time-inputs input{width:102px}.cue-timing-panel{padding:10px}.cue-time-actions button{font-size:11px;padding:5px 8px}}
 @media print{.cue-timing-editor{display:none!important}}
 </style>
-<link rel="stylesheet" href="song-study.css?v=20261210b">
+<link rel="stylesheet" href="song-study.css?v=20261225-words1">
 </head>
-<body class="skin-chalk">
+<body data-study-lang="th" class="skin-chalk">
 <div class="ghost" aria-hidden="true">สักวันหนึ่ง</div>
 <div style="max-width:1100px;margin:0 auto;padding:12px 20px 0"><a href="index.html" style="display:inline-block;font-size:13px;color:#f0ead8;background:rgba(0,0,0,.30);text-decoration:none;border:1px solid rgba(240,234,216,.55);border-radius:99px;padding:5px 16px">← 回首页</a></div>
 
@@ -387,15 +387,14 @@ body{padding-bottom:190px!important}.song-listening{position:relative;margin:30p
     <div class="stage-actions"><button type="button" class="track-button primary" data-track-action="play" aria-label="播放原唱">▶ 播放原唱</button><button type="button" class="track-button" data-track-action="first">从第一句开始 ↗</button></div>
   </div>
   <nav class="song-chapters" aria-label="原唱段落跳转"><button type="button" data-track-line="0">主歌一 <span>00:19</span></button><button type="button" data-track-line="4">副歌一 <span>00:50</span></button><button type="button" data-track-line="8">主歌二 <span>01:29</span></button><button type="button" data-track-line="12">副歌二 <span>01:59</span></button><button type="button" data-track-line="16">末次副歌 <span>03:04</span></button><button type="button" data-track-line="19">终章 <span>03:35</span></button></nav>
-  <p class="listening-hint">点「原唱」回到歌曲中的这一句，点词卡听发音。先听一遍，再循环慢慢唱。</p>
+
   <details class="timing-adjust"><summary>整体同步与校准文件</summary><p>歌词亮得偏早，就延后一点；亮得偏晚，就提前一点。设置保存在本机。</p><div><button type="button" data-track-action="earlier">提前 0.2 秒</button><output id="song-offset">0.0 秒</output><button type="button" data-track-action="later">延后 0.2 秒</button><button type="button" data-track-action="reset-offset">重置</button></div></details>
 </section>
 
   <!-- 阅读指南 -->
 
   <!-- 高频词速查 -->
-  <h2 class="sec">高频词速查 · คำที่เจอบ่อย</h2>
-  <div class="freq" id="freq"></div>
+  <details class="vocab"><summary>高频词速查</summary><div class="freq" id="freq"></div></details>
 
   <!-- 正文(歌词逐词) -->
   <main id="main"></main>
@@ -757,14 +756,7 @@ const SECTIONS = [
       control.setAttribute("aria-label", "朗读 " + control.dataset.say);
     }
     prepareSentenceControls();
-    document.querySelectorAll(".song-tap-guide").forEach(node => node.remove());
-    const legend = document.querySelector(".legend");
-    if (legend) {
-      const hint = document.createElement("p");
-      hint.className = "song-tap-guide";
-      hint.textContent = "点词卡听单词，点「🔊 慢读」练口语；点每句的「▶ 原唱」回到歌曲里。";
-      legend.appendChild(hint);
-    }
+
     // 先取回同域资源，首次点读即可直接播放。
     // 发音包在首次点读时加载，先听原唱无需下载词卡音频。
   }
@@ -1159,7 +1151,7 @@ const SECTIONS = [
 })();
 
 </script>
-<script src="song-study.js?v=20261210b"></script>
+<script src="song-study.js?v=20261225-words1"></script>
 <script>if("serviceWorker" in navigator && location.protocol.startsWith("http")){addEventListener("load",function(){navigator.serviceWorker.register("sw.js")})}</script>
 </body>
 </html>

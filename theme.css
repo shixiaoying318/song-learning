@@ -337,3 +337,270 @@ html[data-ui-area=portal] .logo small{text-wrap:balance}
   @media(max-width:540px){html[data-ui-area=portal] .topbar #site-theme-toggle{top:13px;transform:none}}
   @media(max-width:420px){html[data-ui-area] .ui-has-toggle .save-state{font-size:11.5px;line-height:1.45;gap:3px}}
 }
+
+/* Shared site controls. Keep the original content colours and page-specific typography. */
+html[data-ui-area] {
+  --ui-touch:44px; --ui-radius:13px; --ui-panel-radius:18px;
+  --ui-pill:999px; --ui-inset:4px;
+  --ui-tint:color-mix(in srgb,var(--ui-accent) 12%,var(--ui-paper));
+  --ui-lift:0 2px 6px #15222c10,0 1px 2px #15222c09;
+}
+@media screen {
+  html[data-ui-area] .ui-page-tools a.ui-home,
+  html[data-ui-area] .ui-page-tools #site-theme-toggle,
+  html[data-ui-area=song-list] #site-theme-toggle,
+  html[data-ui-area] body :is(.ui-to-top,.song-to-top) {
+    box-sizing:border-box;color:var(--bar-icon,var(--ui-accent))!important;
+    background:var(--bar-face,var(--ui-paper))!important;
+    border:1px solid var(--bar-edge,var(--ui-border))!important;
+    border-radius:var(--ui-pill);box-shadow:var(--ui-lift);text-decoration:none;white-space:nowrap;
+    cursor:pointer;touch-action:manipulation
+  }
+  html[data-ui-area] .ui-page-tools a.ui-home {padding:6px 15px 6px 10px!important;gap:5px}
+  html[data-ui-area] .ui-page-tools #site-theme-toggle,
+  html[data-ui-area=song-list] #site-theme-toggle,
+  html[data-ui-area] body :is(.ui-to-top,.song-to-top) {
+    width:var(--ui-touch);height:var(--ui-touch);padding:0;display:grid;place-items:center
+  }
+  html[data-ui-area] .ui-page-tools #site-theme-toggle svg,html[data-ui-area] :is(.ui-to-top,.song-to-top) svg {width:20px;height:20px}
+  html[data-ui-area] .ui-to-top {
+    position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:55
+  }
+  html[data-ui-area] :is(.ui-to-top,.song-to-top,.ui-clear)[hidden] {display:none!important}
+  html[data-ui-area=projects] .ui-page-tools .edition {margin-left:auto;text-align:right;line-height:1.45}
+  html[data-ui-area] :is(.ui-page-tools a,#site-theme-toggle,.ui-to-top,.song-to-top,.ui-search button,.stab,.subhd,.pg-head,.languages a,.group-head,.btn):focus-visible {
+    outline:2px solid currentColor;outline-offset:3px
+  }
+  html[data-ui-area] :is(.ui-page-tools a,#site-theme-toggle,.ui-to-top,.song-to-top,.ui-search button,.stab,.subhd,.pg-head,.languages a,.group-head,.btn):active:not(:disabled) {
+    filter:brightness(.91);box-shadow:none
+  }
+
+  /* Directory and standalone song navigation share one search pattern. */
+  html:is([data-ui-area=portal],[data-ui-area=song-list]) .ui-search {
+    display:flex;align-items:center;gap:8px;padding:0 10px 0 13px;
+    color:var(--ui-muted);background:var(--ui-paper);border:1px solid var(--ui-border);
+    border-radius:var(--ui-radius);min-width:0;min-height:var(--ui-touch)
+  }
+  html:is([data-ui-area=portal],[data-ui-area=song-list]) .ui-search:focus-within {
+    border-color:var(--ui-accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--ui-accent) 16%,transparent)
+  }
+  html:is([data-ui-area=portal],[data-ui-area=song-list]) .ui-search :is(#song-search,input[type=search]) {
+    min-width:0;flex:1;min-height:var(--ui-touch);padding:0;margin:0;font-size:16px;line-height:1.4;
+    border:none;outline:none;box-shadow:none;background:none;color:var(--ui-ink)
+  }
+  .ui-search input[type=search]::-webkit-search-cancel-button {display:none}
+  .ui-search input::placeholder {font-size:14px;color:var(--ui-muted)}
+  .ui-search .ui-icon {flex:none;width:18px;height:18px}
+  .ui-search .ui-clear {padding:0;background:none;color:inherit;border:0;margin-right:-6px;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;cursor:pointer}
+  .ui-search output:empty {display:none}
+  .ui-search output {white-space:nowrap;font-variant-numeric:tabular-nums}
+  :root[data-ui-area=song-list] .catalog-tools {gap:10px}
+  :root[data-ui-area=song-list] .ui-search {flex:1 1 220px}
+  :root[data-ui-area=song-list] .catalog-tools .languages,
+  html[data-ui-area=login] .authbox .tabs {
+    gap:3px;padding:var(--ui-inset);background:var(--ui-soft);border:1px solid var(--ui-border);border-radius:var(--ui-panel-radius)
+  }
+  :root[data-ui-area=song-list] .catalog-tools .languages a,
+  html[data-ui-area=login] .authbox .tabs button {
+    border:0;border-radius:var(--ui-radius);background:none;color:var(--ui-muted);min-height:var(--ui-touch);font-size:14px;
+    white-space:nowrap;font-weight:600;line-height:1.35;padding:6px;outline-offset:-2px
+  }
+  :root[data-ui-area=song-list] .catalog-tools .languages a[aria-current],
+  html[data-ui-area=login] .authbox .tabs button.on,
+  html[data-ui-area=portal] #side .stab.on {
+    color:var(--ui-accent);background:var(--ui-paper);font-weight:700;box-shadow:var(--ui-lift)
+  }
+  html[data-ui-area=portal] #side {background:var(--ui-soft);padding:var(--ui-inset);border-radius:var(--ui-panel-radius);box-shadow:none}
+  html[data-ui-area=portal] #side .stab {border-radius:var(--ui-radius);min-height:var(--ui-touch)}
+  html[data-ui-area=portal] #side .stab.on .n {background:var(--ui-soft)}
+  html[data-ui-area=portal] #side .side-label {padding:12px 12px 8px}
+  html[data-ui-area=portal] #syncTools:not([hidden]) {margin:10px 0 0;gap:6px 12px}
+  html[data-ui-area=portal] #syncTools button {
+    min-height:var(--ui-touch);padding:6px 12px;border-radius:var(--ui-radius);gap:6px;
+    font-weight:600;background:var(--ui-tint);color:var(--ui-accent)
+  }
+  html[data-ui-area=portal] #syncTools .ui-icon {width:17px;height:17px}
+  html[data-ui-area=portal] #syncTools label {min-height:var(--ui-touch)}
+  html[data-ui-area=portal] #syncTools input,
+  html[data-ui-area=song-admin] .toggle #auto-git {
+    appearance:none;-webkit-appearance:none;position:relative;flex:none;width:37px;height:23px;
+    padding:0;margin:0;background:var(--ui-muted);border:0;border-radius:var(--ui-pill)
+  }
+  html[data-ui-area=portal] #syncTools input::after,html[data-ui-area=song-admin] .toggle #auto-git::after {
+    content:"";position:absolute;top:3px;left:3px;width:17px;height:17px;background:#fff;border-radius:50%;box-shadow:0 1px 3px #0002
+  }
+  html[data-ui-area=portal] #syncTools input:checked,html[data-ui-area=song-admin] .toggle #auto-git:checked {background:#178351}
+  html[data-ui-area=portal] #syncTools input:checked::after,html[data-ui-area=song-admin] .toggle #auto-git:checked::after {transform:translateX(14px)}
+  html[data-ui-area=portal] .subgrp .subhd,html[data-ui-area=admin] .pg-head,:root[data-ui-area=song-list] .group-head {
+    padding:10px 13px;min-height:46px;border:0;border-radius:var(--ui-radius);
+    color:var(--ui-accent);background:var(--ui-soft);text-align:left;line-height:1.5
+  }
+  html[data-ui-area=portal] .subgrp .subhd {margin-bottom:10px}
+  html[data-ui-area=portal] .subgrp.fold .subhd {margin-bottom:0}
+  html[data-ui-area=portal] .subgrp .subhd small {margin-left:auto;color:var(--ui-muted)}
+  html[data-ui-area=portal] .subgrp .subhd .caret {margin-left:4px}
+  @media(max-width:540px) {
+    html[data-ui-area=portal] .wrap .topbar:has(.userbox>:only-child) {
+      display:grid;grid-template-columns:minmax(0,1fr) auto 44px;gap:8px;align-items:center;padding:12px
+    }
+    html[data-ui-area=portal] .wrap .topbar:has(.userbox>:only-child) .logo {margin:0;font-size:18px;padding-left:42px}
+    html[data-ui-area=portal] .wrap .topbar:has(.userbox>:only-child) .cloud-mark {width:35px;height:35px}
+    html[data-ui-area=portal] .wrap .topbar:has(.userbox>:only-child) #site-theme-toggle {position:static;transform:none}
+    html[data-ui-area=portal] .wrap .topbar .userbox:has(>:only-child) {width:auto}
+    html[data-ui-area=portal] .topbar .private-badge {width:auto;padding:7px 9px;font-size:12px}
+  }
+  @media(max-width:820px) {
+    html[data-ui-area=portal] .shell #side .stab {min-height:56px}
+  }
+  @media(max-width:420px) {
+    html[data-ui-area=portal] .wrap .topbar:has(.private-badge) .logo small {
+      font-size:11px;line-height:1.5;max-width:11em;text-align:left
+    }
+  }
+  @media(max-width:380px) {
+    html[data-ui-area=portal] #syncTools:not([hidden]) {justify-content:space-between;gap:4px;font-size:12px}
+    html[data-ui-area=portal] #syncTools button {padding-inline:8px}
+    html[data-ui-area=projects] .ui-page-tools .edition {font-size:10px}
+  }
+}
+@media print { .ui-to-top, .ui-page-tools, .ui-clear {display:none!important} }
+/* Page-specific toolbar placement and account actions. */
+@media screen {
+  :root[data-ui-area=song-list] body {
+    --ui-accent:var(--sg-label); --ui-ink:var(--sg-title); --ui-paper:var(--sg-card);
+    --ui-muted:var(--sg-meta); --ui-border:var(--sg-edge);
+    --ui-soft:color-mix(in srgb,var(--sg-label) 8%,var(--sg-card));
+  }
+  :root[data-ui-area=song] body {
+    --bar-face:var(--listen-panel,var(--ui-paper));
+    --bar-icon:var(--listen-ink,var(--ui-accent));
+    --bar-edge:var(--listen-edge,var(--ui-border));
+  }
+  :root[data-ui-area=csharp] body {--bar-icon:var(--accent)}
+  :root[data-ui-area=projects] body {--bar-face:var(--card);--bar-edge:var(--line);--bar-icon:var(--red)}
+  :root[data-ui-area=tools] body {--bar-face:var(--panel);--bar-edge:var(--line);--bar-icon:var(--txt)}
+  :root[data-ui-area=travel][data-site-page=chiangmai] body {--bar-icon:var(--ui-ink)}
+  html[data-ui-area] body .ui-page-tools {
+    position:relative;display:flex;justify-content:space-between;align-items:center;
+    gap:10px;min-width:0;padding-right:0;box-sizing:border-box
+  }
+  html[data-ui-area] body .ui-page-tools[style] {padding:12px clamp(12px,4vw,20px)!important}
+  html[data-ui-area=song] body .ui-page-tools {padding-inline:0;max-width:100%;margin-bottom:16px}
+  html[data-ui-area=song] body .ui-page-tools[style] {padding:0 2px 15px!important;max-width:1060px}
+  html[data-ui-area] body .ui-page-tools.ui-over-cover {
+    position:absolute;z-index:12;inset:calc(12px + env(safe-area-inset-top,0px)) 14px auto;pointer-events:none
+  }
+  html[data-ui-area] body .ui-page-tools :is(a.ui-home,#site-theme-toggle) {
+    position:static;float:none;inset:auto;pointer-events:auto;
+    flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+    transform:none;min-height:var(--ui-touch);margin:0;
+  }
+  html[data-ui-area=admin] .pg-arrow {order:3}
+  html[data-ui-area=admin] .pg-head .pg-n {margin-left:auto;text-align:right}
+  html[data-ui-area=admin] .logo>.ui-icon {width:22px;height:22px;vertical-align:middle}
+  html:is([data-ui-area=login],[data-ui-area=admin]) .wrap .btn {min-height:var(--ui-touch);border-radius:var(--ui-radius)}
+  html[data-ui-area=admin] .wrap .btn .ui-icon {flex:none;width:17px;height:17px}
+  html[data-ui-area=admin] .vis-editor select {min-width:0;max-width:100%}
+  html[data-ui-area=admin] .vis-editor>div>span {flex-wrap:wrap;max-width:100%}
+  html[data-ui-area=login] .pwdrow .eyebtn {min-width:var(--ui-touch);min-height:var(--ui-touch)}
+  html[data-ui-area=song-admin] .actions :is(button,a.button) {min-height:var(--ui-touch);border-radius:var(--ui-radius)}
+  html[data-ui-area=login] .authbox .topbar .ui-return {
+    display:grid;place-items:center;position:absolute;left:12px;top:50%;transform:translateY(-50%);
+    width:var(--ui-touch);height:var(--ui-touch);background:var(--ui-soft);color:var(--ui-accent);border-radius:50%
+  }
+  html[data-ui-area=login] .ui-return svg {width:19px;height:19px}
+  :root[data-ui-area=song-list] .groups .group-head .arrow {order:3}
+  :root[data-ui-area=song-list] .groups .group-head {padding:10px 13px;border-radius:var(--ui-radius)}
+}
+
+/* Unified song practice. Keep each page's paper, colours and line typography. */
+@media screen {
+  :root[data-ui-area=song] .song-listening .stage-actions {
+    display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.12fr); max-width:350px; gap:7px;
+  }
+  :root[data-ui-area=song] .song-listening .stage-actions button {
+    min-height:var(--ui-touch); border-radius:var(--ui-radius); padding:7px 4px; gap:4px;
+    line-height:1.35; white-space:normal; background:var(--sg-tint); border-color:transparent;
+  }
+  :root[data-ui-area=song] .song-listening .stage-actions [data-track-action=first] .song-glyph {display:none}
+  :root[data-ui-area=song] .song-listening .song-chapters {
+    display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+    padding:var(--ui-inset); margin:0 16px 10px; gap:3px; border:1px solid var(--sg-line);
+    border-radius:var(--ui-panel-radius); background:var(--sg-tint);
+  }
+  :root[data-ui-area=song] .song-listening .song-chapters button {
+    min-width:0; min-height:var(--ui-touch); padding:6px 10px; gap:4px; border:0;
+    border-radius:var(--ui-radius); font:550 13px/1.4 system-ui,sans-serif;
+    color:var(--listen-ink); text-align:left; overflow-wrap:anywhere;
+  }
+  :root[data-ui-area=song] .song-listening .song-chapters span {
+    font-size:12px; white-space:nowrap; font-weight:450; font-variant-numeric:tabular-nums;
+  }
+  :root[data-ui-area=song] .song-listening .song-chapters button[aria-current=true] {
+    background:var(--listen-panel); color:var(--listen-gold); font-weight:700; box-shadow:0 2px 6px #0002;
+  }
+  :root[data-ui-area=song] .song-listening .song-chapters [aria-current=true] span {color:inherit}
+  :root[data-ui-area=song] :is(.song-chapters button,.stage-actions button,details>summary,.song-dock button) {
+    cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+  }
+  :root[data-ui-area=song] body :is(button.song-read,.lyric-controls button,.line-song-tools>button,.timing-adjust button,.cue-time-actions button) {
+    min-height:40px; border-radius:var(--ui-radius);
+  }
+  :root[data-ui-area=song] body :is(button.song-read,.lyric-controls button[data-say],.lyric-controls button[data-speak]) {
+    border-radius:var(--ui-pill); background:var(--sg-tint); border-color:transparent;
+  }
+  :root[data-ui-area=song] :is(.repeat,.vocab,.cue-timing-editor,.timing-adjust,.line-note,.song-credits)>summary {
+    display:flex; align-items:center; justify-content:space-between; min-height:var(--ui-touch);
+    gap:8px; list-style:none; font:550 13px/1.5 system-ui,sans-serif; box-sizing:border-box;
+  }
+  :root[data-ui-area=song] :is(.repeat,.vocab,.cue-timing-editor,.timing-adjust,.line-note,.song-credits)>summary::-webkit-details-marker {display:none}
+  :root[data-ui-area=song] :is(.repeat,.vocab,.cue-timing-editor,.timing-adjust,.line-note,.song-credits)>summary::before {content:none}
+  :root[data-ui-area=song] :is(.repeat,.vocab,.cue-timing-editor,.timing-adjust,.line-note,.song-credits)>summary::after {
+    content:""; width:7px; height:7px; border:solid currentColor; border-width:0 1.65px 1.65px 0;
+    transform:translateY(-2px) rotate(45deg); flex:none; margin-inline:3px;
+  }
+  :root[data-ui-area=song] :is(.repeat,.vocab,.cue-timing-editor,.timing-adjust,.line-note,.song-credits)[open]>summary::after {transform:translateY(2px) rotate(225deg)}
+  :root[data-ui-area=song] :is(.timing-adjust,.line-note)>summary {width:100%}
+  :root[data-ui-area=song] details.vocab>summary {
+    width:100%; padding:9px 14px; background:var(--sg-tint); border-radius:var(--ui-radius);
+  }
+  :root[data-ui-area=song] .line-song-tools .cue-timing-editor:not([open]) {flex:0 1 auto; width:auto}
+  :root[data-ui-area=song] .line-song-tools .cue-timing-editor[open] {flex-basis:100%; width:100%}
+  :root[data-ui-area=song] .line-song-tools .cue-timing-editor>summary {
+    display:inline-flex; min-height:40px; border:none; padding:5px 6px; gap:5px;
+    border-radius:var(--ui-radius); font-size:12px; color:var(--sg-ink);
+  }
+  :root[data-ui-area=song] .line-song-tools .cue-timing-editor[open]>summary {background:var(--sg-tint)}
+  :root[data-ui-area=song] .song-dock .transport button {
+    width:var(--ui-touch); height:var(--ui-touch); flex:none; min-height:var(--ui-touch);
+  }
+  :root[data-ui-area=song] .song-dock .practice-options :is(label,#song-rate,#song-loop) {min-height:40px}
+  :root[data-ui-area=song] .song-dock .practice-options #song-rate {font-variant-numeric:tabular-nums}
+  :root[data-ui-area=song] .song-dock .practice-options #song-follow {width:37px; height:23px; flex:none}
+  :root[data-ui-area=song] .song-dock .practice-options #song-follow::before {width:17px; height:17px}
+  :root[data-ui-area=song] .song-dock .practice-options #song-follow:checked::before {transform:translateX(14px)}
+  :root[data-ui-area=song] :is(.song-chapters,.stage-actions,.line-song-tools,.song-dock) :is(button,summary):focus-visible {outline-offset:-2px}
+}
+@media screen and (hover:hover) {
+  :root[data-ui-area=song] .song-listening .song-chapters button:not([aria-current]):hover,
+  :root[data-ui-area=song] .song-dock .transport button:not(.dock-play):hover {background:var(--sg-tint)}
+}
+/* A tilted full-length sheet extends past the viewport on long songs. */
+@media screen and (max-width:1100px) {
+  :root[data-ui-area=song] body>.paper {transform:none; max-width:100%}
+}
+@media screen and (max-width:630px){
+  :root[data-ui-area=song] .song-listening .song-chapters {
+    grid-template-columns:repeat(2,minmax(0,1fr)); margin-inline:9px;
+  }
+  :root[data-ui-area=song] .song-listening .song-chapters button {padding:6px; font-size:12px}
+  :root[data-ui-area=song] .song-listening .song-chapters span {font-size:11px}
+  :root[data-ui-area=song] .line-song-tools {gap:5px}
+  :root[data-ui-area=song] body .line-song-tools>button {padding:5px 7px; gap:4px}
+}
+@media screen and (max-width:365px) {
+  :root[data-ui-area=song] .song-listening .stage-actions button {font-size:12px}
+  :root[data-ui-area=song] .song-listening .song-chapters button {flex-direction:column; justify-content:center; gap:1px}
+  :root[data-ui-area=song] .song-dock .practice-options {gap:4px}
+  :root[data-ui-area=song] .song-dock .practice-options .follow-label {gap:4px}
+}

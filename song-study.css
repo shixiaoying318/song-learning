@@ -37,3 +37,131 @@
 .song-to-top[hidden]{display:none!important}.song-to-top svg{width:20px;height:20px}.song-to-top:hover{filter:brightness(1.12)}.song-to-top:focus-visible{outline:3px solid var(--listen-gold,#f0ca78);outline-offset:4px}
 @media(max-width:680px){.song-study-page :is(.paper,.sheet){width:100%;padding:32px 22px 40px}.song-study-page .hdr h1{font-size:34px}.song-study-page .hdr .sub{font-size:12px}.song-study-page .th-line{font-size:22px;line-height:2}.song-study-page .zh-line{font-size:13px}.song-study-page .no{position:static;display:inline-block;margin-top:6px}.song-study-page .ln{padding-top:12px}.song-study-page .sec-chorus{padding:16px 12px;margin-left:-12px;margin-right:-12px}.song-study-page .song-sync-cue.is-current{padding-left:7px;padding-right:7px}.song-study-page .song-listening{margin-top:20px}.song-to-top{right:16px}}
 @media print{.song-study-page{--paper:#fff;--listen-ink:#222;--listen-mute:#555;--listen-gold:#725020;--listen-edge:#bbb}.song-to-top{display:none!important}.song-study-page :is(.paper,.sheet){width:100%;padding:10px 22px;box-shadow:none;background:#fff;color:#222}.song-study-page .ln{break-inside:avoid}.song-study-page .sec-chorus{background:none}.song-study-page .no{position:static}.song-study-page .line-note{display:none!important}}
+
+/* Review tools share each song's own paper and accent. */
+body[data-study-lang] {
+  --ws-paper:var(--listen-panel, var(--ui-paper,#fffdf8));
+  --ws-text:var(--listen-ink,var(--ui-ink,#243537));
+  --ws-accent:var(--listen-gold,var(--ui-accent,#266d6b));
+  --ws-tint:color-mix(in srgb, var(--ws-accent) 10%,var(--ws-paper));
+  --ws-edge:color-mix(in srgb, var(--ws-accent) 24%,var(--ws-paper));
+}
+.study-actions,.study-vocab,.study-feedback,.study-finish {
+  font:14px/1.6 system-ui,'Microsoft YaHei',sans-serif;
+  color:var(--ws-text);background:var(--ws-paper);letter-spacing:normal;
+}
+.study-actions {
+  display:grid;grid-template-columns:1fr 1fr 1.04fr; gap:3px;padding:4px;
+  border-radius:18px;background:var(--ws-tint);margin:14px 0 12px;
+  border:1px solid var(--ws-edge);max-width:540px;
+}
+.study-actions button,.study-vocab button,button.study-finish {
+  font:600 13px/1.4 system-ui,'Microsoft YaHei',sans-serif;
+  letter-spacing:0;min-width:0;min-height:42px;padding:5px 9px;cursor:pointer;
+  background:transparent;border:none;border-radius:13px;color:var(--ws-text);touch-action:manipulation;
+}
+.study-actions button {padding:6px 2px;white-space:normal}
+.study-actions button[aria-pressed=true],.study-actions button:hover,.study-vocab button:hover{
+  color:var(--ws-accent);background:var(--ws-paper);box-shadow:0 2px 5px #0001;
+}
+.study-actions button:focus-visible,.study-vocab button:focus-visible,.study-finish:focus-visible,
+.study-masked :is(.ln .zh-line,#song-current-zh):focus-visible,.word-usage summary:focus-visible{
+  outline:2px solid var(--ws-accent);outline-offset:1px;
+}
+.study-feedback,button.study-finish {
+  position:fixed;top:calc(12px + env(safe-area-inset-top));z-index:220;
+  padding:10px 15px;border:1px solid var(--ws-edge);box-shadow:0 3px 16px #0002;border-radius:28px;
+}
+.study-feedback {top:calc(66px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);pointer-events:none;max-width:88vw;overflow-wrap:anywhere}
+button.study-finish{right:12px;background:var(--ws-paper);color:var(--ws-accent)}
+.study-finish[hidden],.study-feedback[hidden],.study-vocab:not([open]){display:none!important}
+.study-vocab {
+  width:min(410px,92vw);max-height:80vh;max-height:80dvh;
+  box-sizing:border-box;position:fixed;inset:0;margin:auto;padding:12px 16px 18px;
+  border:1px solid var(--ws-edge);border-radius:22px;box-shadow:0 20px 80px #0003;
+  overscroll-behavior:contain;overflow:auto;
+}
+.study-vocab::backdrop{background:rgba(12,16,27,.48)}
+.study-book-head,.study-book-row,.study-grade{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.study-book-head{position:sticky;top:-12px;padding:4px 0 10px;background:var(--ws-paper);font-size:17px}
+.study-book-row{padding:10px 2px;border-bottom:1px solid var(--ws-edge);overflow-wrap:anywhere}
+.study-book-row b{font-size:18px}
+.study-book-row small{margin-left:8px;color:var(--ws-accent);font-size:13px}
+.study-vocab button{background:var(--ws-tint);flex-shrink:0;padding:8px 12px}
+.study-vocab button.study-primary {width:100%;background:var(--ws-accent);color:var(--ws-paper)}
+.study-test-word,.study-roman,.study-meaning{display:block;text-align:center;margin:16px auto;overflow-wrap:anywhere}
+.study-test-word{font-size:28px}
+.study-meaning{font-size:18px}
+.study-grade button,.study-grade button.study-primary{flex:1 1 0;width:auto}
+body[data-study-lang] .ln .words .w,body[data-study-lang] .freq .fw{position:relative}
+body[data-study-lang] .study-saved:after,body.study-picking .ln button.w:after,body.study-picking #freq .fw:after{
+  content:"";display:block;position:absolute;top:4px;right:4px;width:8px;height:8px;box-sizing:border-box;
+  border-radius:50%;border:1px solid currentColor;opacity:.55;
+}
+body[data-study-lang] :is(.ln .words,#freq) .study-saved:after{background:var(--sg-accent,#2f8979);border-color:transparent;opacity:1}
+body.study-picking .ln button.study-saved,body.study-picking #freq .study-saved{outline:2px solid var(--sg-accent,#328f7d)}
+body[data-study-lang] details.vocab{margin:12px 0 15px}
+body[data-study-lang] details.vocab>summary,body[data-study-lang] details.word-usage>summary{
+  display:list-item;cursor:pointer;min-height:40px;padding:9px 0;line-height:1.65;
+  font-size:13px;font-weight:650;list-style:revert;color:inherit;
+}
+body[data-study-lang] details.vocab>summary{font-size:14px}
+body[data-study-lang] details:is(.word-usage,.vocab)>summary:after{content:none}
+body[data-study-lang] details.vocab>.freq{margin:6px 0 0}
+body[data-study-lang] .word-usage{margin:6px 0 0;font-size:13px;line-height:1.8;overflow-wrap:anywhere;letter-spacing:0}
+body[data-study-lang] .word-usage p{margin:0 0 5px}
+body[data-study-lang] .word-usage b{font-size:14px;margin-right:5px}
+body[data-study-lang=ko] #main .ln .words,body[data-study-lang=en] .ln .words {
+  display:flex;flex-wrap:wrap;gap:7px;align-items:stretch;
+}
+body[data-study-lang=ko] #main .ln .words button.w,body[data-study-lang=en] .ln .words button.w{
+  display:flex;flex-direction:column;justify-content:flex-start;align-items:center;box-sizing:border-box;
+  min-width:74px;max-width:min(196px,100%);padding:8px 10px;border-radius:12px;gap:1px;
+  text-align:center;word-break:normal;overflow-wrap:anywhere;
+}
+body[data-study-lang=ko] .ln .w :is(.w-rom,.w-kn,.w-zh),body[data-study-lang=en] .ln .w .w-zh{
+  font-size:12.5px;letter-spacing:0;line-height:1.55;white-space:normal;max-width:100%
+}
+body[data-study-lang=ko] .ln .w .w-jp{font-size:17px;white-space:normal;letter-spacing:0}
+body[data-study-lang=ko] .ln .w .w-zh{font-size:13px;margin-top:auto}
+body[data-study-lang=ko] .ln .w .w-rom{margin-top:auto}
+body[data-study-lang=ko] .ln .w .w-rom+.w-zh{margin-top:1px}
+body[data-study-lang=ko] .ln .rom-line{overflow-wrap:anywhere}
+body[data-study-lang=ko] .ln .jp-line{word-break:keep-all;overflow-wrap:anywhere}
+body[data-study-lang=ko] .ln .w-kn{color:var(--leaf,#337366)}
+body[data-study-lang=ko] #freq .fw{max-width:100%;overflow-wrap:anywhere;white-space:normal}
+body[data-study-lang] .ln .study-slow{padding:5px 12px;color:var(--ws-accent);background:var(--ws-tint);border:1px solid var(--ws-edge);margin:4px 0}
+@media screen {
+  body.study-masked .ln button.w:not(.study-shown) .w-zh,
+  body.study-masked #freq button.fw:not(.study-shown) s {visibility:hidden}
+  body.study-masked :is(.ln .zh-line,#song-current-zh){cursor:pointer;min-height:32px}
+  body.study-masked :is(.ln .zh-line,#song-current-zh):not(.study-shown) {font-size:0!important;line-height:1!important}
+  body.study-masked :is(.ln .zh-line,#song-current-zh):not(.study-shown)::before {content:'查看翻译';display:inline-block;font:500 13px/32px system-ui,sans-serif;letter-spacing:0;opacity:.8}
+}
+@media(max-width:520px){
+  body[data-study-lang=ko] #main .ln .words:has(>button:nth-child(3)) {
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;
+  }
+  body[data-study-lang=ko] #main .ln .words:has(>button:nth-child(3)) button.w{width:100%;max-width:none;min-width:0;padding:8px 4px}
+  body[data-study-lang=ko] .ln .w .w-jp{font-size:16px;max-width:100%}
+  body[data-study-lang=ko] #main .ln .words button.w.long-word{grid-column:span 2}
+  body[data-study-lang=ko] .ln .w .w-rom{font-size:12px}
+}
+@media(max-width:365px){
+  .study-actions button{font-size:12px}
+  body[data-study-lang=ko] #main .ln .words:has(>button:nth-child(4)),body[data-study-lang=ko] .sec-chorus .ln .words:has(>button:nth-child(3)){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media print {
+  .study-actions,.study-finish,.study-feedback,.study-vocab,.study-slow {display:none!important}
+  .word-usage>*:not(summary),details.vocab>.freq{display:block!important}
+}
+
+body[data-study-lang=en] .linking-guide{margin:0 0 16px}
+body[data-study-lang=en] .linking-guide summary{padding:12px 8px;min-height:44px;font:600 14px/1.6 system-ui,'Microsoft YaHei',sans-serif;cursor:pointer}
+body[data-study-lang=en] .linking-guide .legend{margin:4px 0 12px}
+body[data-study-lang] .line-song-tools button.study-slow{margin:0;padding:5px 10px}
+body[data-study-lang] .line-song-tools:has(.study-slow){flex-wrap:wrap}
+@media screen and (max-width:540px){
+  body[data-study-lang] .line-song-tools:has(.study-slow) .cue-timing-editor{flex-basis:100%}
+}
+body[data-study-lang] .w-zh,body[data-study-lang] #freq .fw s{transition-property:color,background-color}

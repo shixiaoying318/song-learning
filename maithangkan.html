@@ -337,8 +337,8 @@ button.say {
   letter-spacing: normal;
 }
 </style>
-<link rel="stylesheet" href="theme.css?v=20261220-ui2">
-<script src="theme.js?v=20261220-ui2" data-page="song"></script>
+<link rel="stylesheet" href="theme.css?v=20261225-controls1">
+<script src="theme.js?v=20261225-controls1" data-page="song"></script>
 <style id="thai-lyric-cards-style">
 /* 与《初恋这件小事》一致：原词 → 词义 → 近似音译 → 罗马音。 */
 .words.lyric-words{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:stretch}
@@ -419,9 +419,9 @@ body{padding-bottom:190px!important}.song-listening{position:relative;margin:30p
 @media(max-width:740px){.cue-time-inputs{gap:8px}.cue-time-inputs input{width:102px}.cue-timing-panel{padding:10px}.cue-time-actions button{font-size:11px;padding:5px 8px}}
 @media print{.cue-timing-editor{display:none!important}}
 </style>
-<link rel="stylesheet" href="song-study.css?v=20261210b">
+<link rel="stylesheet" href="song-study.css?v=20261225-words1">
 </head>
-<body class="skin-vinyl">
+<body data-study-lang="th" class="skin-vinyl">
 <div class="ghost" aria-hidden="true">ไม่ต่างกัน</div>
 <div style="max-width:1100px;margin:0 auto;padding:12px 20px 0"><a href="index.html" style="display:inline-block;font-size:13px;color:#f6f2ea;background:rgba(0,0,0,.35);text-decoration:none;border:1px solid rgba(246,242,234,.55);border-radius:99px;padding:5px 16px">← 回首页</a></div>
 
@@ -446,7 +446,7 @@ body{padding-bottom:190px!important}.song-listening{position:relative;margin:30p
     <div class="stage-actions"><button type="button" class="track-button primary" data-track-action="play" aria-label="播放原唱">▶ 播放原唱</button><button type="button" class="track-button" data-track-action="first">从第一句开始 ↗</button></div>
   </div>
   <nav class="song-chapters" aria-label="原唱段落跳转"><button type="button" data-track-line="0">主歌一 <span>00:19</span></button><button type="button" data-track-line="7">副歌一 <span>00:52</span></button><button type="button" data-track-line="14">主歌二 <span>01:26</span></button><button type="button" data-track-line="18">副歌二 <span>01:43</span></button><button type="button" data-track-line="26">桥段 <span>02:17</span></button><button type="button" data-track-line="30">末次副歌 <span>02:39</span></button></nav>
-  <p class="listening-hint">点「原唱」回到歌曲中的这一句，点词卡听发音。先听一遍，再循环慢慢唱。</p>
+
   <details class="timing-adjust"><summary>整体同步与校准文件</summary><p>歌词亮得偏早，就延后一点；亮得偏晚，就提前一点。设置保存在本机。</p><div><button type="button" data-track-action="earlier">提前 0.2 秒</button><output id="song-offset">0.0 秒</output><button type="button" data-track-action="later">延后 0.2 秒</button><button type="button" data-track-action="reset-offset">重置</button></div></details>
 </section>
 
@@ -454,8 +454,7 @@ body{padding-bottom:190px!important}.song-listening{position:relative;margin:30p
   <!-- 阅读指南 -->
 
   <!-- 高频词速查 -->
-  <h2 class="sec">🔁 高频词速查(点一下听发音)</h2>
-  <div class="freq" id="freq"></div>
+  <details class="vocab"><summary>高频词速查</summary><div class="freq" id="freq"></div></details>
 
   <!-- 歌词主体 -->
   <div id="main"></div>
@@ -1821,14 +1820,7 @@ const SECTIONS = [
       control.setAttribute("aria-label", "朗读 " + control.dataset.say);
     }
     prepareSentenceControls();
-    document.querySelectorAll(".song-tap-guide").forEach(node => node.remove());
-    const legend = document.querySelector(".legend");
-    if (legend) {
-      const hint = document.createElement("p");
-      hint.className = "song-tap-guide";
-      hint.textContent = "点词卡听单词，点「🔊 慢读」听完整句子。";
-      legend.appendChild(hint);
-    }
+
     // 先取回同域资源，首次点读即可直接播放。
     // 首次点读时再加载教学发音包。
   }
@@ -1896,7 +1888,7 @@ const SECTIONS = [
   updateState();
 })();
 </script>
-<p class="original-source-foot">原唱与教学慢读可分开练习。歌词句首参考<a href="https://y.qq.com/n/ryqq/songDetail/002YY3yi1c3onT" target="_blank" rel="noopener noreferrer">同曲公开时间轴</a>；循环句尾保留延音空间，可微调对齐。本次附件比参考版本长约 3 秒，未按总时长拉伸歌词。</p>
+<p class="original-source-foot">时间轴参考 · <a href="https://y.qq.com/n/ryqq/songDetail/002YY3yi1c3onT" target="_blank" rel="noopener noreferrer">同曲公开时间轴</a></p>
 <audio id="original-track" preload="none" src="maithangkan-song.mp3?v=30612678b27a"></audio><input id="local-original-file" type="file" accept="audio/*,.mp3,.m4a,.wav" hidden>
 <aside class="song-dock" aria-label="原唱播放器">
   <div class="dock-heading"><span class="dock-label" id="dock-label">原唱跟唱</span><p id="dock-line" lang="th">ไม่ต่างกัน · 我们都一样</p><button type="button" class="dock-locate" data-track-action="locate" aria-label="定位当前歌词">定位歌词 ↑</button></div>
@@ -2249,7 +2241,7 @@ const SECTIONS = [
 })();
 
 </script>
-<script src="song-study.js?v=20261210b"></script>
+<script src="song-study.js?v=20261225-words1"></script>
 <script>if("serviceWorker" in navigator && location.protocol.startsWith("http")){addEventListener("load",function(){navigator.serviceWorker.register("sw.js")})}</script>
 </body>
 </html>

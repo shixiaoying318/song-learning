@@ -314,8 +314,8 @@ button.say {
   letter-spacing: normal;
 }
 </style>
-<link rel="stylesheet" href="theme.css?v=20261220-ui2">
-<script src="theme.js?v=20261220-ui2" data-page="song"></script>
+<link rel="stylesheet" href="theme.css?v=20261225-controls1">
+<script src="theme.js?v=20261225-controls1" data-page="song"></script>
 <style id="why-dont-you-stay-song-player-style">
 :root{--listen-bg:#244d43;--listen-panel:#173d34;--listen-ink:#faf3d9;--listen-mute:#b8cbb4;--listen-gold:#f0ca78;--listen-edge:#b3ca9e55;--listen-wash:#f0ca7812}
 html[data-site-theme="light"]{--listen-bg:#f3eddb;--listen-panel:#fff9e9;--listen-ink:#293e34;--listen-mute:#5c6e5e;--listen-gold:#8a5f1b;--listen-edge:#8d9a7655;--listen-wash:#bba46a16}
@@ -336,7 +336,7 @@ body{padding-bottom:190px!important}.song-listening{position:relative;margin:30p
 @media(max-width:740px){.cue-time-inputs{gap:8px}.cue-time-inputs input{width:102px}.cue-timing-panel{padding:10px}.cue-time-actions button{font-size:11px;padding:5px 8px}}
 @media print{.cue-timing-editor{display:none!important}}
 </style>
-<link rel="stylesheet" href="song-study.css?v=20261210b">
+<link rel="stylesheet" href="song-study.css?v=20261225-words1">
 <style>
 :root{--listen-bg:#163536;--listen-panel:#0d2527;--listen-gold:#ffcf90;--listen-mute:#c1d8d3;--listen-edge:#c1d8d356;--listen-wash:#ffcf9011;--accent2:#9be2d4;--sky:#245254;--night:#0c2025}
 body.song-study-page{--song-thai-font:"Song Mali";--sk3:var(--listen-gold);--sk2:var(--accent2);--brick:var(--listen-gold);--teal:var(--accent2);--pencil:var(--listen-mute);--paper:var(--listen-bg);--ink:var(--listen-ink);background:radial-gradient(ellipse 95% 560px at 24% 0,var(--sky),transparent),var(--night);padding-top:22px;padding-bottom:calc(var(--song-dock-height,180px) + 55px + env(safe-area-inset-bottom))!important}
@@ -433,7 +433,7 @@ body.song-study-page .song-dock{backdrop-filter:none}
 
 </style>
 </head>
-<body class="skin-chalk song-study-page">
+<body data-study-lang="th" class="skin-chalk song-study-page">
 
 <nav class="song-nav"><a href="index.html">← 回首页</a></nav>
 
@@ -484,8 +484,7 @@ body.song-study-page .song-dock{backdrop-filter:none}
 </section>
 
   <!-- 高频词速查 -->
-  <h2 class="sec">高频词速查 · คำที่เจอบ่อย</h2>
-  <div class="freq" id="freq"></div>
+  <details class="vocab"><summary>高频词速查</summary><div class="freq" id="freq"></div></details>
 
   <!-- 正文(歌词逐词) -->
   <main id="main"></main>
@@ -1051,7 +1050,7 @@ const SECTIONS = [{"title":"主歌一","items":[{"id":"s1","th":"ทุกเร
 })();
 
 </script>
-<script src="song-study.js?v=20261210b"></script>
+<script src="song-study.js?v=20261225-words1"></script>
 <script>if("serviceWorker" in navigator && location.protocol.startsWith("http")){addEventListener("load",function(){navigator.serviceWorker.register("sw.js")})}</script>
 </body>
 </html>

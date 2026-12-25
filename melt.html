@@ -314,8 +314,8 @@ button.say {
   letter-spacing: normal;
 }
 </style>
-<link rel="stylesheet" href="theme.css?v=20261220-ui2">
-<script src="theme.js?v=20261220-ui2" data-page="song"></script>
+<link rel="stylesheet" href="theme.css?v=20261225-controls1">
+<script src="theme.js?v=20261225-controls1" data-page="song"></script>
 <style id="melt-song-player-style">
 :root{--listen-bg:#244d43;--listen-panel:#173d34;--listen-ink:#faf3d9;--listen-mute:#b8cbb4;--listen-gold:#f0ca78;--listen-edge:#b3ca9e55;--listen-wash:#f0ca7812}
 html[data-site-theme="light"]{--listen-bg:#f3eddb;--listen-panel:#fff9e9;--listen-ink:#293e34;--listen-mute:#5c6e5e;--listen-gold:#8a5f1b;--listen-edge:#8d9a7655;--listen-wash:#bba46a16}
@@ -336,7 +336,7 @@ body{padding-bottom:190px!important}.song-listening{position:relative;margin:30p
 @media(max-width:740px){.cue-time-inputs{gap:8px}.cue-time-inputs input{width:102px}.cue-timing-panel{padding:10px}.cue-time-actions button{font-size:11px;padding:5px 8px}}
 @media print{.cue-timing-editor{display:none!important}}
 </style>
-<link rel="stylesheet" href="song-study.css?v=20261210b">
+<link rel="stylesheet" href="song-study.css?v=20261225-words1">
 <style>
 :root{--listen-bg:#302843;--listen-panel:#221d35;--listen-gold:#efc694;--listen-mute:#d2c4df;--listen-edge:#d2c4df56;--listen-wash:#efc69411;--accent2:#c9b6ff;--sky:#514268;--night:#221c36}
 body.song-study-page{--song-thai-font:"Song Mali";--sk3:var(--listen-gold);--sk2:var(--accent2);--brick:var(--listen-gold);--teal:var(--accent2);--pencil:var(--listen-mute);--paper:var(--listen-bg);--ink:var(--listen-ink);background:radial-gradient(ellipse 95% 560px at 24% 0,var(--sky),transparent),var(--night);padding-top:22px;padding-bottom:calc(var(--song-dock-height,180px) + 55px + env(safe-area-inset-bottom))!important}
@@ -397,7 +397,7 @@ html[data-site-theme=light] body.song-study-page{--accent2:#3a685c;--brick:#8051
 
 </style>
 </head>
-<body class="skin-chalk song-study-page">
+<body data-study-lang="th" class="skin-chalk song-study-page">
 <div class="ghost" aria-hidden="true">โต๊ะริม</div>
 <nav class="song-nav"><a href="index.html">← 回首页</a></nav>
 
@@ -423,15 +423,14 @@ html[data-site-theme=light] body.song-study-page{--accent2:#3a685c;--brick:#8051
     <div class="stage-actions"><button type="button" class="track-button primary" data-track-action="play" aria-label="播放原曲">▶ 播放原曲</button><button type="button" class="track-button" data-track-action="first">从第一句开始 ↗</button></div>
   </div>
   <nav class="song-chapters" aria-label="歌曲段落跳转"><button type="button" data-track-line="0">主歌一 <span>00:11</span></button><button type="button" data-track-line="5">主歌二 <span>00:34</span></button><button type="button" data-track-line="10">预副歌一 <span>00:58</span></button><button type="button" data-track-line="12">副歌一 <span>01:08</span></button><button type="button" data-track-line="19">主歌三 <span>01:43</span></button><button type="button" data-track-line="24">预副歌二 <span>02:07</span></button><button type="button" data-track-line="26">副歌二 <span>02:16</span></button><button type="button" data-track-line="33">桥段 <span>02:41</span></button><button type="button" data-track-line="38">末次副歌 <span>03:25</span></button></nav>
-  <p class="listening-hint">点「原曲」回到歌曲中的这一句，点词卡听发音。先听一遍，再循环慢慢唱。</p>
+
   <details class="timing-adjust"><summary>整体同步与校准文件</summary><p>歌词亮得偏早，就延后一点；亮得偏晚，就提前一点。设置保存在本机。</p><div><button type="button" data-track-action="earlier">提前 0.2 秒</button><output id="song-offset">0.0 秒</output><button type="button" data-track-action="later">延后 0.2 秒</button><button type="button" data-track-action="reset-offset">重置</button></div></details>
 </section>
 
 
 
   <!-- 高频词速查 -->
-  <h2 class="sec">高频词速查 · คำที่เจอบ่อย</h2>
-  <div class="freq" id="freq"></div>
+  <details class="vocab"><summary>高频词速查</summary><div class="freq" id="freq"></div></details>
 
   <!-- 正文(歌词逐词) -->
   <main id="main"></main>
@@ -654,14 +653,7 @@ const SECTIONS = [{"title":"主歌一","items":[{"id":"s1","th":"แค่ผ่
       control.setAttribute("aria-label", "朗读 " + control.dataset.say);
     }
     prepareSentenceControls();
-    document.querySelectorAll(".song-tap-guide").forEach(node => node.remove());
-    const legend = document.querySelector(".legend");
-    if (legend) {
-      const hint = document.createElement("p");
-      hint.className = "song-tap-guide";
-      hint.textContent = "点词卡听单词，点「🔊 慢读」练口语；点每句的「▶ 原曲」回到歌曲里。";
-      legend.appendChild(hint);
-    }
+
     // 先取回同域资源，首次点读即可直接播放。
     // 发音包在首次点读时加载，先听原曲无需下载词卡音频。
   }
@@ -1059,7 +1051,7 @@ const SECTIONS = [{"title":"主歌一","items":[{"id":"s1","th":"แค่ผ่
 })();
 
 </script>
-<script src="song-study.js?v=20261210b"></script>
+<script src="song-study.js?v=20261225-words1"></script>
 <script>if("serviceWorker" in navigator && location.protocol.startsWith("http")){addEventListener("load",function(){navigator.serviceWorker.register("sw.js")})}</script>
 </body>
 </html>

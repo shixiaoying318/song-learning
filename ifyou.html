@@ -285,12 +285,12 @@ button.say {
 @media print { #song-audio-status, .song-tap-guide { display: none; } }
 
 </style>
-<link rel="stylesheet" href="theme.css?v=20261220-ui2">
-<script src="theme.js?v=20261220-ui2" data-page="song"></script>
-<link rel="stylesheet" href="song-study.css?v=20261210b">
+<link rel="stylesheet" href="theme.css?v=20261225-controls1">
+<script src="theme.js?v=20261225-controls1" data-page="song"></script>
+<link rel="stylesheet" href="song-study.css?v=20261225-words1">
 <link rel="stylesheet" href="korean-sing.css?v=74152ab0b8b9">
 </head>
-<body class="song-study-page skin-kraft">
+<body data-study-lang="ko" class="song-study-page skin-kraft">
 <nav class="song-nav"><a href="index.html">← 回首页</a></nav>
 <div class="paper">
   <span class="tape t1"></span><span class="tape t2"></span>
@@ -324,88 +324,88 @@ button.say {
 /* ================= 数据 ================= */
 /* 高频词: [韩文, 实际读音, 罗马音, 中文, 出现次数] */
 const FREQ = [
-  ["If you","","if you","如果你(英语)",8],
-  ["생각이 나","","saeng-ga-gi na","想起",4],
-  ["잘할 걸 그랬어","","jal-hal geol geu-raess-eo","当初该好好对你",3],
-  ["힘들다면","","him-deul-da-myeon","如果辛苦",2],
-  ["쉽게","","swip-ge","轻松地",2],
-  ["뒷모습","","dwit-mo-seup","背影",2],
-  ["사라진다","","sa-ra-jin-da","消失",2],
-  ["떠나요","","tteo-na-yo","离开",2],
-  ["돌아갈","","dol-a-gal","回去",2],
-  ["없어요","[업서요]","eop-seo-yo","没有(敬语)",2],
-  ["같이","[가치]","ga-chi","一起",1],
-  ["추억","","chu-eok","回忆",1],
+  ["수는","","su-neun","可能",6],
+  ["없을까","[업쓸까]","eop-sseul-kka","不能吗",6],
+  ["생각이","[생가기]","saeng-ga-gi","念头",4],
+  ["다시","","da-si","重新",4],
+  ["아직","","a-jik","还",3],
+  ["너무","","neo-mu","太",3],
+  ["늦지","[늗찌]","neut-jji","迟",3],
+  ["않았다면","[아낟따면]","a-nat-tta-myeon","如果没有",3],
+  ["돌아갈","[도라갈]","do-ra-gal","回去",3],
+  ["너도","","neo-do","你也",3],
+  ["같이","[가치]","ga-chi","一样",3],
+  ["힘들다면","","him-deul-da-myeon","如果难过",3]
 ];
 
 /* 词卡: [韩文原词, 实际读音(无音变留空), 罗马音, 中文/语法释义] */
 const SECTIONS = [
-  {title:"主歌一",items:[
-    {"jp":"그녀가 떠나가요","rom":"geu-nyeo-ga tteo-na-ga-yo","zh":"她离我远去","start":14.33,"end":21.07,"w":[["그녀가","","geu-nyeo-ga","她+主格"],["떠나가요","","tteo-na-ga-yo","离开(떠나다+아 가다)"]],"note":"-아/어 가다 = 动作渐行渐远;가요 体=敬语陈述"},
-    {"jp":"나는 아무것도 할 수 없어요","rom":"na-neun a-mu-geot-do hal su eop-seo-yo","zh":"我却束手无策","start":21.07,"end":27.72,"w":[["나는","","na-neun","我+主题"],["아무것도","","a-mu-geot-do","什么也"],["할 수 없어요","[할 수 업서요]","hal su eop-seo-yo","做不到(할 수 없다+요)"]],"note":"없어요 读[업서요](ㅂ+ㅅ 紧音化);-ㄹ 수 없다 = 不能~"},
-    {"jp":"사랑이 떠나가요","rom":"sa-rang-i tteo-na-ga-yo","zh":"爱渐渐离去","start":27.72,"end":33.4,"w":[["사랑이","","sa-rang-i","爱+主格"],["떠나가요","","tteo-na-ga-yo","离开"]]},
-    {"jp":"나는 바보처럼 멍하니 서있네요","rom":"na-neun ba-bo-cheo-reom meong-ha-ni seo-it-ne-yo","zh":"我却像个傻瓜一样呆呆地站着","start":33.4,"end":39.76,"w":[["나는","","na-neun","我+主题"],["바보처럼","","ba-bo-cheo-reom","像傻瓜一样"],["멍하니","","meong-ha-ni","呆呆地"],["서있네요","","seo-it-ne-yo","站着(서 있다+네요)"]],"note":"-처럼 = 像~;멍하니 = 呆呆地;-네요 = 感叹句尾"}
+  {"title":"主歌一","items":[
+    {"jp":"그녀가 떠나가요","rom":"geu-nyeo-ga tteo-na-ga-yo","zh":"她离我远去","start":14.33,"end":21.07,"w":[["그녀가","","geu-nyeo-ga","她"],["떠나가요","","tteo-na-ga-yo","离去"]],"note":"-아/어 가다 = 动作渐行渐远;가요 体=敬语陈述","usage":[["그녀가","그녀＋主格助词 가。"]]},
+    {"jp":"나는 아무것도 할 수 없어요","rom":"na-neun a-mu-geot-tto hal su eop-sseo-yo","zh":"我却束手无策","start":21.07,"end":27.72,"w":[["나는","","na-neun","我"],["아무것도","[아무걷또]","a-mu-geot-tto","什么也"],["할","","hal","做"],["수","","su","可能"],["없어요","[업써요]","eop-sseo-yo","没有"]],"note":"없어요 读[업서요](ㅂ+ㅅ 紧音化);-ㄹ 수 없다 = 不能~","usage":[["할 수 없어요","做不到(할 수 없다+요)"],["아무것도","与否定表达连用，表示「什么也不」。"],["수","할 수 없다 意为「做不到」。"]]},
+    {"jp":"사랑이 떠나가요","rom":"sa-rang-i tteo-na-ga-yo","zh":"爱渐渐离去","start":27.72,"end":33.4,"w":[["사랑이","","sa-rang-i","爱情"],["떠나가요","","tteo-na-ga-yo","离去"]]},
+    {"jp":"나는 바보처럼 멍하니 서있네요","rom":"na-neun ba-bo-cheo-reom meong-ha-ni seo in-ne-yo","zh":"我却像个傻瓜一样呆呆地站着","start":33.4,"end":39.76,"w":[["나는","","na-neun","我"],["바보처럼","","ba-bo-cheo-reom","像傻瓜一样"],["멍하니","","meong-ha-ni","呆呆地"],["서","","seo","站着"],["있네요","[인네요]","in-ne-yo","正……啊"]],"note":"-처럼 = 像~;멍하니 = 呆呆地;-네요 = 感叹句尾","usage":[["바보처럼","처럼 表示「像……一样」。"],["서","서다 + -어，表示站立。"],["있네요","-아/어 있다 强调动作后的状态。"]]}
   ]},
-  {title:"预副歌一",items:[
-    {"jp":"멀어지는 그 뒷모습만을 바라보다","rom":"meo-reo-ji-neun geu dwit-mo-seup-ma-neul ba-ra-bo-da","zh":"只能眼睁睁地看着那离去的背影","start":39.76,"end":46.73,"w":[["멀어지는","","meo-reo-ji-neun","渐远的(멀어지다+는)"],["그","","geu","那"],["뒷모습만을","","dwit-mo-seup-ma-neul","只把背影"],["바라보다","","ba-ra-bo-da","望着"]],"note":"-만 = 只;뒷모습 = 背影"},
-    {"jp":"작은 점이 되어 사라진다","rom":"ja-geun jeo-mi doe-eo sa-ra-jin-da","zh":"那背影缩成一个小点，消失不见","start":46.73,"end":54.11,"w":[["작은","","ja-geun","小的(작다+ㄴ)"],["점이","","jeo-mi","小点+主格"],["되어","","doe-eo","成为(되다+어)"],["사라진다","","sa-ra-jin-da","消失(사라지다)"]],"note":"-이/가 되다 = 成为~"},
-    {"jp":"시간이 지나면 또 무뎌질까","rom":"si-ga-ni ji-na-myeon tto mu-dyeo-jil-kka","zh":"时间久了，痛楚也会渐渐淡去吗？","start":54.11,"end":60.04,"w":[["시간이","","si-ga-ni","时间+主格"],["지나면","","ji-na-myeon","流逝的话"],["또","","tto","又"],["무뎌질까","","mu-dyeo-jil-kka","会麻木吗"]],"note":"-ㄹ까 = 会~吗(自问);무뎌지다 = 变钝/麻木"},
-    {"jp":"옛 생각이 나","rom":"yet saeng-ga-gi na","zh":"想起从前","start":60.04,"end":63.41,"w":[["옛","","yet","往昔的"],["생각이 나","","saeng-ga-gi na","想起"]]},
-    {"jp":"니 생각이 나","rom":"ni saeng-ga-gi na","zh":"想起你","start":63.41,"end":67.57,"w":[["니","","ni","你的"],["생각이 나","","saeng-ga-gi na","想起"]],"note":"생각이 나다 = 想起;옛 = 旧的/往昔"}
+  {"title":"预副歌一","items":[
+    {"jp":"멀어지는 그 뒷모습만을 바라보다","rom":"meo-reo-ji-neun geu dwin-mo-seum-ma-neul ba-ra-bo-da","zh":"只能眼睁睁地看着那离去的背影","start":39.76,"end":46.73,"w":[["멀어지는","[머러지는]","meo-reo-ji-neun","渐渐远去的"],["그","","geu","那"],["뒷모습만을","[뒨모슴마늘]","dwin-mo-seum-ma-neul","唯有背影"],["바라보다","","ba-ra-bo-da","望着"]],"note":"-만 = 只;뒷모습 = 背影","usage":[["뒷모습만을","뒷모습 + 만 + 을，만 表示「只」。"]]},
+    {"jp":"작은 점이 되어 사라진다","rom":"ja-geun jeo-mi doe-eo sa-ra-jin-da","zh":"那背影缩成一个小点，消失不见","start":46.73,"end":54.11,"w":[["작은","[자근]","ja-geun","小小的"],["점이","[저미]","jeo-mi","点"],["되어","","doe-eo","变成"],["사라진다","","sa-ra-jin-da","消失"]],"note":"-이/가 되다 = 成为~"},
+    {"jp":"시간이 지나면 또 무뎌질까","rom":"si-ga-ni ji-na-myeon tto mu-dyeo-jil-kka","zh":"时间久了，痛楚也会渐渐淡去吗？","start":54.11,"end":60.04,"w":[["시간이","[시가니]","si-ga-ni","时间"],["지나면","","ji-na-myeon","如果过去"],["또","","tto","又"],["무뎌질까","","mu-dyeo-jil-kka","会麻木吗"]],"note":"-ㄹ까 = 会~吗(自问);무뎌지다 = 变钝/麻木","usage":[["무뎌질까","무뎌지다 表示感觉逐渐变得迟钝。"]]},
+    {"jp":"옛 생각이 나","rom":"yet saeng-ga-gi na","zh":"想起从前","start":60.04,"end":63.41,"w":[["옛","[옏]","yet","从前的"],["생각이","[생가기]","saeng-ga-gi","念头"],["나","","na","浮现"]],"usage":[["생각이 나","想起"],["나","생각이 나다 表示「想起来」。"]]},
+    {"jp":"니 생각이 나","rom":"ni saeng-ga-gi na","zh":"想起你","start":63.41,"end":67.57,"w":[["니","","ni","你"],["생각이","[생가기]","saeng-ga-gi","念头"],["나","","na","浮现"]],"note":"생각이 나다 = 想起;옛 = 旧的/往昔","usage":[["니","口语中的 니 在这里指对方，相当于「你」。"],["나","생각이 나다 表示「想起来」。"]]}
   ]},
-  {title:"副歌一",items:[
-    {"jp":"If you","rom":"","zh":"如果你……","start":67.57,"end":70.95,"w":[]},
-    {"jp":"If you","rom":"","zh":"如果你……","start":70.95,"end":74.39,"w":[]},
-    {"jp":"아직 너무 늦지 않았다면","rom":"a-jik neo-mu neut-ji an-na-tta-myeon","zh":"如果现在还不算太晚","start":74.39,"end":77.23,"w":[["아직","","a-jik","还"],["너무","","neo-mu","太"],["늦지 않았다면","","neut-ji an-na-tta-myeon","若不算太晚"]],"note":"-지 않았다면 = 如果还没有~;아직 = 还"},
-    {"jp":"우리 다시 돌아갈 수는 없을까","rom":"u-ri da-si dol-a-gal su-neun eop-seul-kka","zh":"我们能不能回到从前？","start":77.23,"end":81.25,"w":[["우리","","u-ri","我们"],["다시","","da-si","重新"],["돌아갈","","dol-a-gal","回去"],["수는 없을까","","su-neun eop-seul-kka","能不能呢"]],"note":"-ㄹ 수는 없을까 = 能不能~呢(委婉期盼)"},
-    {"jp":"If you","rom":"","zh":"如果你……","start":81.25,"end":84.36,"w":[]},
-    {"jp":"If you","rom":"","zh":"如果你……","start":84.36,"end":87.69,"w":[]},
-    {"jp":"너도 나와 같이 힘들다면","rom":"neo-do na-wa ga-chi him-deul-da-myeon","zh":"如果你也和我一样难过","start":87.69,"end":90.63,"w":[["너도","","neo-do","你也"],["나와","","na-wa","和我(나+와)"],["같이","[가치]","ga-chi","一样,一起"],["힘들다면","","him-deul-da-myeon","如果辛苦"]],"note":"-다면 = 假如;같이 读[가치]"},
-    {"jp":"우리 조금 쉽게 갈 수는 없을까","rom":"u-ri jo-geum swip-ge gal su-neun eop-seul-kka","zh":"我们能不能走得轻松一点？","start":90.63,"end":94.81,"w":[["우리","","u-ri","我们"],["조금","","jo-geum","一点"],["쉽게","[쉽께]","swip-ge","轻松地"],["갈 수는 없을까","","gal su-neun eop-seul-kka","能不能走"]],"note":"쉽게 = 쉽다(容易)+게 副词形"},
-    {"jp":"있을 때 잘할 걸 그랬어","rom":"is-seul ttae jal-hal geol geu-raess-eo","zh":"早知道就该在一起时好好珍惜你","start":94.81,"end":103.3,"w":[["있을 때","","is-seul ttae","在的时候"],["잘할 걸","","jal-hal geol","该好好做的"],["그랬어","","geu-raess-eo","当初那样就好了"]],"note":"-ㄹ 걸 그랬어 = 当初该~就好了(悔意句型,全曲情感核心)"}
+  {"title":"副歌一","items":[
+    {"jp":"If you","rom":"","zh":"如果你……","start":67.57,"end":70.95,"w":[["If","","","如果"],["you","","","你"]]},
+    {"jp":"If you","rom":"","zh":"如果你……","start":70.95,"end":74.39,"w":[["If","","","如果"],["you","","","你"]]},
+    {"jp":"아직 너무 늦지 않았다면","rom":"a-jik neo-mu neut-jji a-nat-tta-myeon","zh":"如果现在还不算太晚","start":74.39,"end":77.23,"w":[["아직","","a-jik","还"],["너무","","neo-mu","太"],["늦지","[늗찌]","neut-jji","迟"],["않았다면","[아낟따면]","a-nat-tta-myeon","如果没有"]],"note":"-지 않았다면 = 如果还没有~;아직 = 还","usage":[["늦지 않았다면","若不算太晚"],["않았다면","-지 않았다면 表示「如果还没有……」。"]]},
+    {"jp":"우리 다시 돌아갈 수는 없을까","rom":"u-ri da-si do-ra-gal su-neun eop-sseul-kka","zh":"我们能不能回到从前？","start":77.23,"end":81.25,"w":[["우리","","u-ri","我们"],["다시","","da-si","重新"],["돌아갈","[도라갈]","do-ra-gal","回去"],["수는","","su-neun","可能"],["없을까","[업쓸까]","eop-sseul-kka","不能吗"]],"note":"-ㄹ 수는 없을까 = 能不能~呢(委婉期盼)","usage":[["수는 없을까","能不能呢"],["수는","-ㄹ 수는 없을까 委婉询问「能不能……」。"]]},
+    {"jp":"If you","rom":"","zh":"如果你……","start":81.25,"end":84.36,"w":[["If","","","如果"],["you","","","你"]]},
+    {"jp":"If you","rom":"","zh":"如果你……","start":84.36,"end":87.69,"w":[["If","","","如果"],["you","","","你"]]},
+    {"jp":"너도 나와 같이 힘들다면","rom":"neo-do na-wa ga-chi him-deul-da-myeon","zh":"如果你也和我一样难过","start":87.69,"end":90.63,"w":[["너도","","neo-do","你也"],["나와","","na-wa","和我"],["같이","[가치]","ga-chi","一样"],["힘들다면","","him-deul-da-myeon","如果难过"]],"note":"-다면 = 假如;같이 读[가치]","usage":[["힘들다면","힘들다 + -다면 表示假设。"]]},
+    {"jp":"우리 조금 쉽게 갈 수는 없을까","rom":"u-ri jo-geum swip-kke gal su-neun eop-sseul-kka","zh":"我们能不能走得轻松一点？","start":90.63,"end":94.81,"w":[["우리","","u-ri","我们"],["조금","","jo-geum","一点"],["쉽게","[쉽께]","swip-kke","轻松地"],["갈","","gal","走"],["수는","","su-neun","可能"],["없을까","[업쓸까]","eop-sseul-kka","不能吗"]],"note":"쉽게 = 쉽다(容易)+게 副词形","usage":[["갈 수는 없을까","能不能走"],["수는","-ㄹ 수는 없을까 委婉询问「能不能……」。"]]},
+    {"jp":"있을 때 잘할 걸 그랬어","rom":"i-sseul ttae jal-hal geol geu-rae-sseo","zh":"早知道就该在一起时好好珍惜你","start":94.81,"end":103.3,"w":[["있을","[이쓸]","i-sseul","在一起的"],["때","","ttae","时候"],["잘할","","jal-hal","好好对待"],["걸","","geol","本该"],["그랬어","[그래써]","geu-rae-sseo","早知就好了"]],"note":"-ㄹ 걸 그랬어 = 当初该~就好了(悔意句型,全曲情感核心)","usage":[["있을 때","在的时候"],["잘할 걸","该好好做的"],["걸","-ㄹ 걸 그랬어 表示对过去感到后悔。"]]}
   ]},
-  {title:"主歌二",items:[
-    {"jp":"그대는 어떤가요","rom":"geu-dae-neun eo-tteo-nga-yo","zh":"你怎么样呢","start":105.45,"end":112.13,"w":[["그대는","","geu-dae-neun","你+主题"],["어떤가요","","eo-tteo-nga-yo","怎么样呢"]],"note":"그대 = 你(诗语);-ㄴ가요 = 疑问敬语尾"},
-    {"jp":"정말 아무렇지 않은 건가요","rom":"jeong-mal a-mu-reot-ji an-neun geon-ga-yo","zh":"真的无所谓吗","start":112.13,"end":118.95,"w":[["정말","","jeong-mal","真的"],["아무렇지 않은","","a-mu-reot-ji an-neun","无所谓的"],["건가요","","geon-ga-yo","是吗(것인가요)"]],"note":"아무렇지 않다 = 没什么感觉;-는 건가요 = 是~吗"},
-    {"jp":"이별이 지나봐요","rom":"i-byeo-ri ji-na-bwa-yo","zh":"离别似乎正在过去","start":118.95,"end":124.55,"w":[["이별이","","i-byeo-ri","离别+主格"],["지나봐요","","ji-na-bwa-yo","看来过去了"]],"note":"-아/어 보다 = 经历看看;이별 = 离别"},
-    {"jp":"그댈 잊어야 하지만 쉽지가 않네요","rom":"geu-dael i-jeo-ya ha-ji-man swip-ji-ga an-ne-yo","zh":"我该忘了你，可这并不容易","start":124.55,"end":131.06,"w":[["그댈","","geu-dael","把你(그대를)"],["잊어야 하지만","","i-jeo-ya ha-ji-man","必须忘但"],["쉽지가 않네요","[쉽찌가 안네요]","swip-ji-ga an-ne-yo","不容易呢"]],"note":"-아/어야 하다 = 必须~;-지만 = 虽然"}
+  {"title":"主歌二","items":[
+    {"jp":"그대는 어떤가요","rom":"geu-dae-neun eo-tteon-ga-yo","zh":"你怎么样呢","start":105.45,"end":112.13,"w":[["그대는","","geu-dae-neun","你"],["어떤가요","","eo-tteon-ga-yo","怎么样呢"]],"note":"그대 = 你(诗语);-ㄴ가요 = 疑问敬语尾"},
+    {"jp":"정말 아무렇지 않은 건가요","rom":"jeong-mal a-mu-reo-chi a-neun geon-ga-yo","zh":"真的无所谓吗","start":112.13,"end":118.95,"w":[["정말","","jeong-mal","真的"],["아무렇지","[아무러치]","a-mu-reo-chi","无所谓"],["않은","[아는]","a-neun","不"],["건가요","","geon-ga-yo","是……吗"]],"note":"아무렇지 않다 = 没什么感觉;-는 건가요 = 是~吗","usage":[["아무렇지 않은","无所谓的"],["않은","아무렇지 않다 意为「若无其事」。"],["건가요","것인가요 的缩略形式。"]]},
+    {"jp":"이별이 지나봐요","rom":"i-byeo-ri ji-na-bwa-yo","zh":"离别似乎正在过去","start":118.95,"end":124.55,"w":[["이별이","[이벼리]","i-byeo-ri","离别"],["지나봐요","","ji-na-bwa-yo","似乎过去了"]],"note":"-아/어 보다 = 经历看看;이별 = 离别","usage":[["지나봐요","지나다 + -나 봐요，表示推测。"]]},
+    {"jp":"그댈 잊어야 하지만 쉽지가 않네요","rom":"geu-dael i-jeo-ya ha-ji-man swip-jji-ga an-ne-yo","zh":"我该忘了你，可这并不容易","start":124.55,"end":131.06,"w":[["그댈","","geu-dael","你"],["잊어야","[이저야]","i-jeo-ya","应该忘记"],["하지만","","ha-ji-man","但是"],["쉽지가","[쉽찌가]","swip-jji-ga","容易"],["않네요","[안네요]","an-ne-yo","并不啊"]],"note":"-아/어야 하다 = 必须~;-지만 = 虽然","usage":[["잊어야 하지만","必须忘但"],["쉽지가 않네요","不容易呢"],["그댈","그대를 的缩略形式。"],["하지만","-아/어야 하지만 表示「虽然应该……但……」。"],["쉽지가","쉽지가 않다 强调一点也不容易。"]]}
   ]},
-  {title:"预副歌二",items:[
-    {"jp":"멀어지는 그 뒷모습만을 바라보다","rom":"meo-reo-ji-neun geu dwit-mo-seup-ma-neul ba-ra-bo-da","zh":"只能眼睁睁地看着那远去的背影","start":131.06,"end":138.0,"w":[["멀어지는","","meo-reo-ji-neun","渐远的(멀어지다+는)"],["그","","geu","那"],["뒷모습만을","","dwit-mo-seup-ma-neul","只把背影"],["바라보다","","ba-ra-bo-da","望着"]]},
-    {"jp":"작은 점이 되어 사라진다","rom":"ja-geun jeo-mi doe-eo sa-ra-jin-da","zh":"那背影缩成一个小点，消失不见","start":138.0,"end":145.57,"w":[["작은","","ja-geun","小的(작다+ㄴ)"],["점이","","jeo-mi","小点+主格"],["되어","","doe-eo","成为(되다+어)"],["사라진다","","sa-ra-jin-da","消失(사라지다)"]]},
-    {"jp":"누군갈 만나면 위로가 될까","rom":"nu-gun-gal man-na-myeon wi-ro-ga doel-kka","zh":"遇到另一个人就能得到安慰吗？","start":145.57,"end":151.3,"w":[["누군갈","","nu-gun-gal","把某人"],["만나면","","man-na-myeon","遇到的话"],["위로가","","wi-ro-ga","安慰+主格"],["될까","","doel-kka","会成为吗"]],"note":"누군갈 = 누군가를(某人+을);위로 = 慰劳=安慰"},
-    {"jp":"옛 생각이 나","rom":"yet saeng-ga-gi na","zh":"想起从前","start":151.3,"end":154.46,"w":[["옛","","yet","往昔的"],["생각이 나","","saeng-ga-gi na","想起"]]},
-    {"jp":"니 생각이 나","rom":"ni saeng-ga-gi na","zh":"想起你","start":154.46,"end":158.78,"w":[["니","","ni","你的"],["생각이 나","","saeng-ga-gi na","想起"]]}
+  {"title":"预副歌二","items":[
+    {"jp":"멀어지는 그 뒷모습만을 바라보다","rom":"meo-reo-ji-neun geu dwin-mo-seum-ma-neul ba-ra-bo-da","zh":"只能眼睁睁地看着那远去的背影","start":131.06,"end":138.0,"w":[["멀어지는","[머러지는]","meo-reo-ji-neun","渐渐远去的"],["그","","geu","那"],["뒷모습만을","[뒨모슴마늘]","dwin-mo-seum-ma-neul","唯有背影"],["바라보다","","ba-ra-bo-da","望着"]],"usage":[["뒷모습만을","뒷모습 + 만 + 을，만 表示「只」。"]]},
+    {"jp":"작은 점이 되어 사라진다","rom":"ja-geun jeo-mi doe-eo sa-ra-jin-da","zh":"那背影缩成一个小点，消失不见","start":138.0,"end":145.57,"w":[["작은","[자근]","ja-geun","小小的"],["점이","[저미]","jeo-mi","点"],["되어","","doe-eo","变成"],["사라진다","","sa-ra-jin-da","消失"]]},
+    {"jp":"누군갈 만나면 위로가 될까","rom":"nu-gun-gal man-na-myeon wi-ro-ga doel-kka","zh":"遇到另一个人就能得到安慰吗？","start":145.57,"end":151.3,"w":[["누군갈","","nu-gun-gal","某个人"],["만나면","","man-na-myeon","如果遇见"],["위로가","","wi-ro-ga","安慰"],["될까","","doel-kka","会成为吗"]],"note":"누군갈 = 누군가를(某人+을);위로 = 慰劳=安慰","usage":[["누군갈","누군가를 的缩略形式。"],["될까","위로가 되다 即「能得到安慰」。"]]},
+    {"jp":"옛 생각이 나","rom":"yet saeng-ga-gi na","zh":"想起从前","start":151.3,"end":154.46,"w":[["옛","[옏]","yet","从前的"],["생각이","[생가기]","saeng-ga-gi","念头"],["나","","na","浮现"]],"usage":[["생각이 나","想起"],["나","생각이 나다 表示「想起来」。"]]},
+    {"jp":"니 생각이 나","rom":"ni saeng-ga-gi na","zh":"想起你","start":154.46,"end":158.78,"w":[["니","","ni","你"],["생각이","[생가기]","saeng-ga-gi","念头"],["나","","na","浮现"]],"usage":[["생각이 나","想起"],["니","口语中的 니 在这里指对方，相当于「你」。"],["나","생각이 나다 表示「想起来」。"]]}
   ]},
-  {title:"副歌二",items:[
-    {"jp":"If you","rom":"","zh":"如果你……","start":158.78,"end":162.17,"w":[]},
-    {"jp":"If you","rom":"","zh":"如果你……","start":162.17,"end":165.55,"w":[]},
-    {"jp":"아직 너무 늦지 않았다면","rom":"a-jik neo-mu neut-ji an-na-tta-myeon","zh":"如果现在还不算太晚","start":165.55,"end":168.43,"w":[["아직","","a-jik","还"],["너무","","neo-mu","太"],["늦지 않았다면","","neut-ji an-na-tta-myeon","若不算太晚"]]},
-    {"jp":"우리 다시 돌아갈 수는 없을까","rom":"u-ri da-si dol-a-gal su-neun eop-seul-kka","zh":"我们能不能回到从前？","start":168.43,"end":172.38,"w":[["우리","","u-ri","我们"],["다시","","da-si","重新"],["돌아갈","","dol-a-gal","回去"],["수는 없을까","","su-neun eop-seul-kka","能不能呢"]]},
-    {"jp":"If you","rom":"","zh":"如果你……","start":172.38,"end":175.71,"w":[]},
-    {"jp":"If you","rom":"","zh":"如果你……","start":175.71,"end":178.9,"w":[]},
-    {"jp":"너도 나와 같이 힘들다면","rom":"neo-do na-wa ga-chi him-deul-da-myeon","zh":"如果你也和我一样难过","start":178.9,"end":181.85,"w":[["너도","","neo-do","你也"],["나와","","na-wa","和我(나+와)"],["같이","[가치]","ga-chi","一样,一起"],["힘들다면","","him-deul-da-myeon","如果辛苦"]]},
-    {"jp":"우리 조금 쉽게 갈 수는 없을까","rom":"u-ri jo-geum swip-ge gal su-neun eop-seul-kka","zh":"我们能不能走得轻松一点？","start":181.85,"end":186.0,"w":[["우리","","u-ri","我们"],["조금","","jo-geum","一点"],["쉽게","[쉽께]","swip-ge","轻松地"],["갈 수는 없을까","","gal su-neun eop-seul-kka","能不能走"]]},
-    {"jp":"있을 때 잘할 걸 그랬어","rom":"is-seul ttae jal-hal geol geu-raess-eo","zh":"早知道就该在一起时好好珍惜你","start":186.0,"end":194.55,"w":[["있을 때","","is-seul ttae","在的时候"],["잘할 걸","","jal-hal geol","该好好做的"],["그랬어","","geu-raess-eo","当初那样就好了"]],"note":"全曲最后一句落在悔意句型上,气声收尾——演唱会大合唱时这句最催泪"}
+  {"title":"副歌二","items":[
+    {"jp":"If you","rom":"","zh":"如果你……","start":158.78,"end":162.17,"w":[["If","","","如果"],["you","","","你"]]},
+    {"jp":"If you","rom":"","zh":"如果你……","start":162.17,"end":165.55,"w":[["If","","","如果"],["you","","","你"]]},
+    {"jp":"아직 너무 늦지 않았다면","rom":"a-jik neo-mu neut-jji a-nat-tta-myeon","zh":"如果现在还不算太晚","start":165.55,"end":168.43,"w":[["아직","","a-jik","还"],["너무","","neo-mu","太"],["늦지","[늗찌]","neut-jji","迟"],["않았다면","[아낟따면]","a-nat-tta-myeon","如果没有"]],"usage":[["늦지 않았다면","若不算太晚"],["않았다면","-지 않았다면 表示「如果还没有……」。"]]},
+    {"jp":"우리 다시 돌아갈 수는 없을까","rom":"u-ri da-si do-ra-gal su-neun eop-sseul-kka","zh":"我们能不能回到从前？","start":168.43,"end":172.38,"w":[["우리","","u-ri","我们"],["다시","","da-si","重新"],["돌아갈","[도라갈]","do-ra-gal","回去"],["수는","","su-neun","可能"],["없을까","[업쓸까]","eop-sseul-kka","不能吗"]],"usage":[["수는 없을까","能不能呢"],["수는","-ㄹ 수는 없을까 委婉询问「能不能……」。"]]},
+    {"jp":"If you","rom":"","zh":"如果你……","start":172.38,"end":175.71,"w":[["If","","","如果"],["you","","","你"]]},
+    {"jp":"If you","rom":"","zh":"如果你……","start":175.71,"end":178.9,"w":[["If","","","如果"],["you","","","你"]]},
+    {"jp":"너도 나와 같이 힘들다면","rom":"neo-do na-wa ga-chi him-deul-da-myeon","zh":"如果你也和我一样难过","start":178.9,"end":181.85,"w":[["너도","","neo-do","你也"],["나와","","na-wa","和我"],["같이","[가치]","ga-chi","一样"],["힘들다면","","him-deul-da-myeon","如果难过"]],"usage":[["힘들다면","힘들다 + -다면 表示假设。"]]},
+    {"jp":"우리 조금 쉽게 갈 수는 없을까","rom":"u-ri jo-geum swip-kke gal su-neun eop-sseul-kka","zh":"我们能不能走得轻松一点？","start":181.85,"end":186.0,"w":[["우리","","u-ri","我们"],["조금","","jo-geum","一点"],["쉽게","[쉽께]","swip-kke","轻松地"],["갈","","gal","走"],["수는","","su-neun","可能"],["없을까","[업쓸까]","eop-sseul-kka","不能吗"]],"usage":[["갈 수는 없을까","能不能走"],["수는","-ㄹ 수는 없을까 委婉询问「能不能……」。"]]},
+    {"jp":"있을 때 잘할 걸 그랬어","rom":"i-sseul ttae jal-hal geol geu-rae-sseo","zh":"早知道就该在一起时好好珍惜你","start":186.0,"end":194.55,"w":[["있을","[이쓸]","i-sseul","在一起的"],["때","","ttae","时候"],["잘할","","jal-hal","好好对待"],["걸","","geol","本该"],["그랬어","[그래써]","geu-rae-sseo","早知就好了"]],"note":"全曲最后一句落在悔意句型上,气声收尾——演唱会大合唱时这句最催泪","usage":[["있을 때","在的时候"],["잘할 걸","该好好做的"],["걸","-ㄹ 걸 그랬어 表示对过去感到后悔。"]]}
   ]},
-  {title:"桥段",items:[
-    {"jp":"오늘같이 가녀린 비가 내리는 날이면","rom":"o-neul-ga-chi ga-nyeo-rin bi-ga nae-ri-neun na-ri-myeon","zh":"每到像今天这样下着细雨的日子","start":196.39,"end":199.51,"w":[["오늘같이","","o-neul-ga-chi","像今天一样"],["가녀린","","ga-nyeo-rin","纤细的"],["비가","","bi-ga","雨+主格"],["내리는","","nae-ri-neun","落下的"],["날이면","","na-ri-myeon","若是日子"]],"note":"-같이 = 像~;가녀리다 = 纤细/柔弱"},
-    {"jp":"너의 그림자가 떠오르고","rom":"neo-ui geu-rim-ja-ga tteo-o-reu-go","zh":"眼前就会浮现起你的影子","start":199.51,"end":202.98,"w":[["너의","","neo-ui","你的"],["그림자가","","geu-rim-ja-ga","影子+主格"],["떠오르고","","tteo-o-reu-go","浮现"]]},
-    {"jp":"서랍 속에 몰래 넣어둔 우리의 추억을","rom":"seo-rap so-ge mol-lae neo-eo-dun u-ri-ui chu-eo-geul","zh":"把偷偷藏进抽屉的那些回忆","start":202.98,"end":205.58,"w":[["서랍 속에","","seo-rap so-ge","抽屉里"],["몰래","","mol-lae","偷偷"],["넣어둔","","neo-eo-dun","藏好的(넣다+어 두다+ㄴ)"],["우리의","","u-ri-ui","我们的"],["추억을","","chu-eo-geul","回忆+宾格"]],"note":"-아/어 두다 = 事先放好;추억 = 追忆=回忆"},
-    {"jp":"다시 꺼내 홀로 회상하고","rom":"da-si kkeo-nae hol-lo hoe-sang-ha-go","zh":"重新取出，独自回想","start":205.58,"end":209.83,"w":[["다시","","da-si","再次"],["꺼내","","kkeo-nae","拿出"],["홀로","","hol-lo","独自"],["회상하고","","hoe-sang-ha-go","回味着"]],"note":"회상하다 = 回想(漢字詞)"},
-    {"jp":"헤어짐이란 슬픔의 무게를","rom":"he-eo-jim-i-ran seul-peu-mui mu-gae-reul","zh":"离别的悲伤究竟有多沉重","start":209.83,"end":216.49,"w":[["헤어짐이란","","he-eo-jim-i-ran","叫做分手的"],["슬픔의","","seul-peu-mui","悲伤的"],["무게를","","mu-gae-reul","重量+宾格"]],"note":"-(이)란 = 叫做~的;헤어짐 = 分手(名词化)"},
-    {"jp":"난 왜 몰랐을까","rom":"nan wae mol-lat-seul-kka","zh":"我当初怎么就不懂呢？","start":216.49,"end":223.1,"w":[["난","","nan","我"],["왜","","wae","为什么"],["몰랐을까","","mol-lat-seul-kka","当初不懂呢"]],"note":"-ㄹ까 自问;몰랐었 = 모르다 过去"}
+  {"title":"桥段","items":[
+    {"jp":"오늘같이 가녀린 비가 내리는 날이면","rom":"o-neul-ga-chi ga-nyeo-rin bi-ga nae-ri-neun na-ri-myeon","zh":"每到像今天这样下着细雨的日子","start":196.39,"end":199.51,"w":[["오늘같이","[오늘가치]","o-neul-ga-chi","像今天一样"],["가녀린","","ga-nyeo-rin","纤细的"],["비가","","bi-ga","雨"],["내리는","","nae-ri-neun","落下的"],["날이면","[나리면]","na-ri-myeon","每逢……时"]],"note":"-같이 = 像~;가녀리다 = 纤细/柔弱","usage":[["가녀린","修饰 비 时形容雨丝纤细。"]]},
+    {"jp":"너의 그림자가 떠오르고","rom":"neo-e geu-rim-ja-ga tteo-o-reu-go","zh":"眼前就会浮现起你的影子","start":199.51,"end":202.98,"w":[["너의","[너에]","neo-e","你的"],["그림자가","","geu-rim-ja-ga","身影"],["떠오르고","","tteo-o-reu-go","浮现"]],"usage":[["너의","助词 의 也可读作 에。"]]},
+    {"jp":"서랍 속에 몰래 넣어둔 우리의 추억을","rom":"seo-rap so-ge mol-lae neo-eo-dun u-ri-e chu-eo-geul","zh":"把偷偷藏进抽屉的那些回忆","start":202.98,"end":205.58,"w":[["서랍","","seo-rap","抽屉"],["속에","[소게]","so-ge","在里面"],["몰래","","mol-lae","悄悄地"],["넣어둔","[너어둔]","neo-eo-dun","放好保存的"],["우리의","[우리에]","u-ri-e","我们的"],["추억을","[추어글]","chu-eo-geul","回忆"]],"note":"-아/어 두다 = 事先放好;추억 = 追忆=回忆","usage":[["서랍 속에","抽屉里"],["넣어둔","넣다 + -어 두다 表示放好后保持那个状态。"]]},
+    {"jp":"다시 꺼내 홀로 회상하고","rom":"da-si kkeo-nae hol-lo hoe-sang-ha-go","zh":"重新取出，独自回想","start":205.58,"end":209.83,"w":[["다시","","da-si","重新"],["꺼내","","kkeo-nae","取出来"],["홀로","","hol-lo","独自"],["회상하고","","hoe-sang-ha-go","回想"]],"note":"회상하다 = 回想(漢字詞)"},
+    {"jp":"헤어짐이란 슬픔의 무게를","rom":"he-eo-ji-mi-ran seul-peu-me mu-ge-reul","zh":"离别的悲伤究竟有多沉重","start":209.83,"end":216.49,"w":[["헤어짐이란","[헤어지미란]","he-eo-ji-mi-ran","所谓离别"],["슬픔의","[슬프메]","seul-peu-me","悲伤的"],["무게를","","mu-ge-reul","重量"]],"note":"-(이)란 = 叫做~的;헤어짐 = 分手(名词化)","usage":[["헤어짐이란","헤어지다 + -ㅁ 变成名词 헤어짐，이란 用于解释。"]]},
+    {"jp":"난 왜 몰랐을까","rom":"nan wae mol-la-sseul-kka","zh":"我当初怎么就不懂呢？","start":216.49,"end":223.1,"w":[["난","","nan","我"],["왜","","wae","为什么"],["몰랐을까","[몰라쓸까]","mol-la-sseul-kka","当初不懂呢"]],"note":"-ㄹ까 自问;몰랐었 = 모르다 过去","usage":[["난","나는 的缩略形式。"],["몰랐을까","모르다 + -았을까，回想过去并自问。"]]}
   ]},
-  {title:"尾副歌",items:[
-    {"jp":"If you If you","rom":"","zh":"如果你，如果你……","start":223.1,"end":226.24,"w":[]},
-    {"jp":"If you If you","rom":"","zh":"如果你，如果你……","start":226.24,"end":229.74,"w":[]},
-    {"jp":"아직 너무 늦지 않았다면","rom":"a-jik neo-mu neut-ji an-na-tta-myeon","zh":"如果现在还不算太晚","start":229.74,"end":232.8,"w":[["아직","","a-jik","还"],["너무","","neo-mu","太"],["늦지 않았다면","","neut-ji an-na-tta-myeon","若不算太晚"]]},
-    {"jp":"우리 다시 돌아갈 수는 없을까","rom":"u-ri da-si dol-a-gal su-neun eop-seul-kka","zh":"我们能不能回到从前？","start":232.8,"end":236.71,"w":[["우리","","u-ri","我们"],["다시","","da-si","重新"],["돌아갈","","dol-a-gal","回去"],["수는 없을까","","su-neun eop-seul-kka","能不能呢"]]},
-    {"jp":"If you If you","rom":"","zh":"如果你，如果你……","start":236.71,"end":239.78,"w":[]},
-    {"jp":"If you If you","rom":"","zh":"如果你，如果你……","start":239.78,"end":243.07,"w":[]},
-    {"jp":"너도 나와 같이 힘들다면","rom":"neo-do na-wa ga-chi him-deul-da-myeon","zh":"如果你也和我一样难过","start":243.07,"end":245.99,"w":[["너도","","neo-do","你也"],["나와","","na-wa","和我(나+와)"],["같이","[가치]","ga-chi","一样,一起"],["힘들다면","","him-deul-da-myeon","如果辛苦"]]},
-    {"jp":"우리 조금 쉽게 갈 수는 없을까","rom":"u-ri jo-geum swip-ge gal su-neun eop-seul-kka","zh":"我们能不能走得轻松一点？","start":245.99,"end":250.21,"w":[["우리","","u-ri","我们"],["조금","","jo-geum","一点"],["쉽게","[쉽께]","swip-ge","轻松地"],["갈 수는 없을까","","gal su-neun eop-seul-kka","能不能走"]]},
-    {"jp":"있을 때 잘할 걸 그랬어","rom":"is-seul ttae jal-hal geol geu-raess-eo","zh":"早知道就该在一起时好好珍惜你","start":250.21,"end":258.85,"w":[["있을 때","","is-seul ttae","在的时候"],["잘할 걸","","jal-hal geol","该好好做的"],["그랬어","","geu-raess-eo","当初那样就好了"]]}
+  {"title":"尾副歌","items":[
+    {"jp":"If you If you","rom":"","zh":"如果你，如果你……","start":223.1,"end":226.24,"w":[["If","","","如果"],["you","","","你"],["If","","","如果"],["you","","","你"]]},
+    {"jp":"If you If you","rom":"","zh":"如果你，如果你……","start":226.24,"end":229.74,"w":[["If","","","如果"],["you","","","你"],["If","","","如果"],["you","","","你"]]},
+    {"jp":"아직 너무 늦지 않았다면","rom":"a-jik neo-mu neut-jji a-nat-tta-myeon","zh":"如果现在还不算太晚","start":229.74,"end":232.8,"w":[["아직","","a-jik","还"],["너무","","neo-mu","太"],["늦지","[늗찌]","neut-jji","迟"],["않았다면","[아낟따면]","a-nat-tta-myeon","如果没有"]],"usage":[["늦지 않았다면","若不算太晚"],["않았다면","-지 않았다면 表示「如果还没有……」。"]]},
+    {"jp":"우리 다시 돌아갈 수는 없을까","rom":"u-ri da-si do-ra-gal su-neun eop-sseul-kka","zh":"我们能不能回到从前？","start":232.8,"end":236.71,"w":[["우리","","u-ri","我们"],["다시","","da-si","重新"],["돌아갈","[도라갈]","do-ra-gal","回去"],["수는","","su-neun","可能"],["없을까","[업쓸까]","eop-sseul-kka","不能吗"]],"usage":[["수는 없을까","能不能呢"],["수는","-ㄹ 수는 없을까 委婉询问「能不能……」。"]]},
+    {"jp":"If you If you","rom":"","zh":"如果你，如果你……","start":236.71,"end":239.78,"w":[["If","","","如果"],["you","","","你"],["If","","","如果"],["you","","","你"]]},
+    {"jp":"If you If you","rom":"","zh":"如果你，如果你……","start":239.78,"end":243.07,"w":[["If","","","如果"],["you","","","你"],["If","","","如果"],["you","","","你"]]},
+    {"jp":"너도 나와 같이 힘들다면","rom":"neo-do na-wa ga-chi him-deul-da-myeon","zh":"如果你也和我一样难过","start":243.07,"end":245.99,"w":[["너도","","neo-do","你也"],["나와","","na-wa","和我"],["같이","[가치]","ga-chi","一样"],["힘들다면","","him-deul-da-myeon","如果难过"]],"usage":[["힘들다면","힘들다 + -다면 表示假设。"]]},
+    {"jp":"우리 조금 쉽게 갈 수는 없을까","rom":"u-ri jo-geum swip-kke gal su-neun eop-sseul-kka","zh":"我们能不能走得轻松一点？","start":245.99,"end":250.21,"w":[["우리","","u-ri","我们"],["조금","","jo-geum","一点"],["쉽게","[쉽께]","swip-kke","轻松地"],["갈","","gal","走"],["수는","","su-neun","可能"],["없을까","[업쓸까]","eop-sseul-kka","不能吗"]],"usage":[["갈 수는 없을까","能不能走"],["수는","-ㄹ 수는 없을까 委婉询问「能不能……」。"]]},
+    {"jp":"있을 때 잘할 걸 그랬어","rom":"i-sseul ttae jal-hal geol geu-rae-sseo","zh":"早知道就该在一起时好好珍惜你","start":250.21,"end":258.85,"w":[["있을","[이쓸]","i-sseul","在一起的"],["때","","ttae","时候"],["잘할","","jal-hal","好好对待"],["걸","","geol","本该"],["그랬어","[그래써]","geu-rae-sseo","早知就好了"]],"usage":[["있을 때","在的时候"],["잘할 걸","该好好做的"],["걸","-ㄹ 걸 그랬어 表示对过去感到后悔。"]]}
   ]}
 ];
 
@@ -413,7 +413,7 @@ const SECTIONS = [
 (function(){
   // 词卡和整句共用一个播放器，优先使用已有的同域发音包。
   const language = "ko-KR";
-  const bundleFile = "ify-audio.js?v=28bf86647708";
+  const bundleFile = "ify-audio.js?v=06b3dd5559ab";
   const packName = "SONG_AUDIO_IFY";
   const extraClips = {"if":"//OExAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//OExAAn6sn8AUkwAECBAQCgKChgjAABgxaNvYIEaNuc5zXRgAAAAAAAAAAABAWTJkyZMmTJhAAAAAAAAAAQQJkyZMmTJ213d3d613rR/f//iIz/99/aLu9//sghGf9ou7//////aIu7u7s9MgQIEEIIEAgBgMBhZMmTJkyBAgQIECBAgTJkyZMmTD7SgIf+jEAIA+D4Pg+DgIAgCAIA+D4PhcHDnBB0QAmD4PqksYvWARGYhPu+LrXuY9ARyCCf//OExBMsbDpgAZyYANnJeaeHwOEieOYRRgbIC6lLzdVhChFCqTH03tGYQIwnUt+bEwaDJoF8L6BdWBmMCNQfAFoivzczImYEUPRGwYzBvIPYnMR4Pv/6CHuPRoIzDVYsY7CHku3/6FSH7RSY9hqwkS46B4smxob///+gx9BlIM9vkTMDc2HgtjjJg3/////oMmnMDRjRFN9nZ0zNMzNzMwQcyLRVIMQUmjA3VaGIQMzELBxwpGXOAoCCgcx2oOqD//OExBQsosaEAduAAISRC9rMmvp457lUFl2HkvZVmtwOsyNjVNUyL5EDR3RL70kDN1Gyzh1EvloQHFbiEQgEJ8AXxRxmZsSxPnDNEcsgg0CCl8VoXy6RE3NiQJxSJgiU0WNjUxUZnEzM4eJcbxokgVzVSCloKqd1MozZA+ZGCbtZ+rZNVkK1s3//9dSJgxm5NyHrBcoC0Xda1eMpHbln/oRIBgYkwoMOC5RJJasxNt0EYfNWhhPMABRi5CIjnpJM//OExBQtM5aIAOYOvTQHVqdSRRafsaupHKtmOfEV5NvzmThO5ezxjTiSzn8i17urkWhycr7Zawdrk4zFAQCTory+o4T+v/PzTtSeHIxYdJp6wiuIYdp1oy74sHB8WD7njxMbnSRcxS5UmaoTBsHREucjGaHcyrGlxKDypQUj6mf0ccKHuyN///2dzjzjmOqjOPGnFXdVenf9+l/z/MauRd//w/IZnifYHc6UddhR/PlYgA5qQBKmAwFaaSgkzhLT//OExBIrO3KMAOPOvCISEaabt5Q5fjVFXQQ4n7v5UoLImms6nTU+MKZRoZN3p+l8R+9bM1uguS5Q4XEcZ8MRIhGh+eNMnk+3RaTn6RsNONEHyShOrd1BaPCQaxjjSOkZ44YUHjipMbCUMlAJiOIw6h7Mbq5Uw0qPjUoQLiINCjtn+juhi2b///+ah6bHMecSnRyelP//oqbk5pY5bV+kVaPYVvQydEE0wy/romhR82ZNVnQjAhhIPnIh6kw/UtZW//OExBgstAqMAOYO3QkJpQ1LVKpmgCk/Po2iQ7zWMTcq1+HLjLb2rrtv9TX5RSMoQdhy645fQxECNfTtfa2yqfjFenvtdnbdPXeVU1+bcd32JQ9UrxvClx193Lme+4XcaIaSLnjceEAuIurjUtss89DxqLDCbjQSqIb+quWKGHf+n//RzDrIYrznONONNLs6LtX//OZ2n00pnnu/2/vlpW7j5hJaA81qu6oWxMlOOC1wJ1sOAICaXEgKJd6aMCHD//OExBgsY6qMANvK3CgCZNLZlI8tGnDptJWEjHYZLxOEEOWaisOQ0i2oblPqI5VK1n4ahehij9Ugkgf45AVohiymx+sTkjG1tWHT1men4vSpVBj5QQ6jqa8R3j3dcQKWq9zvX1cWCSi7CBwOHxoaLB4TNXchE6FUTo7FHlKV0ZSnHMpUX+3//+iGouZGS6qziwgZiv///9GVWRUcfcUq7FPNNVWPWXrdWYSfNCpBx2VLZFARjJhtxjI2pJMnBEh0//OExBklEbqUANYelFpD2BUMOP8/itjOZindt8otGZTPQ5R1bsYj96RRetMyh6sZx/ootpGT4M+xcaqxHr6NYYGW68bN2KIzKhjaGRMPXF3uNjdbxcX+cS/2tX41q+rO5Jo0tRU6kWKCzJhSb1Q2aFRb//VviJ54kIxzni/8vV0Kd/UlMtYThurVmCCUSBxEbqBcqY+wDmrIAAYOdCPm6FjQyKYJRrQlvmkAgJN9atV4mW8cByIDfmWyiloJ6di8//OExDckWb6QANZelOxyxNxCHpJD7kLIEgyTYemjEwP2VQ1ivoUausSSwIGOsKJpcfWXGc+v18f/7/xv7zCvjUsVv1aboYpglCtTqnu1zLP/9jUirKVFSQKkiSk79bKtH/xrmMSDUrXliMmJegs7BTjlTKZIDPJuhlpDASBMAMoVQA0iwAXIpm1j0ALTVcCZmmsuauOVZ85oxpGyjedZ5GiYlC1G6sG8u3GK1WvSSOy1k1uSJGXKvVydYVp9LErX//OExFgma6qIANPK3DXWM0+8//43/9mLMKHCSnIVUa3mO4gzI7S+X+krERW/////6bv0MhjFcrIb+nfTUg8utOkVHf1C4HB9QaWRFhgeWqCkf8yLZMoAXcFQcUEFL2TAgfEglcr4lui1zT3aKgEXSi8SaBck+rVl8+f0YnOWZ+roiAMhSl6NdeY08xuCuhQoWs1bMTyXg/OdPjih3cbNd4M28f6xr7/xr/6/zjuUYsTCw8ZImprmZ82jsNCpsxm///OExHEnTC54ANvO3Pehp5plf//TO219Tdm0seNo1U1DVN9La0+h5qPRc7b/+tETWznHOppzmrHVVa0tX0BVJnvI2FbsalS/msxWlq4fauQ9P8kIRChGyrk1quVrFTETIBhOIQiSQL8hNIG7ijqU+j9W7/+Ma9ZKG4k70mT23K79ffVz7pBBjUnITRYMO0IQwwNxRCiDBjN3avYHePwtEwlbL9yyQjuU949BDRM3czewRuIOFAZna1f9yXdztO3e//OExIYnvCJ4AMJG3bu8ubj1g5m57mf3MIIQ0ACfJTBhwYcQEsgQyEs2jlKFAstFNnS5u7vspPWfPlnk5bTH00eokE2UkUK0wAyIgvUr8bxOTiqgrgRo0mUlbS5tO8YRnO/mtikNNSOBksIGSq0ovUKn5p0nJxfvoqnKO06rZ1px20XOoO2Z7rdabl/lFFHdd1T81TIOuUkYcvIjy029TG7VINORrpaXz2bxbubD0k/Ta9eGY4qjFoEkgArD+QIn//OExJonlC54AEGM3RxC0npqGQi6rKnRCSbZHfKMOycqg3H5d/x21JM96qSSM0khSOxP0aRN41Jm11FaV866yaaGOF9Qs3JWfpaFMlg1uVTXJxPq1jpirLtqzc33LJvsHbTdlvbLeLR7y2t4ajS5vkctXaoarq53bLwsKmHQQ3CO8xWz0tlO71o/qoSeturxCZY6+TKXJT0Vjqos5AiTJwd7c9xWBgGuiIIiusrtSND0dJ0SBPKY6IqFeSzETbs6//OExK4oLDJ0ADJM3VSZeeHboUT8WIhdqSo1ewWl3o2Yg5bMyOWhL9HK3yYqHje6LIt6fLe7q1GaSZB9hT41GqXqV/DsLcl3hmOt3r+zPs1Uuc/Lfu0I21R11tv/KMMpM0hSHZJohUp7t03i4dAq8Lj9903xpqLyqrn0utq8KbJ6aRmviSKB3B1XLLRFImuxOhSaIE6RZUAVvdbjTjEOzKRSvEztcGLbHWlRLPuWBGtBiCVvGoH09qWBEJIXWNdM//OExMAlpDJ0ACmM3UeU2+3pNZaBiaDP9b4q23NMfTKWn6HyKTFM11IrEHUNkscj/ybbnUKQ3Vplqy128w8cRzpVC6vBalTEsIj20wLCaWJqic9zjC7GI5uiwM5VoqBm+U7ze8wTQ8QLRQbiS6MDsIaJPGMPPLENx4LMSOTdiyuJzAQzP9+KMZnZqz1Twum2iiuzeprqM0kzFlCvJMhJoqyPxf4wqfLFIMpJHHYjWSIjKfLIlAgsm3JBhLF51WEG//OExNwnhDpwACmQ3K1VLR0mplJNyds1zqGcyhl7EYNrxmjOztWdqSLO2CJT+4k6iUtlKE5p5rMVauUMbpJhItqNFKGw3WmnrMm7PLJ5HDp5JG2k1hLbVqQjJnG1bNIVpJndeoxNE2oq1LEkCp1K4wcjYLj4oKLk8yUjDOLB5QGSJ7SZJpEUSZTMolUlYgagZ5sW9XlIkSPr3zHpB3moJqyXJyNgq9s07G2TpNOycWKEiXVXkhiq22SkxtdZWD12//OExPEvNDpoADJS3FmBLpU3J0IaZZWR4UWIPGUsyKqe57s3kk5UeNOSLLiCIqmDMfKtt7PfSaaRpkabaekHNjz61DK0yTYZGJZe46OWUSPJpswEl6UyXRTkourmzQPHU6S+mPHpmzrgu4jlvRUPVkMUh2ljW5yiNpgZGUpRB5ZOdUbxFoOltJg5GhUgK3k5fz3vtyvYrSqe/ee6DvymSzbSpM8olbisHS0RExMhMIqYIoNI4JrhmaNVdcBm+iZZ//OExOcslCJsAHpM3YskIcZPiplCqmhpyFxChZ1FLVkTMbxEiI1MSd0ZRckDKUdu4HImjiIyiRhGSiKKgoBEga9bAYckWxGTl7zpyTmY4laMydNS1d2ON89GSqk0oSUe1LdjkjiLqWjnMWajnE06ZGfMknR3u8sSntRJ3n7nXT5ubbBSxaCcvhXqqPI+casrTgNUM/e8vZLN0kdhXapbbxa3bk9OaAqEhuSCtGAIKmAEV8FmJiiRvBki5oWRZPNN//OExOcuBDpgAMJM3CDMSNFH8iiDAKzAEkdde0ZIyyIMm2NX5sXlYx1kTrAJAJ9Go9Cnd4qzAp5LUArzwcLpqI+p31P1njzWaz5Um1RJu7Im27YcWahXmUarno0lZGiMT9qnyWOSbvLtW/s8+nn7ju7NaJs0/UzfXgjnO8eJdEKhoQMAD8mb0GM/Ud6XU8Oulahq1Dr+xLsxFqhmtOoH10ZjFQ2WkoJnCyhD8pOWXFXswEodvrrPwuH0K1YWimZH//OExOIpA+5IAHmM3U1CtMRJLNDpGtWW169YHmcaaRs0YPsttXkzpk061MuMNG3yLwRJO1ZRSWyN7Gs8L2u6M5df8gc3eS3uZ35UTP5qJJafbaRw07CtteVZhHNSXSyVuo2e9vjnVWORNG1W5WFSRekjVEc05sry1KZEizYaXNuRk07uac8ZtJeIDgDpQsS3GpNRarc5JJ6eh+GYjYrW70qCVNwrsNKJmTIL1MeZyAEBKouuyfIlHcOF+BhkzhZR//OExPEuvDIgAMsM3eJlXMpoh5SotXQJHxHa14bjKc2bJeAWMrbEzqJjvZl1hCkEUU33dmXiuSJFHwi7I1kUlYvR6KKynWyJJkIdLUB6DUjXhaU4TY2kq2qO3qUljNryhaHTg7DpW9JbhdeK7nnT21EdmHQ6UJ4g2Ma/9GxNTLdKIykDpEuunlSyGr8apKR/p2ejVuWRGlobkAoXlCJgaRJFUMmzmD6A+bG0CuNolRuVE5xAhwooV0liigkJZGCU//OExOkq/CoQAMmM3YzE24TN5SbE14tEjD2slVGJVcdfQnSnWS+qRRj1ZBGykmMFVzKJuYUBsap2hMoPtwcHLCyhJZpb7rEkYTBjSNLKzYovB2YU6DoG1yrRn83dNNR1qc3dfHNjDzVPNkxDwRFb/1myUxQepEsHpyT7sMoFO15g+YIxqUyM8IjUOSobZZLMS6xSfS1dZSqmn5bAPyGxD1mPTgSEQ96ZnsU1SnVZTITOSUUpCj9l9cFT0+1ekuQW//OExPAuzCIIAMJM3UKRpCZjM17JZtKxSwqhSm5BLY4spUqJJ0B6kky3l9dkyIEk7sjz6NcikcjrNsxyRfJacDakFMjSWNqBeFc54R/k2qi+U+IoMH+KVBPbObZu0buSZcVl9TD7o+8Qqjc7rNCcj6abmKQyeWce2m5FK+4ca+F0lFR4CF6iUHg2qicJUv3cd5378oqdtZUE9BshzqSCqYMol0CFnKmTh5sshJDzhpIjYS0SwobaeiXkQagcSpQG//OExOcsVCH8AMpM3aV2/GySZJOW9dH03Wy+SeoGSedqjxVoUVWwWxtJNTYtNRhBJz/klGr6eLImDGnEPNxYUnasqgqSlYazzsGWuxGzya1KyLCfZ97c1WIZay20gTSaieLrsThPLd5uQNtt6piV5LYIm3wvUKarUlnpMrchVQttUfQ+PSFKUT6FdqWxSr2vIsrlNwXYbkg2CnBjs3LiGitI46jxRLr0S/Cyy6NMuiSD+0nCLdDJKWQVBLUu9Eqs//OExOgwNDn0ANJS3FWAVjcEezSYsz9QkGQFS7BkjSyEE0UGonpqJo8TcwTJUomQYPja958ZzIwsnUikut6LtSc6UYizuVsVmPVkSWM+4WZml9Wtj5R22reid5h3MchRSCkmPgns9s5t+j+U02jpTKMy9Mp09e8zWSzPn9vM865ZqfdfWVymmTf3hkUEDkk6NTPdCHHbl0YlNPN2r163y9unn61SvYiwpF5KJxhJKEZooegAkjx5BN4uDzBW2U+4//OExNoqPDH4AKJM3UTpoiaGNkFEFdK8NrN8urVLCXS+5P6Ogx8mW6MvbNtVT6l/X+XKyn+zVqze7XMo0jc5eV8eq16eO25mo7TGzkwSeWucrUZ5cL/lve0+P1F4uO+PFw+Nv5vRYtGaRtnNMW1Zcbj/Gp81LEqfcNUv0J2qNHABVmsGIwFakvWuK6ZDC2cxh3pW/segZlMTcWPQMAUUAUIUGWsjJSJGZIlHoVpxpoKjJIJiFLfdRRLuRFVDRCdM//OExOQoTBH4AMGM3YqOsIriti00KTSFRqmlYS7K07q8atk7WoiYOBTBwKeEnLnskRLVX8ssiWok81stnp8ry0nWjX+U2v2+f+nVT/s1Tleco60a2YSNeNynUSNtHtpEoOAS1Enz1aL5TyyyJxVwsidaqk7TYJGqJFJEWp8p5KPUSNzabZKWRZLVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//OExPUvjDHAAMpM3VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV","you":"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"};
   const player = document.createElement("audio");
@@ -489,6 +489,7 @@ const SECTIONS = [
     finishSpeech();
     feedback.textContent = "";
   });
+  const deviceWords = new Set(["갈","걸","늦지","때","생각이","서","서랍","수","수는","쉽지가","아무렇지","않네요","않았다면","않은","없을까","있네요","있을","잊어야","잘할","하지만","할"]);
   async function speak(text, control) {
     document.dispatchEvent(new Event("kr:wordplay"));
     text = control.classList.contains("say") ? text.replace(/\s+/g, " ").trim() : normalizeWord(text);
@@ -503,12 +504,14 @@ const SECTIONS = [
     feedback.textContent = "";
     activeControl = control;
     control.setAttribute("aria-busy", "true");
-    const pack = await ensureBundle();
+    // Only exact clips are suitable for single-word practice. Start device speech without downloading an unrelated bundle.
+    const single = !control.classList.contains("say");
+    const pack = (extraClips[text] || (single && deviceWords.has(text))) ? {} : await ensureBundle();
     if (attempt !== requestNumber) return;
     // 原歌词的词卡音频可能只在标点或空格上与 LRC 不同。
     const key = value => value.toLowerCase().replace(/[^a-z0-9가-힣]/g,"");
-    let clip = extraClips[text] || pack[text];
-    if (!clip && key(text)) {
+    let clip = extraClips[text] || pack[text] || pack[text.toLowerCase()];
+    if (!single && !clip && key(text)) {
       const wanted = key(text);
       const alias = Object.keys(pack).concat(Object.keys(extraClips)).find(item => key(item) === wanted);
       if (alias) clip = pack[alias] || extraClips[alias];
@@ -584,33 +587,6 @@ const SECTIONS = [
   }
 
   function prepareWordCards() {
-    for (const line of document.querySelectorAll(".ln")) {
-      if (line.querySelector(".w")) continue;
-      const source = line.querySelector(".tx,.jp-line");
-      if (!source) continue;
-      const clone = source.cloneNode(true);
-      clone.querySelectorAll("button,rt").forEach(node => node.remove());
-      const text = clone.textContent;
-      if (/[\u0e00-\u0e7f\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(text)) continue;
-      const words = [...new Set((text.match(/[A-Za-z]+(?:['’][A-Za-z]+)*/g) || [])
-        .map(word => word.replace(/’/g, "'").toLowerCase()))];
-      if (!words.length) continue;
-      const cards = document.createElement("div");
-      cards.className = "words";
-      for (const word of words) {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "w";
-        button.dataset.say = word;
-        const label = document.createElement("span");
-        label.className = "w-jp";
-        label.lang = "en";
-        label.textContent = word === "i" ? "I" : word;
-        button.appendChild(label);
-        cards.appendChild(button);
-      }
-      line.appendChild(cards);
-    }
     for (const node of document.querySelectorAll(".w,.fw,.say")) {
       const text = node.dataset.say || node.querySelector(".w-th,.w-jp,b")?.textContent;
       if (!text) continue;
@@ -630,13 +606,20 @@ const SECTIONS = [
   }
 
   function wcard(w){
-    return '<span class="w" data-say="'+w[0].replace(/"/g,"&quot;").replace(/\s*\(.*?\)\s*$/,"")+'">'+
-      '<span class="w-jp">'+w[0]+'</span>'+
-      (w[1] ? '<span class="w-kn">'+w[1]+'</span>' : '')+
-      '<span class="w-rom">'+w[2]+'</span>'+
+    const text = w[0];
+    const lang = /[가-힣]/.test(text) ? 'ko' : 'en';
+    return '<span class="w" data-say="'+text+'"><span class="w-jp" lang="'+lang+'">'+text+'</span>'+
+      (w[1] ? '<span class="w-kn" lang="ko">'+w[1]+'</span>' : '')+
+      (w[2] ? '<span class="w-rom">'+w[2]+'</span>' : '')+
       '<span class="w-zh">'+w[3]+'</span></span>';
   }
-
+  function lineNotes(line){
+    if (!line.note && !line.usage) return '';
+    const safe = s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    return '<details class="word-usage"><summary>句型与用法</summary>'+
+      (line.note ? '<p>'+safe(line.note)+'</p>' : '')+
+      (line.usage||[]).map(([term,detail])=>'<p><b lang="ko">'+safe(term)+'</b> '+safe(detail)+'</p>').join('')+'</details>';
+  }
   let NO = 0;
   function lineHtml(ln){
     NO++;
@@ -648,7 +631,7 @@ const SECTIONS = [
       '<p class="rom-line">'+ln.rom+'</p>'+
       '<p class="zh-line">'+ln.zh+'</p>'+
       (ln.w && ln.w.length ? '<div class="words">'+ln.w.map(wcard).join('')+'</div>' : '')+
-      (ln.note ? '<p class="note">'+ln.note+'</p>' : '')+
+      lineNotes(ln)+
       '</div>';
   }
   document.getElementById("main").innerHTML = SECTIONS.map(section =>
@@ -658,7 +641,7 @@ const SECTIONS = [
 
   document.getElementById("freq").innerHTML = FREQ.map(function(f){
     return '<span class="fw" data-say="'+f[0].replace(/"/g,"&quot;")+'"><b>'+f[0]+'</b>'+
-      (f[1] ? '<i>'+f[1]+'</i>' : '')+'<s>'+f[3]+'</s><em>×'+f[4]+'</em></span>';
+      '<i>'+f[2]+'</i>'+'<s>'+f[3]+'</s><em>×'+f[4]+'</em></span>';
   }).join("");
 
   /* --- 全局点击朗读 --- */
@@ -672,7 +655,7 @@ const SECTIONS = [
 })();
 </script>
 <script src="korean-sing.js?v=4c0ed56e01c0"></script>
-<script src="song-study.js?v=20261210b"></script>
+<script src="song-study.js?v=20261225-words1"></script>
 <script>if("serviceWorker" in navigator && location.protocol.startsWith("http")){addEventListener("load",function(){navigator.serviceWorker.register("sw.js")})}</script>
 </body>
 </html>
