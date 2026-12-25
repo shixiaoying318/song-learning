@@ -421,7 +421,7 @@
   }
 
   // 数据库不可用时新增的公开曲目。仅首页补齐，管理台读取实际入库的条目。
-  const portalSongs = ["apps/song/aat-ja-mee-sak-wan.html", "apps/song/why-dont-you-stay.html"];
+  const portalSongs = ["apps/song/aat-ja-mee-sak-wan.html", "apps/song/why-dont-you-stay.html", "apps/song/phaan.html"];
   function includePublicSongs(rows, checked = []) {
     // 旧缓存只记录一个路径。已检查但未缓存的歌曲可能是管理员或名单可见。
     const known = new Set(Array.isArray(checked) ? checked : [checked]);
@@ -714,6 +714,7 @@
     { category: "歌曲教学", sub: "泰语歌", title: "ไม่เคย（从来没有）· 25 HOURS", desc: "《我的学弟男友2》插曲 · 跟唱两遍主副歌，练习用 ไม่เคย 和 คิดถึง 表达回忆与思念。", path: "apps/song/mai-khoei.html", visibility: { mode: "all" }, order: 33 },
     { category: "歌曲教学", sub: "泰语歌", title: "อาจจะมีสักวัน（也许有一天）· แนน วาทิยา", desc: "Nan Vatiya · 《妒海》原声带 · 23 句跟唱，听懂 สักวัน 和 อาจจะ 怎样表达期盼。", path: "apps/song/aat-ja-mee-sak-wan.html", visibility: { mode: "all" }, order: 34 },
     { category: "歌曲教学", sub: "泰语歌", title: "แค่เธอ（Why Don't You Stay）· Jeff Satur", desc: "《黑帮少爷爱上我》原声带 · 48 句泰英跟唱，听懂 แค่ 和 หาก 怎样表达爱意。", path: "apps/song/why-dont-you-stay.html", visibility: { mode: "all" }, order: 35 },
+    { category: "歌曲教学", sub: "泰语歌", title: "ผ่าน（走过）· Gunsmile Chanagun", desc: "33 句泰语跟读 · 逐词点读，听懂 เคย 和 ผ่าน 如何讲述往事。", path: "apps/song/phaan.html", visibility: { mode: "all" }, order: 36 },
     { category: "程序语言学习", sub: "C#", title: "C# 学习计划", desc: "第一阶段计划与进度表", path: "apps/csharp/plan.html", visibility: { mode: "members" }, order: 4 },
     { category: "兴趣爱好", sub: "练习打卡", title: "网球 · 练习日历", desc: "日历打卡记录每次练习", path: "apps/hobby/index.html?h=tennis", visibility: { mode: "members" }, order: 8 },
     { category: "兴趣爱好", sub: "练习打卡", title: "电吉他 · 练习日历", desc: "日历打卡记录每次练习", path: "apps/hobby/index.html?h=guitar", visibility: { mode: "members" }, order: 9 },

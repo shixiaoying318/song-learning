@@ -26,6 +26,7 @@ const CORE = [
   "./mai-khoei.html",
   "./aat-ja-mee-sak-wan.html",
   "./why-dont-you-stay.html",
+  "./phaan.html",
   "./theme.css?v=20261225-controls1",
   "./theme.js?v=20261225-controls1",
   "./fx.js",

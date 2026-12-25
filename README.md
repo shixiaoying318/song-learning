@@ -20,6 +20,7 @@ GitHub Pages：https://shixiaoying318.github.io/song-learning/
 | ไม่เคย（从来没有） | `mai-khoei.html` | 25 HOURS · 《我的学弟男友2》插曲 · 20 句跟唱与逐词点读 |
 | อาจจะมีสักวัน（也许有一天） | `aat-ja-mee-sak-wan.html` | แนน วาทิยา (Nan Vatiya) · 《妒海》原声带 · 23 句原唱跟唱、整句慢听、词卡点读和原唱切片 |
 | แค่เธอ（Why Don't You Stay） | `why-dont-you-stay.html` | Jeff Satur · 《黑帮少爷爱上我》原声带 · 48 句泰英跟唱、整句慢听与逐词点读 |
+| ผ่าน（走过） | `phaan.html` | Gunsmile Chanagun · 33 句泰语教学朗读、逐词点读与单句循环 |
 
 ## 使用方式
 
